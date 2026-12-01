@@ -1,0 +1,35 @@
+{
+ "poll_interval_s": 3,
+ "note": "tx confirmed (commitment confirmed, wall clock of the sender) -> webhook POST received by local receiver (same machine clock). Includes GPA reading finalized state.",
+ "rows": [
+  {
+   "step": "nonce_for_m1",
+   "nonce": "CzKhDsL4X4mWfKH5XKdUZXTnt8mo5HUpFa4wwgw9AJzU",
+   "create_tx": "4reU9Uj4bTLERohfiSi4XVyG6crD1QeDz3froGiCwzC6LAJAWx6ZTEShKinYFJxFxKTUNNNa5vM6A9bMBSeG7cuS",
+   "tx_confirmed_ms": 1796136747627,
+   "webhook_received_ms": 1796136769384,
+   "latency_s": 21.8,
+   "level": "HIGH",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "quorum_in_payload": "HIGH"
+  },
+  {
+   "step": "nonce_for_m2",
+   "nonce": "DYLwRMcVxTFkmqPRT2njR6SH9d4kahYgs21qQ5VF7FHt",
+   "create_tx": "3enGcBttZNkwTQuqf1azT4PCjvVREEzRsgywTnp1YF75BHLKHcLn4zfB82Jyqh2oFgThQk3x1wFC2WtUkK6napwK",
+   "tx_confirmed_ms": 1796136770105,
+   "webhook_received_ms": 1796136794888,
+   "latency_s": 24.8,
+   "level": "CRITICAL",
+   "codes": [
+    "F1",
+    "N1",
+    "P"
+   ],
+   "quorum_in_payload": "CRITICAL"
+  }
+ ]
+}

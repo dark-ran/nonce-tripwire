@@ -1,0 +1,47 @@
+(node:669718) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+KEY account {"owner":"11111111111111111111111111111111","lamports":20896409894}
+nonce accounts with authority=KEY: [
+  '3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o',
+  'FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz'
+]
+MS 6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw thr 2 members DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS:7,GdTPLoaNniWHVNv4HxvFJnTVmjRDAcSJfCS2SLSmFYGa:7,HERKAX4v2wTk8d28pRsJjfAbsaiEex3b1QtSzXGb7zBG:7,HYHy9ZyvztGDGAv1N8Sw2KM4hB1bxjXo1ESnZ7yYo8Ur:5 tl 0 cfgAuth null
+ vault0 4ALvpVPs28UvVDXsNamng248U2vNXFgrciWBjVpgSsNT
+ vault sol lamports 1000000
+ spl tokens EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v=1 | EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v=359.295446
+ vault recent sigs 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok
+ programs with upgrade authority = vault: []
+MS AZTvQJTWmH9Yn88hR8CQFfeF8xYkr1xa71rHnP4DMdC6 thr 2 members DhJQXjyex5vptwrjygjcLbUJRtGMtP8usB7yqSD42e2:7,9UQzvMyGRrhEVdK5uXpeD89ZPuqBXgNYtPf542m7szyb:7,DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS:7,DkqyNUWAEFkERXwkr6cAmpeFEC2ZCvhH9CRCSgwMmjDv:7,Eip8vvwLmCdYqVS6f2p2DY7ypruCKUdt8v4QRiSr56tX:7 tl 0 cfgAuth null
+ vault0 6Az6KtiDt5ZNMzgxvzE7K2nwrEum9Ry7Kmdjnzv3PsMw
+ vault sol lamports 500000000
+ spl tokens 
+ vault recent sigs 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok, 2026-12-01 ok
+ programs with upgrade authority = vault: []
+KEY sigs 40 newest 2026-11-11T19:51:53.000Z oldest(in 40) 2026-10-02T11:02:18.000Z
+txs parsed 25 advanceNonce-first 0 keyIsFeePayer 15
+ComputeBudget111111111111111111111111111111:25 SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf:10 system:14 spl-associated-token-account:3 spl-token:3 spl-memo:1
+2026-11-11T19:51 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-11-11T19:51 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-11-11T19:51 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system
+2026-11-07T18:57 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-11-07T18:56 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-11-07T18:55 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-10-27T11:48 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-27T11:46 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-27T11:46 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system
+2026-10-27T11:45 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-27T11:45 adv=false feePayer=false ComputeBudget111111111111111111111111111111+spl-associated-token-account+spl-token
+2026-10-27T11:44 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system
+2026-10-26T16:39 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system+spl-memo
+2026-10-13T18:44 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-13T18:43 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-13T18:43 adv=false feePayer=false ComputeBudget111111111111111111111111111111+spl-associated-token-account+spl-token
+2026-10-13T18:42 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system
+2026-10-13T18:19 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-10-13T18:15 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-10-13T18:11 adv=false feePayer=true ComputeBudget111111111111111111111111111111+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-10-06T10:16 adv=false feePayer=false ComputeBudget111111111111111111111111111111+system
+2026-10-06T10:16 adv=false feePayer=false ComputeBudget111111111111111111111111111111+spl-associated-token-account+spl-token
+2026-10-06T10:15 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system
+2026-10-06T10:10 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+2026-10-06T10:08 adv=false feePayer=true ComputeBudget111111111111111111111111111111+system+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf

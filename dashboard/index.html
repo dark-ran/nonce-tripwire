@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nonce Tripwire</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1b1b1b;--mut:#666;--card:#fff;--line:#d9d9d4;--warn:#b7791f;--high:#c2410c;--crit:#b91c1c;--info:#2563eb;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#9a9a9a;--card:#1e1e1e;--line:#333;--warn:#e0a53a;--high:#f08a4b;--crit:#f26a6a;--info:#6ea0ff;--ok:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.card{flex:1;min-width:200px}.big{font-size:22px;font-weight:700}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.b{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px;font-weight:700}
+.WARN{background:var(--warn)}.HIGH{background:var(--high)}.CRITICAL{background:var(--crit)}.INFO{background:var(--info)}.OK{background:var(--ok)}
+code{font:12px ui-monospace,monospace;word-break:break-all}pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-all;font:12px ui-monospace,monospace}
+button,input{font:inherit}details{margin:6px 0}summary{cursor:pointer}svg text{fill:var(--fg);font-size:11px}
+</style></head><body><main>
+<h1>Nonce Tripwire <span class="mut" id="mode"></span></h1>
+<div class="mut">Defensive monitor: durable-nonce accounts held by Squads multisig members + weakened safeguards. Backtest = replay of frozen data, not a live run.</div>
+<p><a href="compare.html"><b>Compare with existing tools (Drift multisig) &rarr;</b></a></p>
+<p><label>Load another report JSON (scan / backtest): <input type="file" id="f" accept=".json"></label></p>
+<div id="app"></div>
+<script src="backtest_drift.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=a=>a&&a.length>12?a.slice(0,5)+'…'+a.slice(-4):a;
+const utc=t=>new Date(t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC';
+const dur=s=>{s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d+'d '+h+'h '+m+'m'};
+const col={WARN:'var(--warn)',HIGH:'var(--high)',CRITICAL:'var(--crit)',INFO:'var(--info)'};
+function render(d){
+ const m=d.meta||{},q=d.quorum||{},st=d.state||{};
+ document.getElementById('mode').textContent=m.mode?'· '+m.mode:'· scan';
+ let h=`<div class="row"><div class="card"><div class="mut">Posture</div><div class="big"><span class="b ${d.level}">${d.level}</span></div><div class="mut">multisig <code>${esc(d.multisig)}</code></div></div>
+ <div class="card"><div class="mut">Quorum</div><div class="big">k=${q.k} / threshold ${st.threshold}</div><div class="mut">r=${q.r} · min members to replace: ${d.min_removals} · time_lock ${st.time_lock}s</div></div>`;
+ if(m.first_high_lead_seconds)h+=`<div class="card"><div class="mut">Lead time before attack tx</div><div class="big">${dur(m.first_high_lead_seconds)}</div><div class="mut">HIGH at ${utc(m.first_high.ts)}; CRITICAL at ${m.first_critical?utc(m.first_critical.ts)+' ('+dur(m.first_critical_lead_seconds)+' before)':'-'}</div></div>`;
+ h+=`</div>`;
+ // timeline: posture band (colour = level) + alert flags with time-to-attack + attack marker
+ const tl=(d.timeline||[]).filter(r=>r.kind!=='squads_op'),al=(d.alerts||[]).slice().sort((p,q)=>p.ts-q.ts),T=m.first_u1&&m.first_u1.ts;
+ if(tl.length||al.length){const ts=[...tl.map(r=>r.ts),...al.map(a=>a.ts)],t0=Math.min(...ts)-3600,t1=Math.max(...ts)+3600,W=1000,pad=20,span=Math.max(1,t1-t0),x=t=>pad+(t-t0)/span*(W-2*pad);
+  const lead=t=>T&&t<T?'T−'+dur(T-t).replace(/ \d+m$/,''):'';
+  let s=`<svg viewBox="0 0 ${W} 235" width="100%" role="img" aria-label="timeline"><text x="${pad}" y="14" style="fill:var(--mut)">posture over time (colour = level; grey = no alert / not yet watched)</text>`;
+  const seg=[{t:t0,l:null},...al.filter((a,i)=>i===0||a.level!==al[i-1].level||a.ts<(T||1e12)).map(a=>({t:a.ts,l:a.level}))];
+  const pc={HIGH:'var(--high)',CRITICAL:'var(--crit)',WARN:'var(--warn)',INFO:'var(--info)'};
+  seg.forEach((g,i)=>{const e=i+1<seg.length?seg[i+1].t:t1;s+=`<rect x="${x(g.t)}" y="105" width="${Math.max(1,x(e)-x(g.t))}" height="26" fill="${g.l?pc[g.l]:'var(--line)'}"><title>${g.l||'no alert'}</title></rect>`});
+  al.filter(a=>!(T&&a.ts>=T)).forEach((a,i)=>{const X=x(a.ts),y=a.level==='CRITICAL'?40:68,right=X>W-330,tx=right?X-8:X+8;
+   s+=`<line x1="${X}" x2="${X}" y1="${y}" y2="131" stroke="${col[a.level]}" stroke-width="2"/><rect x="${X-5}" y="${y-5}" width="10" height="10" fill="${col[a.level]}"/><text x="${tx}" y="${y+4}" text-anchor="${right?'end':'start'}" style="font-weight:700">${a.level} ${utc(a.ts).slice(5,16)} ${lead(a.ts)}</text>`});
+  if(T)s+=`<line x1="${x(T)}" x2="${x(T)}" y1="24" y2="150" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/><text x="${x(T)>W-200?x(T)-6:x(T)+6}" y="28" text-anchor="${x(T)>W-200?'end':'start'}" style="fill:var(--crit);font-weight:700">ATTACK ${utc(T).slice(5,16)}</text>`;
+  tl.forEach(r=>{const c=r.kind==='failed_tx'?'var(--mut)':r.kind.startsWith('nonce')?'var(--info)':'var(--fg)';s+=`<circle cx="${x(r.ts)}" cy="145" r="4" fill="${c}"><title>${esc(utc(r.ts)+' '+r.label)}</title></circle>`});
+  for(let t=Math.ceil(t0/86400)*86400;t<t1;t+=86400)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="158" y2="164" stroke="var(--mut)"/><text x="${x(t)}" y="177" text-anchor="middle" style="fill:var(--mut)">${utc(t).slice(5,10)}</text>`;
+  s+=`<text x="${pad}" y="205" style="fill:var(--mut)">dots: blue = nonce events · grey = failed tx · black = multisig create / advance · ticks = UTC days</text></svg>`;
+  h+=`<h2>Timeline</h2><div class="card">${s}</div>`}
+ h+=`<h2>Alerts</h2><div class="card"><table><tr><th>time</th><th>level</th><th>codes</th><th>why</th></tr>${al.map(a=>`<tr><td>${utc(a.ts)}</td><td><span class="b ${a.level}">${a.level}</span></td><td>${a.codes.join(', ')}</td><td>${a.messages.map(esc).join('<br>')}</td></tr>`).join('')||'<tr><td colspan=4>none</td></tr>'}</table></div>`;
+ h+=`<h2>Nonce accounts by member</h2><div class="card"><table><tr><th>nonce</th><th>authority</th><th>member-held</th><th>creator (fee payer)</th><th>created</th><th>flags</th></tr>${(d.nonces||[]).map(n=>`<tr><td><code>${esc(short(n.nonce))}</code></td><td><code>${esc(short(n.authority))}</code></td><td>${n.member_held?'yes':'no'}</td><td><code>${esc(short(n.payer))}</code></td><td>${n.created_ts?utc(n.created_ts):'-'}</td><td>${[n.whitelisted?'whitelisted':'',n.self_created?'S1 self-created':'',n.a2?'A2':'',n.alive?'':'closed'].filter(Boolean).join(' ')}</td></tr>`).join('')||'<tr><td colspan=6>none</td></tr>'}</table></div>`;
+ const pr=d.proposals||[];
+ h+=`<h2>Proposals (Active / Approved)</h2><div class="card"><table><tr><th>index</th><th>status</th><th>since</th><th>approved by</th><th>cancel draft</th></tr>${pr.map(p=>{const c=(d.remediation||[]).find(r=>r.id==='cancel_proposal:'+p.transaction_index);return `<tr><td>${p.transaction_index}</td><td>${esc(p.status)}</td><td>${p.timestamp?utc(p.timestamp):'-'}</td><td>${(p.approved||[]).map(a=>`<code>${esc(short(a))}</code>`).join(' ')||'-'}</td><td>${c?(c.effective_window?'yes, window left '+c.seconds_left+'s':'listed, no window (time_lock 0 or elapsed)'):(p.status==='Active'?'none (Active cannot be cancelled)':'-')}</td></tr>`}).join('')||'<tr><td colspan=5>none (or report has no proposals field)</td></tr>'}</table></div>`;
+ h+=`<h2>Response drafts <span class="mut">(never sent)</span></h2>`+((d.remediation||[]).map(r=>`<div class="card" style="margin-bottom:8px"><span class="b ${r.severity}">${r.severity}</span> <b>${esc(r.id)}</b><div>${esc(r.explanation_en)}</div><div class="mut">${esc(r.explanation_ko)}</div><details><summary>command parameters</summary><pre>${esc(JSON.stringify(r.call,null,1))}</pre></details><div class="mut">Limit: ${esc(r.limits)}</div></div>`).join('')||'<div class="card">none</div>');
+ h+=`<h2>Event log</h2><div class="card"><table>${tl.map(r=>`<tr><td>${utc(r.ts)}</td><td>${esc(r.kind)}</td><td>${esc(r.label)}${r.post_hoc?' <b>[post-hoc mark, no watched multisig yet]</b>':''}</td></tr>`).join('')}</table></div>`;
+ document.getElementById('app').innerHTML=h;
+}
+document.getElementById('f').onchange=e=>{const r=new FileReader();r.onload=()=>render(JSON.parse(r.result));r.readAsText(e.target.files[0])};
+if(window.TRIPWIRE_DATA)render(window.TRIPWIRE_DATA);else fetch('backtest_drift.json').then(r=>r.json()).then(render).catch(()=>{document.getElementById('app').textContent='No data: load a report JSON above.'});
+</script></main></body></html>

@@ -1,0 +1,91 @@
+{
+  "multisig_address": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+  "multisig_program": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+  "threshold": 2,
+  "signers": [
+    {
+      "pubkey": "13GXtbGV8mNfNLDNbVKPrTcHTpfZ4CYrXviRCZmyxQvj",
+      "nonce_accounts_found": 0,
+      "is_suspicious": false
+    },
+    {
+      "pubkey": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+      "nonce_accounts_found": 1,
+      "is_suspicious": true
+    },
+    {
+      "pubkey": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+      "nonce_accounts_found": 1,
+      "is_suspicious": true
+    },
+    {
+      "pubkey": "7TxYEAKSHRuCs1QpxssoeuaewqdQzHf93EKQP7bNYYxh",
+      "nonce_accounts_found": 0,
+      "is_suspicious": false
+    },
+    {
+      "pubkey": "HgjySRE1j9T2NwFrGbK2hXk4Przoz31xdciedmt6CHF6",
+      "nonce_accounts_found": 0,
+      "is_suspicious": false
+    }
+  ],
+  "nonce_findings": [
+    {
+      "nonce_account": "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC",
+      "authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+      "created_by": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+      "creation_slot": null,
+      "nonce_value": "8B2KrCebm8MuxoRBrBigBBAZQeJvKzc3vFJWAGZsp9dw",
+      "risk": "critical",
+      "reason": "Durable nonce account created by UNKNOWN wallet FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF for signer 39JyWrdbVdRq. This may indicate an attacker staging a pre-signed transaction attack."
+    },
+    {
+      "nonce_account": "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc",
+      "authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+      "created_by": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+      "creation_slot": null,
+      "nonce_value": "6CMGCYq5yj2pewUNG4R14RvHfhLxpU2Bh5GxsJQosP77",
+      "risk": "critical",
+      "reason": "Durable nonce account created by UNKNOWN wallet FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF for signer 6UJbu9ut5VAs. This may indicate an attacker staging a pre-signed transaction attack."
+    }
+  ],
+  "tx_findings": [
+    {
+      "signature": "4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1",
+      "slot": 410344009,
+      "nonce_account_used": "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc",
+      "nonce_authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+      "payload_summary": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf → SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "risk": "high",
+      "reason": "Transaction uses durable nonce (AdvanceNonceAccount as first instruction). This transaction was pre-signed and could have been held indefinitely before execution."
+    },
+    {
+      "signature": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
+      "slot": 410344005,
+      "nonce_account_used": "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC",
+      "nonce_authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+      "payload_summary": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf → SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf → SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "risk": "high",
+      "reason": "Transaction uses durable nonce (AdvanceNonceAccount as first instruction). This transaction was pre-signed and could have been held indefinitely before execution."
+    },
+    {
+      "signature": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H, 4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1",
+      "slot": 410344005,
+      "nonce_account_used": "multiple",
+      "nonce_authority": "multiple",
+      "payload_summary": "2 durable nonce transactions executed within slots 410344005-410344009",
+      "risk": "critical",
+      "reason": "RAPID EXECUTION: 2 durable nonce transactions fired within 4 slots. This pattern is consistent with a coordinated attack execution phase."
+    }
+  ],
+  "risk_level": "critical",
+  "recommendations": [
+    "CRITICAL: Nonce accounts created by unknown wallets detected. Immediately investigate and close suspicious nonce accounts.",
+    "CRITICAL: Rapid sequential durable nonce execution detected. This may indicate an active attack — freeze multisig immediately.",
+    "HIGH: Durable nonce transactions found in history. Review all pending/queued transactions in Squads UI.",
+    "MEDIUM: Current threshold 2/5 is below recommended minimum of 4. Raise threshold to at least ceil(N/2)+1.",
+    "MEDIUM: No timelock configured on multisig execution. Add a timelock delay to provide a window for detecting malicious transactions.",
+    "INFO: Set up real-time monitoring via logsSubscribe or Helius webhooks to detect nonce-related activity as it happens."
+  ],
+  "timestamp": "2026-12-01T12:42:42.734137295+00:00"
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tripwire vs 기존 도구</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1b1b1b;--mut:#666;--card:#fff;--line:#d9d9d4;--yes:#15803d;--no:#b91c1c;--part:#b7791f;--unk:#6b7280}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#9a9a9a;--card:#1e1e1e;--line:#333;--yes:#4ade80;--no:#f26a6a;--part:#e0a53a;--unk:#9ca3af}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+td.item{font-weight:600;width:20%}.st{font-weight:700;display:block}.yes{color:var(--yes)}.no{color:var(--no)}.partial{color:var(--part)}.unknown{color:var(--unk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+pre{margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;word-break:break-all;font:11.5px ui-monospace,monospace;max-height:220px;overflow:auto}
+.src{font-size:11px;color:var(--mut)}a{color:inherit}
+</style></head><body><main>
+<p><a href="index.html">&larr; Tripwire dashboard</a></p>
+<h1>같은 Drift 멀티시그, 네 도구의 실제 출력</h1>
+<div class="mut" id="sub"></div>
+<h2>도구별 내놓은 것 / 안 내놓은 것</h2><div class="card"><table id="t"></table></div>
+<h2>도구별 실행 방식과 조건, 출력 원문 발췌</h2><div class="grid" id="cards"></div>
+<p class="mut" id="note"></p>
+<script src="compare.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LAB={yes:'있음',no:'없음',partial:'일부',unknown:'확인 못 함'};
+function render(d){
+ document.getElementById('sub').innerHTML=`대상 <code>${esc(d.target)}</code> · ${esc(d.target_desc)} · 실행일 ${esc(d.run_date)}`;
+ document.getElementById('note').textContent=d.note;
+ document.getElementById('t').innerHTML='<tr><th>항목</th>'+d.tools.map(t=>`<th>${esc(t.name)}<div class="mut" style="font-weight:400">${esc(t.run)}</div></th>`).join('')+'</tr>'+
+  d.rows.map(r=>'<tr><td class="item">'+esc(r.item)+'</td>'+d.tools.map(t=>{const c=r.cells[t.id];return `<td><span class="st ${c.status}">${LAB[c.status]}</span>${esc(c.note)}</td>`}).join('')+'</tr>').join('');
+ document.getElementById('cards').innerHTML=d.tools.map(t=>`<div class="card"><b>${esc(t.name)}</b> <span class="mut">· ${esc(t.run)}</span><div class="mut">${esc(t.run_note)}</div><div><b>조건:</b> ${esc(t.condition)}</div>`+
+  t.excerpts.map(e=>`<pre>${esc(e.text)}</pre><div class="src">${esc(e.source)} 줄 ${e.line}</div>`).join('')+'</div>').join('');
+}
+if(window.COMPARE_DATA)render(window.COMPARE_DATA);else fetch('compare.json').then(r=>r.json()).then(render);
+</script></main></body></html>

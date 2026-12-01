@@ -1,0 +1,514 @@
+{
+ "tool": "nonce-tripwire",
+ "multisig": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+ "generated_at": "2026-12-01T13:26:53+00:00",
+ "level": "CRITICAL",
+ "quorum": {
+  "k": 2,
+  "r": 0
+ },
+ "min_removals": 1,
+ "state": {
+  "threshold": 2,
+  "time_lock": 0,
+  "members": [
+   "13GXtbGV8mNfNLDNbVKPrTcHTpfZ4CYrXviRCZmyxQvj",
+   "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "7TxYEAKSHRuCs1QpxssoeuaewqdQzHf93EKQP7bNYYxh",
+   "HgjySRE1j9T2NwFrGbK2hXk4Przoz31xdciedmt6CHF6"
+  ],
+  "config_authority": "A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP",
+  "masks": {
+   "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8": 7,
+   "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924": 7,
+   "7TxYEAKSHRuCs1QpxssoeuaewqdQzHf93EKQP7bNYYxh": 7,
+   "13GXtbGV8mNfNLDNbVKPrTcHTpfZ4CYrXviRCZmyxQvj": 7,
+   "HgjySRE1j9T2NwFrGbK2hXk4Przoz31xdciedmt6CHF6": 7
+  }
+ },
+ "alerts": [
+  {
+   "ts": 1774457911,
+   "level": "HIGH",
+   "posture": "HIGH",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "sig": "3aKRMvoc6JRoZCMrefvioMdZMrCJXJ1hFj3ENvGHhDbJW2AFGWBkLZpWp1A2twbLoLjWivRQACWKbJEJRF8xoQrr",
+   "messages": [
+    "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
+    "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
+   ]
+  },
+  {
+   "ts": 1774924549,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "F1",
+    "N1",
+    "P"
+   ],
+   "sig": "59yWWZjnLeu3WP6Dqj4NW21NWHhdNwkToCbypdNrAHKmhk5C37ZDUygbuDVPSN2XqYzME88k6Ss3sBKGdrmrWrX3",
+   "messages": [
+    "nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc has member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 as authority",
+    "one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members",
+    "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)"
+   ]
+  },
+  {
+   "ts": 1775059518,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
+   "messages": [
+    "member nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1775059519,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1",
+   "messages": [
+    "member nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc advanced with Squads ops ['proposalApprove', 'vaultTransactionExecute'] (post-hoc: attack in progress)"
+   ]
+  }
+ ],
+ "nonces": [
+  {
+   "nonce": "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC",
+   "authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "created_ts": 1774315326,
+   "created_sig": "LJuBqSWpfW6GSgWi2v64B6czZfd618ZXxPLBTQt2tSgF4hHCUgfYvUuAMxeSmfL4FnS8Wt9cKNaSK9YNke7kTz1",
+   "payer": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "signers": [
+    "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+    "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc",
+   "authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "created_ts": 1774924549,
+   "created_sig": "59yWWZjnLeu3WP6Dqj4NW21NWHhdNwkToCbypdNrAHKmhk5C37ZDUygbuDVPSN2XqYzME88k6Ss3sBKGdrmrWrX3",
+   "payer": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "signers": [
+    "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+    "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  }
+ ],
+ "proposals": [],
+ "timeline": [
+  {
+   "ts": 1774315326,
+   "sig": "LJuBqSWpfW6GSgWi2v64B6czZfd618ZXxPLBTQt2tSgF4hHCUgfYvUuAMxeSmfL4FnS8Wt9cKNaSK9YNke7kTz1",
+   "kind": "nonce_init",
+   "label": "InitializeNonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC authority=39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "post_hoc": true
+  },
+  {
+   "ts": 1774457911,
+   "sig": "3aKRMvoc6JRoZCMrefvioMdZMrCJXJ1hFj3ENvGHhDbJW2AFGWBkLZpWp1A2twbLoLjWivRQACWKbJEJRF8xoQrr",
+   "kind": "ms_create",
+   "label": "multisig created threshold=2/5 time_lock=0s config_authority=A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP"
+  },
+  {
+   "ts": 1774493260,
+   "sig": "5Ca1ZhuBP4Q96yF7s6S1Z6XvSRHFfn8j95bC2yZ7nNEsLuUBXdbFBkbryyu8vWAejosHD2z3Ry5D583kyfVnWHsZ",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=1, inferred by counting successful creates]",
+   "transaction_index": 1
+  },
+  {
+   "ts": 1774493512,
+   "sig": "5J8H9DEtXLfokSCGdr7LR8hMQxG6WUg1WvWYBv6fMwNYKq3k8uesVgkM9ySSbVikm7Xjh74Tp2QFkGe9pkuxywVn",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=2, inferred by counting successful creates]",
+   "transaction_index": 2
+  },
+  {
+   "ts": 1774494998,
+   "sig": "2Xa43nPA5ZVsxPaS64cJFCABhgv5G2LaX6bTWwEG33AjMx1GYBXLghrpWkCBgUDeGbz8YP1CzzFsCj4nmpn3DPh1",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1774495023,
+   "sig": "3PGYeDjeMQfiir73Ei3dK7cavabbWZNJeY1xg1x27S6maNenwEBWysK5HfUSBu9t2sYrtZmw25oBrZNGRNcaLHRw",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1774538989,
+   "sig": "2eTCoLijYpFgt2ybxc3g6SCdMRCEnGNCpE1VJSC9d5vFkRVcwa5TNuzKpfTmqVB4Cceq2PfrKmcANDn7Dp7KBqr1",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=3, inferred by counting successful creates]",
+   "transaction_index": 3
+  },
+  {
+   "ts": 1774539184,
+   "sig": "2Jm7BfX728furJczFF2eXQUZmHKZsUqrmRTUd4i2yUNfFmLnE686DoD37B2oY2Kb56tx9JbZe5Tb6RSbxoPzvW2W",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=4, inferred by counting successful creates]",
+   "transaction_index": 4
+  },
+  {
+   "ts": 1774541124,
+   "sig": "5Z4E7L1ZDvWbeX5fEqw51fu85ma9qX9uK591Vb5zAGsNjpzB8V43r5i4oaEQFW3GU1F6nsd4y4SWYmz1JEuRxWjW",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1774541126,
+   "sig": "5UqRQwNcHjdEi7yCFraprHy7bBfmAKdSU9yySfDwsUrmKzjsgc963Sg392r5Bdb7VA9iTN4jvs4yJ53yaehswz8W",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1774541286,
+   "sig": "uKaUfAoZwN3HAiLQ11Rn1nZVRpRpph4Um8LWWv79k7DzJDKBfr4JEjdcuw8DmQgak5vQsBL2Lf5NaNqrhbHLVG2",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1774541289,
+   "sig": "3CGTNWMRUmh31jjQ4xbz7xMtkm6UAggArbeQkP3ADCbCfmSnPNv5xHEghSCcHnbBdUgDnTGbLmABPFgT7MLZHeQw",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1774541335,
+   "sig": "3NhAg4XQXTRdSLrPywmQGhhXvRCkSnDKEZuRT1fWGqdPkAhezJy7pLWBxfKUeJwui12RXe17y9uiHx5bN86V5XA8",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1774541337,
+   "sig": "5M2fGGsUm9pqGMsL1oE4oTS9bWhU1RTJjh2VtB5TRzQyEMtSWUnksDtudcM6Xb3RCHkozAa4LCvnpEVxjZYwLeAS",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1774924549,
+   "sig": "59yWWZjnLeu3WP6Dqj4NW21NWHhdNwkToCbypdNrAHKmhk5C37ZDUygbuDVPSN2XqYzME88k6Ss3sBKGdrmrWrX3",
+   "kind": "nonce_init",
+   "label": "InitializeNonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc authority=6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "post_hoc": false
+  },
+  {
+   "ts": 1774926535,
+   "sig": "5LbiTC8KvwyAUY3FBHpra4Vmwf5G2dqo6FqDHALzKo79PRuuDuoY9NU94VeRf7XpZ4aF4A2dq7djrsSVCMzixcpk",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=5, inferred by counting successful creates]",
+   "transaction_index": 5
+  },
+  {
+   "ts": 1774933451,
+   "sig": "26kzskLKyDZf7yeKUxCm9dNXWhUqbK5QnhHHg7QgVLvM591VLPCXoAfW7JkkhkN23gH1ThywwD48YYPN4K4Sruf7",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1774941379,
+   "sig": "2Ca74VizKGBkmvfJ2K8dk19RTtU1ikZjXYJNb3ihphEcGzq2iKKCEn1iRECtdWjrcKyCSAQ5PKrpTHMbmHBNxwKw",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1775059124,
+   "sig": "5rvb1uJ3Qz9W78zTUkqxLRU3Q9DgMBM2CvM8rQEWhuJZ2SHC6kQYAykY9ufm3q1hjEGVeK8m8WmciQbMYDVmscVo",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=6, inferred by counting successful creates]",
+   "transaction_index": 6
+  },
+  {
+   "ts": 1775059400,
+   "sig": "3rwkPMGwwMcWQZcGitppN4P4kvUwY8XgsnroNo7nHqidm3kh489v2jvRigs2zw9uVGAWrQDoWoigSTXbotnpnJtw",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1775059456,
+   "sig": "BkUZ8nss1api3b4sFUDZAU81k2R2Y6SB4J77GF14UPrCeYGfRFaay1StPpwGTL86d1kJArWhiNi8xdAfR1AeVb6",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionExecute"
+  },
+  {
+   "ts": 1775059518,
+   "sig": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
+   "kind": "nonce_advance",
+   "label": "AdvanceNonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC by 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 + Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] [transaction_index=7, inferred by counting successful creates]",
+   "transaction_index": 7
+  },
+  {
+   "ts": 1775059519,
+   "sig": "4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1",
+   "kind": "nonce_advance",
+   "label": "AdvanceNonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc by 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 + Squads ops ['proposalApprove', 'vaultTransactionExecute']"
+  },
+  {
+   "ts": 1775062374,
+   "sig": "4YMLMRogVXFBGzYKcVNTVpDpr32MA7HqASjX7d56U7G35krthyBHLzGAHRvMEUE5K2zcPvbfjBf2427JX6VLARUn",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=8, inferred by counting successful creates]",
+   "transaction_index": 8
+  },
+  {
+   "ts": 1775062464,
+   "sig": "4663UcPbUM4hR18jNnRG1iV97kd8CWnpkMxcryZrr8YHg5bboAj3JEaYCNFvn8vFhJgkCa2UUJaH678KYHfZLdHT",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1775062966,
+   "sig": "5W8kczkJjF91Q8J2ELrQ9GaP2T9MBBkStazioWgASYNBFU1YDdgWxiTNXboma2ew2DxMVQXq2MT7oQ6Uv1y4HBsS",
+   "kind": "squads_op",
+   "label": "Squads vaultTransactionCreate,proposalCreate,proposalApprove [transaction_index=9, inferred by counting successful creates]",
+   "transaction_index": 9
+  },
+  {
+   "ts": 1775063279,
+   "sig": "33buvnY7UPsXFkqxnKJez5t54NdRxiE8ZjovxE8iEaigthaREezKDmEdf1MEQ3YWgfNVisKmY3zzFtEieVqVeHb7",
+   "kind": "squads_op",
+   "label": "Squads proposalApprove"
+  },
+  {
+   "ts": 1775073781,
+   "sig": "4U4BaAu986dgSLG2pUBqmVd4ZJT8EMG3U5VN4gY76yg5DUeK2TeWujwCy85VvkexNjxysvYut4S6oxwKJvt3FCt3",
+   "kind": "failed_tx",
+   "label": "FAILED ms_config -> NotSupportedForControlled (6020): NotSupportedForControlled. Error Number: 6020 / Instruction not supported for controlled multisig. | actions: RemoveMember 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8"
+  },
+  {
+   "ts": 1775073801,
+   "sig": "uWMewCkjti6RZK9PT3mVXUqLKr6qZQqEghKQ4cSKMbq22QmA4KTmWjQJCJe2AqJufVaKAh9BW9UKX8e25iGetm6",
+   "kind": "failed_tx",
+   "label": "FAILED ms_config -> NotSupportedForControlled (6020): NotSupportedForControlled. Error Number: 6020 / Instruction not supported for controlled multisig. | actions: RemoveMember 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8"
+  },
+  {
+   "ts": 1775073900,
+   "sig": "25BkmgEMLFM8EAuXh3ExFUThdaobfiR1i3vktadAuedfMwBvH1S4TKUaGeN2WihPTDcTdZTNAQffrEvTHxiog2RS",
+   "kind": "failed_tx",
+   "label": "FAILED ms_config -> NotSupportedForControlled (6020): NotSupportedForControlled. Error Number: 6020 / Instruction not supported for controlled multisig. | actions: RemoveMember 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8"
+  },
+  {
+   "ts": 1775073969,
+   "sig": "5XvqRGeqv1KYrRueRgm5W3Ey3kFQabhWEJZhp7n4KRHq6BXp8TTVf1BtTM9MoicrTynBJGm3Cxde882dLyXbzeoS",
+   "kind": "failed_tx",
+   "label": "FAILED ms_config -> NotSupportedForControlled (6020): NotSupportedForControlled. Error Number: 6020 / Instruction not supported for controlled multisig. | actions: RemoveMember 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924"
+  }
+ ],
+ "remediation": [
+  {
+   "id": "replace_member:39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "severity": "CRITICAL",
+   "kind": "replace_member",
+   "min_removals_hint": "k - threshold + 1",
+   "target": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "explanation_ko": "멤버 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8가 권한자인 durable nonce(7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC)가 있습니다. 이 키로 미리 서명된 트랜잭션은 멤버를 교체하면 Squads가 NotAMember로 거부합니다. 새 키로 교체하는 config 제안을 만들고 정족수가 승인·실행하세요. 키 교체 전에 해당 멤버가 새 키를 안전하게 발급·보관했는지 확인하십시오.",
+   "explanation_en": "Member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 is authority of live durable nonce(s) 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC. Pre-signed transactions from this key stop working once the member is replaced (Squads rejects non-members). Propose the replacement and have a quorum approve and execute it.",
+   "call": {
+    "fn": "multisig.instructions.multisigRemoveMember + multisigAddMember",
+    "params": {
+     "multisigPda": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+     "configAuthority": "A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP",
+     "rentPayer": "<RENT_PAYER>",
+     "oldMember": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+     "newMember": {
+      "key": "<NEW_MEMBER_KEY>",
+      "permissions": {
+       "mask": 7
+      }
+     }
+    },
+    "then": []
+   },
+   "whitelisted": false,
+   "limits": "Only effective if quorum members are reachable; the nonce itself stays alive (holder can advance it, an attacker-held authority cannot be revoked by us)."
+  },
+  {
+   "id": "replace_member:6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "severity": "CRITICAL",
+   "kind": "replace_member",
+   "min_removals_hint": "k - threshold + 1",
+   "target": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "explanation_ko": "멤버 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924가 권한자인 durable nonce(EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc)가 있습니다. 이 키로 미리 서명된 트랜잭션은 멤버를 교체하면 Squads가 NotAMember로 거부합니다. 새 키로 교체하는 config 제안을 만들고 정족수가 승인·실행하세요. 키 교체 전에 해당 멤버가 새 키를 안전하게 발급·보관했는지 확인하십시오.",
+   "explanation_en": "Member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 is authority of live durable nonce(s) EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc. Pre-signed transactions from this key stop working once the member is replaced (Squads rejects non-members). Propose the replacement and have a quorum approve and execute it.",
+   "call": {
+    "fn": "multisig.instructions.multisigRemoveMember + multisigAddMember",
+    "params": {
+     "multisigPda": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+     "configAuthority": "A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP",
+     "rentPayer": "<RENT_PAYER>",
+     "oldMember": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+     "newMember": {
+      "key": "<NEW_MEMBER_KEY>",
+      "permissions": {
+       "mask": 7
+      }
+     }
+    },
+    "then": []
+   },
+   "whitelisted": false,
+   "limits": "Only effective if quorum members are reachable; the nonce itself stays alive (holder can advance it, an attacker-held authority cannot be revoked by us)."
+  },
+  {
+   "id": "restore_time_lock",
+   "severity": "WARN",
+   "kind": "restore_time_lock",
+   "target": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+   "explanation_ko": "시간잠금이 0초입니다. 86400초로 올리면 승인된 제안이 실행되기 전에 사람이 보고 대응할 수 있는 대기 구간이 생깁니다.",
+   "explanation_en": "time_lock is 0s. Raising it to 86400s creates a window between approval and execution in which humans can react.",
+   "call": {
+    "fn": "multisig.instructions.multisigSetTimeLock",
+    "params": {
+     "multisigPda": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+     "configAuthority": "A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP",
+     "timeLock": 86400
+    },
+    "then": []
+   },
+   "limits": "Changing config itself goes through the same quorum; with time_lock 0 the change executes immediately."
+  },
+  {
+   "id": "self_invalidate:39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "severity": "INFO",
+   "kind": "self_invalidate",
+   "target": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "explanation_ko": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.",
+   "explanation_en": "If 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.",
+   "call": {
+    "fn": "SystemProgram.nonceAdvance",
+    "params": {
+     "noncePubkey": [
+      "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC"
+     ],
+     "authorizedPubkey": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8"
+    },
+    "then": []
+   },
+   "limits": "Needs the holder key; a key already compromised cannot be trusted to do this."
+  },
+  {
+   "id": "self_invalidate:6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "severity": "INFO",
+   "kind": "self_invalidate",
+   "target": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "explanation_ko": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.",
+   "explanation_en": "If 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.",
+   "call": {
+    "fn": "SystemProgram.nonceAdvance",
+    "params": {
+     "noncePubkey": [
+      "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc"
+     ],
+     "authorizedPubkey": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924"
+    },
+    "then": []
+   },
+   "limits": "Needs the holder key; a key already compromised cannot be trusted to do this."
+  }
+ ],
+ "meta": {
+  "mode": "replay",
+  "source": "fixtures/drift (frozen public-RPC responses)",
+  "first_alert": {
+   "ts": 1774457911,
+   "level": "HIGH",
+   "posture": "HIGH",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "sig": "3aKRMvoc6JRoZCMrefvioMdZMrCJXJ1hFj3ENvGHhDbJW2AFGWBkLZpWp1A2twbLoLjWivRQACWKbJEJRF8xoQrr",
+   "messages": [
+    "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
+    "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
+   ]
+  },
+  "first_high": {
+   "ts": 1774457911,
+   "level": "HIGH",
+   "posture": "HIGH",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "sig": "3aKRMvoc6JRoZCMrefvioMdZMrCJXJ1hFj3ENvGHhDbJW2AFGWBkLZpWp1A2twbLoLjWivRQACWKbJEJRF8xoQrr",
+   "messages": [
+    "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
+    "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
+   ]
+  },
+  "first_critical": {
+   "ts": 1774924549,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "F1",
+    "N1",
+    "P"
+   ],
+   "sig": "59yWWZjnLeu3WP6Dqj4NW21NWHhdNwkToCbypdNrAHKmhk5C37ZDUygbuDVPSN2XqYzME88k6Ss3sBKGdrmrWrX3",
+   "messages": [
+    "nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc has member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 as authority",
+    "one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members",
+    "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)"
+   ]
+  },
+  "first_u1": {
+   "ts": 1775059518,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
+   "messages": [
+    "member nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  "index_check": {
+   "inferred_last_index": 9,
+   "account_transaction_index": 9,
+   "consistent": true
+  },
+  "final_account": {
+   "threshold": 2,
+   "time_lock": 0,
+   "config_authority": "A1eC8n2tQBHPodn8sZHsc5XWciunZy9B1VgmcHgK1xhP"
+  },
+  "attack_proposal": {
+   "transaction_index": 7,
+   "ts": 1775059518,
+   "previous_index": 6,
+   "previous_ts": 1775059124,
+   "gap_seconds": 394
+  },
+  "first_alert_lead_seconds": 601607,
+  "first_high_lead_seconds": 601607,
+  "first_critical_lead_seconds": 134969
+ }
+}

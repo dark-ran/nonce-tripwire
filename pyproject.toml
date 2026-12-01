@@ -1,0 +1,12 @@
+[project]
+name = "nonce-tripwire"
+version = "0.1.0"
+description = "Durable-nonce tripwire for Squads v4 multisigs (defensive monitoring)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+[project.scripts]
+tripwire = "tripwire.cli:main"
+[tool.setuptools.package-data]
+tripwire = ["data/*.json"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

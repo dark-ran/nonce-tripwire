@@ -1,0 +1,9 @@
+[custos] validating: rpc=https://api.mainnet-beta.solana.com cluster=mainnet watching=3
+(node:667498) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[custos]   rpc reachable
+[custos]   2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 exists
+[custos]   7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC exists
+[custos]   EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc exists
+[custos] validation OK
+exit 0

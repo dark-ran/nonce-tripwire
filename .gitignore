@@ -1,0 +1,10 @@
+keys/
+.cache/
+devnet/node_modules/
+eval/fp_runs.jsonl
+__pycache__/
+.pytest_cache/
+*.log
+tmp/
+keys/
+val.pid

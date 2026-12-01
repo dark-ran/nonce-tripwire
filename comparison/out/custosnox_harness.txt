@@ -1,0 +1,10 @@
+(node:669266) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+## 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 previousData=null(첫 관측) -> alerts=0
+## 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 previousData=자기자신(변화 없음) -> alerts=0
+## 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC previousData=null(첫 관측) -> alerts=1
+{"detector":"privileged-nonce","severity":"critical","subject":"Nonce account 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC initialized with authority 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8","context":{"reason":"nonce_initialized","account":"7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC","authority":"39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8"}}
+## 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC previousData=자기자신(변화 없음) -> alerts=0
+## EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc previousData=null(첫 관측) -> alerts=1
+{"detector":"privileged-nonce","severity":"critical","subject":"Nonce account EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc initialized with authority 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924","context":{"reason":"nonce_initialized","account":"EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc","authority":"6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924"}}
+## EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc previousData=자기자신(변화 없음) -> alerts=0

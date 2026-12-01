@@ -1,0 +1,188 @@
+{
+ "tool": "nonce-tripwire",
+ "multisig": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw",
+ "generated_at": "2026-12-01T14:38:59+00:00",
+ "level": "WARN",
+ "quorum": {
+  "k": 1,
+  "r": 1
+ },
+ "min_removals": 0,
+ "state": {
+  "threshold": 2,
+  "time_lock": 0,
+  "members": [
+   "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "GdTPLoaNniWHVNv4HxvFJnTVmjRDAcSJfCS2SLSmFYGa",
+   "HERKAX4v2wTk8d28pRsJjfAbsaiEex3b1QtSzXGb7zBG",
+   "HYHy9ZyvztGDGAv1N8Sw2KM4hB1bxjXo1ESnZ7yYo8Ur"
+  ],
+  "config_authority": "11111111111111111111111111111111",
+  "masks": {
+   "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS": 7,
+   "GdTPLoaNniWHVNv4HxvFJnTVmjRDAcSJfCS2SLSmFYGa": 7,
+   "HERKAX4v2wTk8d28pRsJjfAbsaiEex3b1QtSzXGb7zBG": 7,
+   "HYHy9ZyvztGDGAv1N8Sw2KM4hB1bxjXo1ESnZ7yYo8Ur": 5
+  }
+ },
+ "alerts": [
+  {
+   "ts": 1794426672,
+   "level": "WARN",
+   "posture": "WARN",
+   "codes": [
+    "S1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o was created and paid by its own authority, member DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS (self-created, no outside funder)"
+   ]
+  },
+  {
+   "ts": 1794426672,
+   "level": "WARN",
+   "posture": "WARN",
+   "codes": [
+    "S1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz was created and paid by its own authority, member DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS (self-created, no outside funder)"
+   ]
+  }
+ ],
+ "nonces": [
+  {
+   "nonce": "3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o",
+   "authority": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "created_ts": 1794426672,
+   "created_sig": "4wa1zupzJy2i6WevU6JgbAe8QE7YLXc1XxHEJZs3Vit1xVhe9sm2fC6AxaD6TvTT9Bwdmt6pXTw4dkQpYCNAaNcD",
+   "payer": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "signers": [
+    "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "verified": true,
+   "self_created": true,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz",
+   "authority": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "created_ts": 1794426672,
+   "created_sig": "4wa1zupzJy2i6WevU6JgbAe8QE7YLXc1XxHEJZs3Vit1xVhe9sm2fC6AxaD6TvTT9Bwdmt6pXTw4dkQpYCNAaNcD",
+   "payer": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "signers": [
+    "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "verified": true,
+   "self_created": true,
+   "member_held": true,
+   "whitelisted": false
+  }
+ ],
+ "proposals": [],
+ "timeline": [],
+ "remediation": [
+  {
+   "id": "replace_member:DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "severity": "WARN",
+   "kind": "replace_member",
+   "min_removals_hint": "k - threshold + 1",
+   "target": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "explanation_ko": "멤버 DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS가 권한자인 durable nonce(3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o, FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz)가 있습니다. 이 키로 미리 서명된 트랜잭션은 멤버를 교체하면 Squads가 NotAMember로 거부합니다. 새 키로 교체하는 config 제안을 만들고 정족수가 승인·실행하세요. 키 교체 전에 해당 멤버가 새 키를 안전하게 발급·보관했는지 확인하십시오.",
+   "explanation_en": "Member DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS is authority of live durable nonce(s) 3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o, FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz. Pre-signed transactions from this key stop working once the member is replaced (Squads rejects non-members). Propose the replacement and have a quorum approve and execute it.",
+   "call": {
+    "fn": "multisig.instructions.configTransactionCreate",
+    "params": {
+     "multisigPda": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw",
+     "creator": "<ANY_PROPOSER_MEMBER>",
+     "transactionIndex": "<multisig.transactionIndex + 1>",
+     "actions": [
+      {
+       "__kind": "RemoveMember",
+       "oldMember": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS"
+      },
+      {
+       "__kind": "AddMember",
+       "newMember": {
+        "key": "<NEW_MEMBER_KEY>",
+        "permissions": {
+         "mask": 7
+        }
+       }
+      }
+     ],
+     "memo": "Tripwire: replace member holding durable nonce"
+    },
+    "then": [
+     "proposalCreate",
+     "proposalApprove x threshold",
+     "configTransactionExecute"
+    ]
+   },
+   "whitelisted": false,
+   "limits": "Only effective if quorum members are reachable; the nonce itself stays alive (holder can advance it, an attacker-held authority cannot be revoked by us)."
+  },
+  {
+   "id": "restore_time_lock",
+   "severity": "WARN",
+   "kind": "restore_time_lock",
+   "target": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw",
+   "explanation_ko": "시간잠금이 0초입니다. 86400초로 올리면 승인된 제안이 실행되기 전에 사람이 보고 대응할 수 있는 대기 구간이 생깁니다.",
+   "explanation_en": "time_lock is 0s. Raising it to 86400s creates a window between approval and execution in which humans can react.",
+   "call": {
+    "fn": "multisig.instructions.configTransactionCreate",
+    "params": {
+     "multisigPda": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw",
+     "actions": [
+      {
+       "__kind": "SetTimeLock",
+       "newTimeLock": 86400
+      }
+     ],
+     "memo": "Tripwire: restore time lock"
+    },
+    "then": [
+     "proposalCreate",
+     "proposalApprove x threshold",
+     "configTransactionExecute"
+    ]
+   },
+   "limits": "Changing config itself goes through the same quorum; with time_lock 0 the change executes immediately."
+  },
+  {
+   "id": "self_invalidate:DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "severity": "INFO",
+   "kind": "self_invalidate",
+   "target": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS",
+   "explanation_ko": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.",
+   "explanation_en": "If DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.",
+   "call": {
+    "fn": "SystemProgram.nonceAdvance",
+    "params": {
+     "noncePubkey": [
+      "3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o",
+      "FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz"
+     ],
+     "authorizedPubkey": "DNJGLJqV6kd43S2gepkbGFHi4mumdHeaiUb8AA6memqS"
+    },
+    "then": []
+   },
+   "limits": "Needs the holder key; a key already compromised cannot be trusted to do this."
+  }
+ ],
+ "meta": {
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "history_per_member": 30,
+  "days": 30,
+  "gpa_ok": true,
+  "rpc_calls": 16
+ }
+}

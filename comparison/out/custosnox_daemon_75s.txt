@@ -1,0 +1,8 @@
+[custos] rpc=https://api.mainnet-beta.solana.com cluster=mainnet watching=3 detectors=6
+(node:667549) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[custos] subscribe account=2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 program=SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf
+[custos] subscribe account=7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC program=11111111111111111111111111111111
+[custos] subscribe account=EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc program=11111111111111111111111111111111
+[custos] received SIGINT, shutting down
+exit 124

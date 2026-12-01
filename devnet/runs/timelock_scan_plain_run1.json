@@ -1,0 +1,3037 @@
+{
+ "tool": "nonce-tripwire",
+ "multisig": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+ "generated_at": "2026-12-01T14:02:57+00:00",
+ "level": "CRITICAL",
+ "quorum": {
+  "k": 2,
+  "r": 0
+ },
+ "min_removals": 1,
+ "state": {
+  "threshold": 2,
+  "time_lock": 60,
+  "members": [
+   "4eETEku46mMxeVcBXTWNr2RJEdEuNnh2FiMFLJAZMzop",
+   "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "8dg5s3eS5AcUyZbtnRCs4EBrzWN3YD2J9WeuUZGwSrGg",
+   "DGsoXtJTg28ys9aT1KNzRsPd4u2xvBT7Jzm46AfMPJXm",
+   "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+  ],
+  "config_authority": "11111111111111111111111111111111",
+  "masks": {
+   "4eETEku46mMxeVcBXTWNr2RJEdEuNnh2FiMFLJAZMzop": 7,
+   "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1": 7,
+   "8dg5s3eS5AcUyZbtnRCs4EBrzWN3YD2J9WeuUZGwSrGg": 7,
+   "DGsoXtJTg28ys9aT1KNzRsPd4u2xvBT7Jzm46AfMPJXm": 7,
+   "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs": 7
+  }
+ },
+ "alerts": [
+  {
+   "ts": 1796133665,
+   "level": "HIGH",
+   "posture": "HIGH",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce hQY22HodmsDkYzTFdP538S2y5DEpZCLVhnVx17FbMKH has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority",
+    "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1"
+   ]
+  },
+  {
+   "ts": 1796133666,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce k6FmQNf16L985mw9dQ3N1BzTVy77KxNGFCyNZqFGoHS has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133666,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce vtfpuBAsbhkpnDeTCDbe2NbmZwSfAgo7JLrwBR7KYmJ has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133667,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 3EPu5VU6Hc4yMYiifMEwsSpy6bEbdk5F5pNzjJiL6Kqf has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133667,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 3Kb55XPNkGFaZfaGZvdofMnMRwSWimiFGBrcFdjTykeh has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133668,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 3fZ5tR1BHM8i1DhWf62PhXjLWXonAB1TmpdJ4B85wx9E has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133668,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 48VFvPuDQMcTNYwY6gPHBKnghUuEemUezr1mvEWR7QPv has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133669,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5H3RYkxAFTyii35fEfy77c98FaN7aqFVLoCA4CEr2auL has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133669,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5Mjhi6Vy2NY3V24DHwZpMkvVbHKXRR4bwd282sjm4X4g has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133670,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5Y31vJrNtr2p9BKUriu7HUT1MRFADCegAowZKTSawAE3 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133670,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5jJL7JZpjRajLRei5Sf8eM1akwCVhC8hNyzGdQkix4Qb has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133671,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5yTTJVKMBJZgkuzEpGu1x8m1bfRKtAQvS1rn4zeDqo34 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133671,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 5yX8HPXSwQgsuQb6s2uvQzUYzAuad4i7ThRFCwh26Epf has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133672,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 6M1jDZhvVwt5LSaSMm5U8bN9sR58HqubtwNYYVKRAEug has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133635,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133673,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 74uCyv9oGLFn2gnkWGrdfnrNrfjBbErXgTjC9VnCPuQi has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133674,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 7YhddPhV56rvRgnHh2WsKMQCcPbALfSS5GodeJjyqPb1 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133637,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133675,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 8Xx1hJ9Tr5qPz4qM5bJny75MtDbqbjqvyPrPXZXDmYWf has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133676,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 9V9fEJf9TYZFhWv2q7FtRvgKEhGWaubYoA7ccMcHteXK has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133676,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 9xLpgJgRKJjpdXNjDuFewznK57aLvJJFb6377DZnmqmo has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133677,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AFT4HNDUaNfRzttQaXMW1eUBUZZi4PURT9VWu2UCN3c7 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133677,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AGjYpU6XwVJr9uTCf6vFq9z588JEFFxDYDe1W74F6gKf has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133678,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AUPPRT2oDbydVyqLsuGrCW1vJt26n19LZVc1fPshvywW has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133678,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AdjnBDyf8mctoxNpbsR5oNZDstUUHUgFbqatfGHyGvAV has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133679,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AnnEHLBKDTe4N25REG2BJCtVWpgNxLnEP3rdDA8Xyomr has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133679,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AsEpwthj9mZb1UY7GidQuHzhBYfnr7fT3jFw1umCWbum has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133680,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AuS7SHMtbcCGpdgSidiqyXAFzCfJFWaPnFvMyXHAV7LQ has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133680,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce BHcm9cozwiyUCkxKA997FDPWP9ekc6iduqLd1zU5g1M4 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133681,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CBEvRRcdwjq4i3jFU5c7nPzAK4NrQn6q9WYCtYEz4kfe has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133681,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CL1qpwfLUWJ1fgRGHR8LZd5h3YGmejJMbsWpRWYfyfXz has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133637,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133683,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CX5y7UQ7Bt3CGcERKVFsdX4VYPJTdcgE3fZwcg3geeKz has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133683,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CXdcCqaxcXAU72kZBrf51UQXLbanMgTERWBtMnMUmgev has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133684,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CwWLhiLXBPzBcYhZRSBGjzL61gd54U3YmvvYqKD3KwQF has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133684,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce D67GzQ1GNgzjSm3ZN5ooDgssPzcZrmgKF2cMtVjuTnRR has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133685,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce DN9F8gtYHCYTxZB7DuFk3AFbAvxGHmepMq3QJpNLKPbV has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133685,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Dq9zjJxmekyzJtNiTSXJ8DMBdpeoqcW3tYi9fn2e2RnM has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133686,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce DzTJrgpq5KdK2RpwAJPuwmX3zpEEhV3XGyFGoBJSKfWx has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133686,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce E46GZnsRVY5zMSMhCPWkLrCKNn7nR5PRyatTw1Uj4Xyf has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133687,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce FeAEVQ7EzVnCPuX2ygDjbxGdWZdGqs2cSgQoUteXsQ3j has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133636,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133688,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce FtwNebjnmtRt7osTtVsuFgDGZmMsaza6kKX2m8412Hnv has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133689,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce G8HwjxZzeinvdnwwsfq4AYVfcmh9Z9jypSG6YLjF3NUd has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133689,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce GVLi5BrVMzXjDWPBUBKkNRmWEduRkqBs11sD56ofgEhP has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133690,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce GzbEPVqGGvUQU6KaPsgnXux8zw7i41gzXFZ7EuWe8hn7 has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133690,
+   "level": "WARN",
+   "posture": "HIGH",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce H7wHch3DmqvSLC9k3cviNpY1ieWkM7m9kcXiWuV8ezoF has member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 as authority"
+   ]
+  },
+  {
+   "ts": 1796133692,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1",
+    "P"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 51YBgFfeUJ9pjrRcGsjnwLyqu4a7NhyZ3xya4a1Qoje has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority",
+    "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0"
+   ]
+  },
+  {
+   "ts": 1796133693,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 8NBsR6XiMCZ6CBkZ9wMTxPCddKwmNAfFqiKje6tgq4m has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133693,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce PHbvur5qpWWt8xkG8dGtaDoPj8QS85iDQaXBKAjDnjN has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133635,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "F1",
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority",
+    "one funder Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij created nonces for 2 different members"
+   ]
+  },
+  {
+   "ts": 1796133634,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133696,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2C7xeinuKG7czEJ2grLXrXTLTCupdxqvuF7nEpEioryW has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133696,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2LgA9VBHoov6nr7dyiombbLBX8ehjZ25RHqKx4Bz8ASb has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133697,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2Ra5GPuDovBSJ1PUtLjpPDizh5GTTdRyajTNEYmfgncU has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133697,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2nAVtPAiQVgkr23XYRYzGCsRfCjnH2bKr83UQydeh9Cm has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133698,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2uYMxx2AD2Ki6rqvF4V41z7WWonL92PSrLY1Kt3RD183 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133698,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 2ybNU1JQNG6kjwn5ZLatzipvKEYqbPgn5UZapPdYcrqm has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133699,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 3axMzpce8jJwsrsD1z6zKPoNSvpuMHCSnjnqiRmRvaed has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133699,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 4Di8UaWd8uRNgmeXnamZkhWP7hNrPdQ9Rdp7HSgfNvCr has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133700,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 4N3bcx4AYGZjqWJWyA22eQdfF8YexwxJeweskUjfuhJv has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133700,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 51dtbK5xwvHZWe4hbxeRiH3qeGNNzMyqxFRrUay3YoF5 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133701,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 55pJGK5seDuRVwLuZfvDdtxqLsTvzvHZTDRuhUmmJqNh has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133701,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 6RJVWETQsqpqhYPCvBjFDwWbZGUjCsKTZvkqKapWNyRn has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133702,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 6x4RubTZrMokrtpmV8jfyVUSEdoPtTFuJdpAsW8Fn8dP has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133702,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 7iN7f7YqjAQGXA5iLdMzmC466q8Qw1vwKu74zBYVDiXc has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133703,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 7of4QvnHEvtjHvdyVC8xDUaWztrBTMr3NepngHz1QnNv has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133703,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 8K3VMjEQTTYvE2PFP6UrprwSu78kgHA2VhmUCUdKRN4L has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133704,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 8zwRhZGhJqHJYPad9RcxbTMRoyWFrJGvGvBKpbAXettS has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133704,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 9LiBvEYMevM1n46Zsd4f4ouah2mQEvS8HS6rJuDtH6VF has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133705,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce 9oZ5hDzMiYwGNzf6PF9T3vCDYL6j6bimBVVogaDHsAz5 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133705,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AVhKjiFcs71YVuLi6yB4PbZfmaVcMe2kXQ3KMFCtaRuC has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133706,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce AwdQfALPyiVpUtKC3LsSGSZWMfVLZxDhG6QkR7yTCLwe has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133706,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce B7d7SvrD9g58sMEDzQZUaMHnqA8qWP1SYy9PmRsLmW1o has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133707,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce BiWTL5NwTzF6zPX5ifRXFCcp9z2S1VXjXXXSFaAeZVtc has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133707,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce BmVy8TDnhxiFJsbbhUmRoywKH2tBVjd9vw6kn3XXMtRt has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133708,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CPmJNCaumYH5F1a5j4Gf8h2ubzoP8E8fQEMo8ywYHD27 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133708,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CTPu4Kwzzioe8uzbgjYmhQJr97r23tFMSLx16RqM8KrZ has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133709,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CWqtm1ZE3kEfmTxXz7EwXCqLDfx4PqPxX9GoAFPZ1oFr has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133709,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce CYNpXm1q81NVABrkotxP6L3cdKpXXLdEnnZY3BRXENX8 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133710,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Cqke2tkzaL3YsL7BtqhLkZK7snqhqo9vqTKr221cFR4m has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133637,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2 has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133711,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce DMFmjH2u4bwbMftmoJwWoqEKxPnZYt7hUDF5LFButMfg has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133712,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Dgqz25fQ2W1hLK9Bwhe1vHgHBjVYbEZgCZeVSSUyvK8V has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133712,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce E5Y79q7tWUtSMJPzVhr57TSR1jr83wFWZz4VezR9z37r has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133713,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Fi3by4ELYi8AP1BHuawZkceU1EJtpNBv3AtfGucbp37B has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133713,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce FjLzrMARKo6xPAM7SJJvUZGDMF5mi8mEvLqKaVtDeZVi has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133714,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce G6FXRZ5BPp9RujQ2yecpyHTbe8GW1JAfg8vdkLoy1r7A has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133714,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce G7BhaPQUc2JJbBH5TcTzSWRDMjgCREL2sir9UF2DEthU has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133715,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce GAuR4CuYyfjPKzbajcAq5UN8Xo7gcnXHP1pSxhLmWyVw has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133715,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce Gd7MnepJdK67gs61bNYhsY2QwBif9cXZR5gQwGh6YvGP has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133716,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce GyGYG9q77S8X5cYSB8VhVyEWAx9MeFExTxBM9EWP21HH has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133716,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce HZNULRQXkhD8sGTxiBRVWhVRCwqeAnAiFdv8sU8WjbKv has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133636,
+   "level": "WARN",
+   "posture": "CRITICAL",
+   "codes": [
+    "N1"
+   ],
+   "sig": null,
+   "messages": [
+    "nonce HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority"
+   ]
+  },
+  {
+   "ts": 1796133639,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "3nSKLLxv3FgsJ9zXPC5F8i4KTh8ZoVQqazN9h1jFaPidVj13D1rKPKbnDSsskHmuxwyAwnSLLGnfPQgeQuw4g2iK",
+   "messages": [
+    "member nonce 6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi advanced with Squads ops ['proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133640,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "QWghVVYpY5p9qCEizbrhTTMZiTU7q2EZ8yVLT5EpggSKJ13tq3f3FLEo3XzkobByd2aEnNBA4kDniTr6sMDCyrF",
+   "messages": [
+    "member nonce Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133641,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "7W8orBcvGZcyKmRJ1pWdhhWc14mDUESJkHpnYWRBdbLKFu6y6pqRaLeKhMYL8gqxfrj1cX24Vp1Z3EuwYTLV73d",
+   "messages": [
+    "member nonce FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po advanced with Squads ops ['proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133642,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "5TAewgiubj68hF19aWNauD4eXpJu8svZyZ43nMd2C4yYZG2dnoy3F1jkDcsd4z89QmgjPjmU9aHVyKL7KB9zCVnW",
+   "messages": [
+    "member nonce HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133643,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "4MBNKtw7ZUoPZ4B5TVidChGCqWwMR17BmiXsb1zpnPSfEBrwQU1wyuZS1UxzVaYPKwbEDozcf3ioBrhxqTdx3BNe",
+   "messages": [
+    "member nonce 8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t advanced with Squads ops ['proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133644,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "mSTNYBbTT5Dmt9vx7DFcw9nrncyaiUNEU3obfmeuz4UPZBGNXQXN3KVxVqZs7rZPRpBph97snbL2ciDGqLS1rUM",
+   "messages": [
+    "member nonce DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2 advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  },
+  {
+   "ts": 1796133645,
+   "level": "CRITICAL",
+   "posture": "CRITICAL",
+   "codes": [
+    "U1"
+   ],
+   "sig": "45ivWM3VX4MZ8QvqVgSLN8mVeksekGFwPZtbh4WvC7VYjpwXM5pupewUcjKotL9QaCFt6iKHaQezT9kkAay6FMc7",
+   "messages": [
+    "member nonce CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG advanced with Squads ops ['proposalApprove'] (post-hoc: attack in progress)"
+   ]
+  }
+ ],
+ "nonces": [
+  {
+   "nonce": "hQY22HodmsDkYzTFdP538S2y5DEpZCLVhnVx17FbMKH",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "k6FmQNf16L985mw9dQ3N1BzTVy77KxNGFCyNZqFGoHS",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "vtfpuBAsbhkpnDeTCDbe2NbmZwSfAgo7JLrwBR7KYmJ",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "3EPu5VU6Hc4yMYiifMEwsSpy6bEbdk5F5pNzjJiL6Kqf",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "3Kb55XPNkGFaZfaGZvdofMnMRwSWimiFGBrcFdjTykeh",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "3fZ5tR1BHM8i1DhWf62PhXjLWXonAB1TmpdJ4B85wx9E",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "48VFvPuDQMcTNYwY6gPHBKnghUuEemUezr1mvEWR7QPv",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5H3RYkxAFTyii35fEfy77c98FaN7aqFVLoCA4CEr2auL",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5Mjhi6Vy2NY3V24DHwZpMkvVbHKXRR4bwd282sjm4X4g",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5Y31vJrNtr2p9BKUriu7HUT1MRFADCegAowZKTSawAE3",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5jJL7JZpjRajLRei5Sf8eM1akwCVhC8hNyzGdQkix4Qb",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5yTTJVKMBJZgkuzEpGu1x8m1bfRKtAQvS1rn4zeDqo34",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5yX8HPXSwQgsuQb6s2uvQzUYzAuad4i7ThRFCwh26Epf",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "6M1jDZhvVwt5LSaSMm5U8bN9sR58HqubtwNYYVKRAEug",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": 1796133635,
+   "created_sig": "5QAZU2uPFyNAf24PkmWKW7AtN9K2baF4TU4CFA5rWU8VjPu3qzPPS8usgojoUqRsydLLwuoVFBahTPQ8oYvpuqV8",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "74uCyv9oGLFn2gnkWGrdfnrNrfjBbErXgTjC9VnCPuQi",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "7YhddPhV56rvRgnHh2WsKMQCcPbALfSS5GodeJjyqPb1",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": 1796133637,
+   "created_sig": "25zPnGHWH8Fc8XzUfbJMcTyXuMDGSNE9dgRHS3yj9nXN63SR3c15XcxMzExzHjZF3qeY5MCs5ciWvfZ2kNfpWk5W",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "8Xx1hJ9Tr5qPz4qM5bJny75MtDbqbjqvyPrPXZXDmYWf",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "9V9fEJf9TYZFhWv2q7FtRvgKEhGWaubYoA7ccMcHteXK",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "9xLpgJgRKJjpdXNjDuFewznK57aLvJJFb6377DZnmqmo",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AFT4HNDUaNfRzttQaXMW1eUBUZZi4PURT9VWu2UCN3c7",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AGjYpU6XwVJr9uTCf6vFq9z588JEFFxDYDe1W74F6gKf",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AUPPRT2oDbydVyqLsuGrCW1vJt26n19LZVc1fPshvywW",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AdjnBDyf8mctoxNpbsR5oNZDstUUHUgFbqatfGHyGvAV",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AnnEHLBKDTe4N25REG2BJCtVWpgNxLnEP3rdDA8Xyomr",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AsEpwthj9mZb1UY7GidQuHzhBYfnr7fT3jFw1umCWbum",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AuS7SHMtbcCGpdgSidiqyXAFzCfJFWaPnFvMyXHAV7LQ",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "BHcm9cozwiyUCkxKA997FDPWP9ekc6iduqLd1zU5g1M4",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CBEvRRcdwjq4i3jFU5c7nPzAK4NrQn6q9WYCtYEz4kfe",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CL1qpwfLUWJ1fgRGHR8LZd5h3YGmejJMbsWpRWYfyfXz",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": 1796133637,
+   "created_sig": "3JXWWs3xRm2AYf2PoCecaqhuLeS8WtfsjPnD2Ufrxi7VwAuuWAxB5i7fdbi96UUQrvJ5bGQGKj6NJntTCgxafK9J",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CX5y7UQ7Bt3CGcERKVFsdX4VYPJTdcgE3fZwcg3geeKz",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CXdcCqaxcXAU72kZBrf51UQXLbanMgTERWBtMnMUmgev",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CwWLhiLXBPzBcYhZRSBGjzL61gd54U3YmvvYqKD3KwQF",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "D67GzQ1GNgzjSm3ZN5ooDgssPzcZrmgKF2cMtVjuTnRR",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "DN9F8gtYHCYTxZB7DuFk3AFbAvxGHmepMq3QJpNLKPbV",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Dq9zjJxmekyzJtNiTSXJ8DMBdpeoqcW3tYi9fn2e2RnM",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "DzTJrgpq5KdK2RpwAJPuwmX3zpEEhV3XGyFGoBJSKfWx",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "E46GZnsRVY5zMSMhCPWkLrCKNn7nR5PRyatTw1Uj4Xyf",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "FeAEVQ7EzVnCPuX2ygDjbxGdWZdGqs2cSgQoUteXsQ3j",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": 1796133636,
+   "created_sig": "jK3GZ2RQ5oTvfxXgDYnhWbCHmCgPXxcUufMkiQ2WNojHE7ZCmoRP75fkSQyVv6QHvTzDPt75zZuRkEWgRPyPdHi",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "FtwNebjnmtRt7osTtVsuFgDGZmMsaza6kKX2m8412Hnv",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "G8HwjxZzeinvdnwwsfq4AYVfcmh9Z9jypSG6YLjF3NUd",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "GVLi5BrVMzXjDWPBUBKkNRmWEduRkqBs11sD56ofgEhP",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "GzbEPVqGGvUQU6KaPsgnXux8zw7i41gzXFZ7EuWe8hn7",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "H7wHch3DmqvSLC9k3cviNpY1ieWkM7m9kcXiWuV8ezoF",
+   "authority": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "51YBgFfeUJ9pjrRcGsjnwLyqu4a7NhyZ3xya4a1Qoje",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "8NBsR6XiMCZ6CBkZ9wMTxPCddKwmNAfFqiKje6tgq4m",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "PHbvur5qpWWt8xkG8dGtaDoPj8QS85iDQaXBKAjDnjN",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": 1796133635,
+   "created_sig": "5CUSxXADjfMjmZ9A5amiBzbaZVg2tttynPDaJYsw5ntoocPjJrc3jwHLXhYtviVt3FUjUBPGo1phmwAvqSTub71U",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": 1796133634,
+   "created_sig": "5MvA7jt9yWK77eedpChQTxuC1r6esqLDCKcetPvsoegToQ8Fqv4C8PVTNSY4oHdUBbuhZWFXb2ZnPB3TZ7qhrBzK",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2C7xeinuKG7czEJ2grLXrXTLTCupdxqvuF7nEpEioryW",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2LgA9VBHoov6nr7dyiombbLBX8ehjZ25RHqKx4Bz8ASb",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2Ra5GPuDovBSJ1PUtLjpPDizh5GTTdRyajTNEYmfgncU",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2nAVtPAiQVgkr23XYRYzGCsRfCjnH2bKr83UQydeh9Cm",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2uYMxx2AD2Ki6rqvF4V41z7WWonL92PSrLY1Kt3RD183",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "2ybNU1JQNG6kjwn5ZLatzipvKEYqbPgn5UZapPdYcrqm",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "3axMzpce8jJwsrsD1z6zKPoNSvpuMHCSnjnqiRmRvaed",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "4Di8UaWd8uRNgmeXnamZkhWP7hNrPdQ9Rdp7HSgfNvCr",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "4N3bcx4AYGZjqWJWyA22eQdfF8YexwxJeweskUjfuhJv",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "51dtbK5xwvHZWe4hbxeRiH3qeGNNzMyqxFRrUay3YoF5",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "55pJGK5seDuRVwLuZfvDdtxqLsTvzvHZTDRuhUmmJqNh",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "6RJVWETQsqpqhYPCvBjFDwWbZGUjCsKTZvkqKapWNyRn",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "6x4RubTZrMokrtpmV8jfyVUSEdoPtTFuJdpAsW8Fn8dP",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "7iN7f7YqjAQGXA5iLdMzmC466q8Qw1vwKu74zBYVDiXc",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "7of4QvnHEvtjHvdyVC8xDUaWztrBTMr3NepngHz1QnNv",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "8K3VMjEQTTYvE2PFP6UrprwSu78kgHA2VhmUCUdKRN4L",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "8zwRhZGhJqHJYPad9RcxbTMRoyWFrJGvGvBKpbAXettS",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "9LiBvEYMevM1n46Zsd4f4ouah2mQEvS8HS6rJuDtH6VF",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "9oZ5hDzMiYwGNzf6PF9T3vCDYL6j6bimBVVogaDHsAz5",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AVhKjiFcs71YVuLi6yB4PbZfmaVcMe2kXQ3KMFCtaRuC",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "AwdQfALPyiVpUtKC3LsSGSZWMfVLZxDhG6QkR7yTCLwe",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "B7d7SvrD9g58sMEDzQZUaMHnqA8qWP1SYy9PmRsLmW1o",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "BiWTL5NwTzF6zPX5ifRXFCcp9z2S1VXjXXXSFaAeZVtc",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "BmVy8TDnhxiFJsbbhUmRoywKH2tBVjd9vw6kn3XXMtRt",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CPmJNCaumYH5F1a5j4Gf8h2ubzoP8E8fQEMo8ywYHD27",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CTPu4Kwzzioe8uzbgjYmhQJr97r23tFMSLx16RqM8KrZ",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CWqtm1ZE3kEfmTxXz7EwXCqLDfx4PqPxX9GoAFPZ1oFr",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "CYNpXm1q81NVABrkotxP6L3cdKpXXLdEnnZY3BRXENX8",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Cqke2tkzaL3YsL7BtqhLkZK7snqhqo9vqTKr221cFR4m",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": 1796133637,
+   "created_sig": "Tv7m59LZqoYuCtB1ep9rKmGyV6ciooehaw6aYNHcS3tzqopjUviy9PEMd6iYEYeCgGXpPjnMM5r5obLsBqRhSnQ",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "DMFmjH2u4bwbMftmoJwWoqEKxPnZYt7hUDF5LFButMfg",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Dgqz25fQ2W1hLK9Bwhe1vHgHBjVYbEZgCZeVSSUyvK8V",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "E5Y79q7tWUtSMJPzVhr57TSR1jr83wFWZz4VezR9z37r",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Fi3by4ELYi8AP1BHuawZkceU1EJtpNBv3AtfGucbp37B",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "FjLzrMARKo6xPAM7SJJvUZGDMF5mi8mEvLqKaVtDeZVi",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "G6FXRZ5BPp9RujQ2yecpyHTbe8GW1JAfg8vdkLoy1r7A",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "G7BhaPQUc2JJbBH5TcTzSWRDMjgCREL2sir9UF2DEthU",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "GAuR4CuYyfjPKzbajcAq5UN8Xo7gcnXHP1pSxhLmWyVw",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "Gd7MnepJdK67gs61bNYhsY2QwBif9cXZR5gQwGh6YvGP",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "GyGYG9q77S8X5cYSB8VhVyEWAx9MeFExTxBM9EWP21HH",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "HZNULRQXkhD8sGTxiBRVWhVRCwqeAnAiFdv8sU8WjbKv",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": null,
+   "created_sig": null,
+   "payer": null,
+   "signers": [],
+   "alive": true,
+   "a2": null,
+   "init_authority": null,
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW",
+   "authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "created_ts": 1796133636,
+   "created_sig": "2R2Ch1GAzyBHrGMd3T8HZfomDbazB5VmiYqnQDTkqFeBA9Wspgyfrw3RoFWHirhfz3Z2rPHBaa5HVmpTAxhGzX4F",
+   "payer": "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+   "signers": [
+    "Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij",
+    "HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "verified": true,
+   "self_created": false,
+   "member_held": true,
+   "whitelisted": false
+  }
+ ],
+ "proposals": [
+  {
+   "proposal": "FQqxLbEq5rmjTxDPqFyMyKHJDGPkdxsVxRSchfBYkPus",
+   "transaction_index": 1,
+   "status": "Approved",
+   "timestamp": 1796133639,
+   "approved": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "cancelled": []
+  },
+  {
+   "proposal": "2dR3w4FJhiXfyUWMkkMHQ9yFRZxFyGeF83eYhWEhmwc4",
+   "transaction_index": 3,
+   "status": "Approved",
+   "timestamp": 1796133643,
+   "approved": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "cancelled": []
+  },
+  {
+   "proposal": "qX3EUYZzwwSiG7R8zwRCNku2x6583WwMZPzEP35m6jH",
+   "transaction_index": 4,
+   "status": "Approved",
+   "timestamp": 1796133645,
+   "approved": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "cancelled": []
+  },
+  {
+   "proposal": "4CowRxhzhXzA5CtpCD7EWjjPHzvpuPWMKqYLynjzfbnE",
+   "transaction_index": 5,
+   "status": "Active",
+   "timestamp": 1796133650,
+   "approved": [],
+   "cancelled": []
+  }
+ ],
+ "timeline": [],
+ "remediation": [
+  {
+   "id": "replace_member:5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "severity": "CRITICAL",
+   "kind": "replace_member",
+   "min_removals_hint": "k - threshold + 1",
+   "target": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "explanation_ko": "멤버 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1가 권한자인 durable nonce(hQY22HodmsDkYzTFdP538S2y5DEpZCLVhnVx17FbMKH, k6FmQNf16L985mw9dQ3N1BzTVy77KxNGFCyNZqFGoHS, vtfpuBAsbhkpnDeTCDbe2NbmZwSfAgo7JLrwBR7KYmJ, 3EPu5VU6Hc4yMYiifMEwsSpy6bEbdk5F5pNzjJiL6Kqf, 3Kb55XPNkGFaZfaGZvdofMnMRwSWimiFGBrcFdjTykeh, 3fZ5tR1BHM8i1DhWf62PhXjLWXonAB1TmpdJ4B85wx9E, 48VFvPuDQMcTNYwY6gPHBKnghUuEemUezr1mvEWR7QPv, 5H3RYkxAFTyii35fEfy77c98FaN7aqFVLoCA4CEr2auL, 5Mjhi6Vy2NY3V24DHwZpMkvVbHKXRR4bwd282sjm4X4g, 5Y31vJrNtr2p9BKUriu7HUT1MRFADCegAowZKTSawAE3, 5jJL7JZpjRajLRei5Sf8eM1akwCVhC8hNyzGdQkix4Qb, 5yTTJVKMBJZgkuzEpGu1x8m1bfRKtAQvS1rn4zeDqo34, 5yX8HPXSwQgsuQb6s2uvQzUYzAuad4i7ThRFCwh26Epf, 6M1jDZhvVwt5LSaSMm5U8bN9sR58HqubtwNYYVKRAEug, 6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi, 74uCyv9oGLFn2gnkWGrdfnrNrfjBbErXgTjC9VnCPuQi, 7YhddPhV56rvRgnHh2WsKMQCcPbALfSS5GodeJjyqPb1, 8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t, 8Xx1hJ9Tr5qPz4qM5bJny75MtDbqbjqvyPrPXZXDmYWf, 9V9fEJf9TYZFhWv2q7FtRvgKEhGWaubYoA7ccMcHteXK, 9xLpgJgRKJjpdXNjDuFewznK57aLvJJFb6377DZnmqmo, AFT4HNDUaNfRzttQaXMW1eUBUZZi4PURT9VWu2UCN3c7, AGjYpU6XwVJr9uTCf6vFq9z588JEFFxDYDe1W74F6gKf, AUPPRT2oDbydVyqLsuGrCW1vJt26n19LZVc1fPshvywW, AdjnBDyf8mctoxNpbsR5oNZDstUUHUgFbqatfGHyGvAV, AnnEHLBKDTe4N25REG2BJCtVWpgNxLnEP3rdDA8Xyomr, AsEpwthj9mZb1UY7GidQuHzhBYfnr7fT3jFw1umCWbum, AuS7SHMtbcCGpdgSidiqyXAFzCfJFWaPnFvMyXHAV7LQ, BHcm9cozwiyUCkxKA997FDPWP9ekc6iduqLd1zU5g1M4, CBEvRRcdwjq4i3jFU5c7nPzAK4NrQn6q9WYCtYEz4kfe, CL1qpwfLUWJ1fgRGHR8LZd5h3YGmejJMbsWpRWYfyfXz, CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG, CX5y7UQ7Bt3CGcERKVFsdX4VYPJTdcgE3fZwcg3geeKz, CXdcCqaxcXAU72kZBrf51UQXLbanMgTERWBtMnMUmgev, CwWLhiLXBPzBcYhZRSBGjzL61gd54U3YmvvYqKD3KwQF, D67GzQ1GNgzjSm3ZN5ooDgssPzcZrmgKF2cMtVjuTnRR, DN9F8gtYHCYTxZB7DuFk3AFbAvxGHmepMq3QJpNLKPbV, Dq9zjJxmekyzJtNiTSXJ8DMBdpeoqcW3tYi9fn2e2RnM, DzTJrgpq5KdK2RpwAJPuwmX3zpEEhV3XGyFGoBJSKfWx, E46GZnsRVY5zMSMhCPWkLrCKNn7nR5PRyatTw1Uj4Xyf, FeAEVQ7EzVnCPuX2ygDjbxGdWZdGqs2cSgQoUteXsQ3j, FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po, FtwNebjnmtRt7osTtVsuFgDGZmMsaza6kKX2m8412Hnv, G8HwjxZzeinvdnwwsfq4AYVfcmh9Z9jypSG6YLjF3NUd, GVLi5BrVMzXjDWPBUBKkNRmWEduRkqBs11sD56ofgEhP, GzbEPVqGGvUQU6KaPsgnXux8zw7i41gzXFZ7EuWe8hn7, H7wHch3DmqvSLC9k3cviNpY1ieWkM7m9kcXiWuV8ezoF)가 있습니다. 이 키로 미리 서명된 트랜잭션은 멤버를 교체하면 Squads가 NotAMember로 거부합니다. 새 키로 교체하는 config 제안을 만들고 정족수가 승인·실행하세요. 키 교체 전에 해당 멤버가 새 키를 안전하게 발급·보관했는지 확인하십시오.",
+   "explanation_en": "Member 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 is authority of live durable nonce(s) hQY22HodmsDkYzTFdP538S2y5DEpZCLVhnVx17FbMKH, k6FmQNf16L985mw9dQ3N1BzTVy77KxNGFCyNZqFGoHS, vtfpuBAsbhkpnDeTCDbe2NbmZwSfAgo7JLrwBR7KYmJ, 3EPu5VU6Hc4yMYiifMEwsSpy6bEbdk5F5pNzjJiL6Kqf, 3Kb55XPNkGFaZfaGZvdofMnMRwSWimiFGBrcFdjTykeh, 3fZ5tR1BHM8i1DhWf62PhXjLWXonAB1TmpdJ4B85wx9E, 48VFvPuDQMcTNYwY6gPHBKnghUuEemUezr1mvEWR7QPv, 5H3RYkxAFTyii35fEfy77c98FaN7aqFVLoCA4CEr2auL, 5Mjhi6Vy2NY3V24DHwZpMkvVbHKXRR4bwd282sjm4X4g, 5Y31vJrNtr2p9BKUriu7HUT1MRFADCegAowZKTSawAE3, 5jJL7JZpjRajLRei5Sf8eM1akwCVhC8hNyzGdQkix4Qb, 5yTTJVKMBJZgkuzEpGu1x8m1bfRKtAQvS1rn4zeDqo34, 5yX8HPXSwQgsuQb6s2uvQzUYzAuad4i7ThRFCwh26Epf, 6M1jDZhvVwt5LSaSMm5U8bN9sR58HqubtwNYYVKRAEug, 6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi, 74uCyv9oGLFn2gnkWGrdfnrNrfjBbErXgTjC9VnCPuQi, 7YhddPhV56rvRgnHh2WsKMQCcPbALfSS5GodeJjyqPb1, 8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t, 8Xx1hJ9Tr5qPz4qM5bJny75MtDbqbjqvyPrPXZXDmYWf, 9V9fEJf9TYZFhWv2q7FtRvgKEhGWaubYoA7ccMcHteXK, 9xLpgJgRKJjpdXNjDuFewznK57aLvJJFb6377DZnmqmo, AFT4HNDUaNfRzttQaXMW1eUBUZZi4PURT9VWu2UCN3c7, AGjYpU6XwVJr9uTCf6vFq9z588JEFFxDYDe1W74F6gKf, AUPPRT2oDbydVyqLsuGrCW1vJt26n19LZVc1fPshvywW, AdjnBDyf8mctoxNpbsR5oNZDstUUHUgFbqatfGHyGvAV, AnnEHLBKDTe4N25REG2BJCtVWpgNxLnEP3rdDA8Xyomr, AsEpwthj9mZb1UY7GidQuHzhBYfnr7fT3jFw1umCWbum, AuS7SHMtbcCGpdgSidiqyXAFzCfJFWaPnFvMyXHAV7LQ, BHcm9cozwiyUCkxKA997FDPWP9ekc6iduqLd1zU5g1M4, CBEvRRcdwjq4i3jFU5c7nPzAK4NrQn6q9WYCtYEz4kfe, CL1qpwfLUWJ1fgRGHR8LZd5h3YGmejJMbsWpRWYfyfXz, CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG, CX5y7UQ7Bt3CGcERKVFsdX4VYPJTdcgE3fZwcg3geeKz, CXdcCqaxcXAU72kZBrf51UQXLbanMgTERWBtMnMUmgev, CwWLhiLXBPzBcYhZRSBGjzL61gd54U3YmvvYqKD3KwQF, D67GzQ1GNgzjSm3ZN5ooDgssPzcZrmgKF2cMtVjuTnRR, DN9F8gtYHCYTxZB7DuFk3AFbAvxGHmepMq3QJpNLKPbV, Dq9zjJxmekyzJtNiTSXJ8DMBdpeoqcW3tYi9fn2e2RnM, DzTJrgpq5KdK2RpwAJPuwmX3zpEEhV3XGyFGoBJSKfWx, E46GZnsRVY5zMSMhCPWkLrCKNn7nR5PRyatTw1Uj4Xyf, FeAEVQ7EzVnCPuX2ygDjbxGdWZdGqs2cSgQoUteXsQ3j, FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po, FtwNebjnmtRt7osTtVsuFgDGZmMsaza6kKX2m8412Hnv, G8HwjxZzeinvdnwwsfq4AYVfcmh9Z9jypSG6YLjF3NUd, GVLi5BrVMzXjDWPBUBKkNRmWEduRkqBs11sD56ofgEhP, GzbEPVqGGvUQU6KaPsgnXux8zw7i41gzXFZ7EuWe8hn7, H7wHch3DmqvSLC9k3cviNpY1ieWkM7m9kcXiWuV8ezoF. Pre-signed transactions from this key stop working once the member is replaced (Squads rejects non-members). Propose the replacement and have a quorum approve and execute it.",
+   "call": {
+    "fn": "multisig.instructions.configTransactionCreate",
+    "params": {
+     "multisigPda": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+     "creator": "<ANY_PROPOSER_MEMBER>",
+     "transactionIndex": "<multisig.transactionIndex + 1>",
+     "actions": [
+      {
+       "__kind": "RemoveMember",
+       "oldMember": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1"
+      },
+      {
+       "__kind": "AddMember",
+       "newMember": {
+        "key": "<NEW_MEMBER_KEY>",
+        "permissions": {
+         "mask": 7
+        }
+       }
+      }
+     ],
+     "memo": "Tripwire: replace member holding durable nonce"
+    },
+    "then": [
+     "proposalCreate",
+     "proposalApprove x threshold",
+     "configTransactionExecute"
+    ]
+   },
+   "whitelisted": false,
+   "limits": "Only effective if quorum members are reachable; the nonce itself stays alive (holder can advance it, an attacker-held authority cannot be revoked by us)."
+  },
+  {
+   "id": "replace_member:FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "severity": "CRITICAL",
+   "kind": "replace_member",
+   "min_removals_hint": "k - threshold + 1",
+   "target": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "explanation_ko": "멤버 FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs가 권한자인 durable nonce(51YBgFfeUJ9pjrRcGsjnwLyqu4a7NhyZ3xya4a1Qoje, 8NBsR6XiMCZ6CBkZ9wMTxPCddKwmNAfFqiKje6tgq4m, PHbvur5qpWWt8xkG8dGtaDoPj8QS85iDQaXBKAjDnjN, Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY, fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1, 2C7xeinuKG7czEJ2grLXrXTLTCupdxqvuF7nEpEioryW, 2LgA9VBHoov6nr7dyiombbLBX8ehjZ25RHqKx4Bz8ASb, 2Ra5GPuDovBSJ1PUtLjpPDizh5GTTdRyajTNEYmfgncU, 2nAVtPAiQVgkr23XYRYzGCsRfCjnH2bKr83UQydeh9Cm, 2uYMxx2AD2Ki6rqvF4V41z7WWonL92PSrLY1Kt3RD183, 2ybNU1JQNG6kjwn5ZLatzipvKEYqbPgn5UZapPdYcrqm, 3axMzpce8jJwsrsD1z6zKPoNSvpuMHCSnjnqiRmRvaed, 4Di8UaWd8uRNgmeXnamZkhWP7hNrPdQ9Rdp7HSgfNvCr, 4N3bcx4AYGZjqWJWyA22eQdfF8YexwxJeweskUjfuhJv, 51dtbK5xwvHZWe4hbxeRiH3qeGNNzMyqxFRrUay3YoF5, 55pJGK5seDuRVwLuZfvDdtxqLsTvzvHZTDRuhUmmJqNh, 6RJVWETQsqpqhYPCvBjFDwWbZGUjCsKTZvkqKapWNyRn, 6x4RubTZrMokrtpmV8jfyVUSEdoPtTFuJdpAsW8Fn8dP, 7iN7f7YqjAQGXA5iLdMzmC466q8Qw1vwKu74zBYVDiXc, 7of4QvnHEvtjHvdyVC8xDUaWztrBTMr3NepngHz1QnNv, 8K3VMjEQTTYvE2PFP6UrprwSu78kgHA2VhmUCUdKRN4L, 8zwRhZGhJqHJYPad9RcxbTMRoyWFrJGvGvBKpbAXettS, 9LiBvEYMevM1n46Zsd4f4ouah2mQEvS8HS6rJuDtH6VF, 9oZ5hDzMiYwGNzf6PF9T3vCDYL6j6bimBVVogaDHsAz5, AVhKjiFcs71YVuLi6yB4PbZfmaVcMe2kXQ3KMFCtaRuC, AwdQfALPyiVpUtKC3LsSGSZWMfVLZxDhG6QkR7yTCLwe, B7d7SvrD9g58sMEDzQZUaMHnqA8qWP1SYy9PmRsLmW1o, BiWTL5NwTzF6zPX5ifRXFCcp9z2S1VXjXXXSFaAeZVtc, BmVy8TDnhxiFJsbbhUmRoywKH2tBVjd9vw6kn3XXMtRt, CPmJNCaumYH5F1a5j4Gf8h2ubzoP8E8fQEMo8ywYHD27, CTPu4Kwzzioe8uzbgjYmhQJr97r23tFMSLx16RqM8KrZ, CWqtm1ZE3kEfmTxXz7EwXCqLDfx4PqPxX9GoAFPZ1oFr, CYNpXm1q81NVABrkotxP6L3cdKpXXLdEnnZY3BRXENX8, Cqke2tkzaL3YsL7BtqhLkZK7snqhqo9vqTKr221cFR4m, DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2, DMFmjH2u4bwbMftmoJwWoqEKxPnZYt7hUDF5LFButMfg, Dgqz25fQ2W1hLK9Bwhe1vHgHBjVYbEZgCZeVSSUyvK8V, E5Y79q7tWUtSMJPzVhr57TSR1jr83wFWZz4VezR9z37r, Fi3by4ELYi8AP1BHuawZkceU1EJtpNBv3AtfGucbp37B, FjLzrMARKo6xPAM7SJJvUZGDMF5mi8mEvLqKaVtDeZVi, G6FXRZ5BPp9RujQ2yecpyHTbe8GW1JAfg8vdkLoy1r7A, G7BhaPQUc2JJbBH5TcTzSWRDMjgCREL2sir9UF2DEthU, GAuR4CuYyfjPKzbajcAq5UN8Xo7gcnXHP1pSxhLmWyVw, Gd7MnepJdK67gs61bNYhsY2QwBif9cXZR5gQwGh6YvGP, GyGYG9q77S8X5cYSB8VhVyEWAx9MeFExTxBM9EWP21HH, HZNULRQXkhD8sGTxiBRVWhVRCwqeAnAiFdv8sU8WjbKv, HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW)가 있습니다. 이 키로 미리 서명된 트랜잭션은 멤버를 교체하면 Squads가 NotAMember로 거부합니다. 새 키로 교체하는 config 제안을 만들고 정족수가 승인·실행하세요. 키 교체 전에 해당 멤버가 새 키를 안전하게 발급·보관했는지 확인하십시오.",
+   "explanation_en": "Member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs is authority of live durable nonce(s) 51YBgFfeUJ9pjrRcGsjnwLyqu4a7NhyZ3xya4a1Qoje, 8NBsR6XiMCZ6CBkZ9wMTxPCddKwmNAfFqiKje6tgq4m, PHbvur5qpWWt8xkG8dGtaDoPj8QS85iDQaXBKAjDnjN, Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY, fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1, 2C7xeinuKG7czEJ2grLXrXTLTCupdxqvuF7nEpEioryW, 2LgA9VBHoov6nr7dyiombbLBX8ehjZ25RHqKx4Bz8ASb, 2Ra5GPuDovBSJ1PUtLjpPDizh5GTTdRyajTNEYmfgncU, 2nAVtPAiQVgkr23XYRYzGCsRfCjnH2bKr83UQydeh9Cm, 2uYMxx2AD2Ki6rqvF4V41z7WWonL92PSrLY1Kt3RD183, 2ybNU1JQNG6kjwn5ZLatzipvKEYqbPgn5UZapPdYcrqm, 3axMzpce8jJwsrsD1z6zKPoNSvpuMHCSnjnqiRmRvaed, 4Di8UaWd8uRNgmeXnamZkhWP7hNrPdQ9Rdp7HSgfNvCr, 4N3bcx4AYGZjqWJWyA22eQdfF8YexwxJeweskUjfuhJv, 51dtbK5xwvHZWe4hbxeRiH3qeGNNzMyqxFRrUay3YoF5, 55pJGK5seDuRVwLuZfvDdtxqLsTvzvHZTDRuhUmmJqNh, 6RJVWETQsqpqhYPCvBjFDwWbZGUjCsKTZvkqKapWNyRn, 6x4RubTZrMokrtpmV8jfyVUSEdoPtTFuJdpAsW8Fn8dP, 7iN7f7YqjAQGXA5iLdMzmC466q8Qw1vwKu74zBYVDiXc, 7of4QvnHEvtjHvdyVC8xDUaWztrBTMr3NepngHz1QnNv, 8K3VMjEQTTYvE2PFP6UrprwSu78kgHA2VhmUCUdKRN4L, 8zwRhZGhJqHJYPad9RcxbTMRoyWFrJGvGvBKpbAXettS, 9LiBvEYMevM1n46Zsd4f4ouah2mQEvS8HS6rJuDtH6VF, 9oZ5hDzMiYwGNzf6PF9T3vCDYL6j6bimBVVogaDHsAz5, AVhKjiFcs71YVuLi6yB4PbZfmaVcMe2kXQ3KMFCtaRuC, AwdQfALPyiVpUtKC3LsSGSZWMfVLZxDhG6QkR7yTCLwe, B7d7SvrD9g58sMEDzQZUaMHnqA8qWP1SYy9PmRsLmW1o, BiWTL5NwTzF6zPX5ifRXFCcp9z2S1VXjXXXSFaAeZVtc, BmVy8TDnhxiFJsbbhUmRoywKH2tBVjd9vw6kn3XXMtRt, CPmJNCaumYH5F1a5j4Gf8h2ubzoP8E8fQEMo8ywYHD27, CTPu4Kwzzioe8uzbgjYmhQJr97r23tFMSLx16RqM8KrZ, CWqtm1ZE3kEfmTxXz7EwXCqLDfx4PqPxX9GoAFPZ1oFr, CYNpXm1q81NVABrkotxP6L3cdKpXXLdEnnZY3BRXENX8, Cqke2tkzaL3YsL7BtqhLkZK7snqhqo9vqTKr221cFR4m, DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2, DMFmjH2u4bwbMftmoJwWoqEKxPnZYt7hUDF5LFButMfg, Dgqz25fQ2W1hLK9Bwhe1vHgHBjVYbEZgCZeVSSUyvK8V, E5Y79q7tWUtSMJPzVhr57TSR1jr83wFWZz4VezR9z37r, Fi3by4ELYi8AP1BHuawZkceU1EJtpNBv3AtfGucbp37B, FjLzrMARKo6xPAM7SJJvUZGDMF5mi8mEvLqKaVtDeZVi, G6FXRZ5BPp9RujQ2yecpyHTbe8GW1JAfg8vdkLoy1r7A, G7BhaPQUc2JJbBH5TcTzSWRDMjgCREL2sir9UF2DEthU, GAuR4CuYyfjPKzbajcAq5UN8Xo7gcnXHP1pSxhLmWyVw, Gd7MnepJdK67gs61bNYhsY2QwBif9cXZR5gQwGh6YvGP, GyGYG9q77S8X5cYSB8VhVyEWAx9MeFExTxBM9EWP21HH, HZNULRQXkhD8sGTxiBRVWhVRCwqeAnAiFdv8sU8WjbKv, HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW. Pre-signed transactions from this key stop working once the member is replaced (Squads rejects non-members). Propose the replacement and have a quorum approve and execute it.",
+   "call": {
+    "fn": "multisig.instructions.configTransactionCreate",
+    "params": {
+     "multisigPda": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+     "creator": "<ANY_PROPOSER_MEMBER>",
+     "transactionIndex": "<multisig.transactionIndex + 1>",
+     "actions": [
+      {
+       "__kind": "RemoveMember",
+       "oldMember": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+      },
+      {
+       "__kind": "AddMember",
+       "newMember": {
+        "key": "<NEW_MEMBER_KEY>",
+        "permissions": {
+         "mask": 7
+        }
+       }
+      }
+     ],
+     "memo": "Tripwire: replace member holding durable nonce"
+    },
+    "then": [
+     "proposalCreate",
+     "proposalApprove x threshold",
+     "configTransactionExecute"
+    ]
+   },
+   "whitelisted": false,
+   "limits": "Only effective if quorum members are reachable; the nonce itself stays alive (holder can advance it, an attacker-held authority cannot be revoked by us)."
+  },
+  {
+   "id": "self_invalidate:5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "severity": "INFO",
+   "kind": "self_invalidate",
+   "target": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "explanation_ko": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.",
+   "explanation_en": "If 5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1 is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.",
+   "call": {
+    "fn": "SystemProgram.nonceAdvance",
+    "params": {
+     "noncePubkey": [
+      "hQY22HodmsDkYzTFdP538S2y5DEpZCLVhnVx17FbMKH",
+      "k6FmQNf16L985mw9dQ3N1BzTVy77KxNGFCyNZqFGoHS",
+      "vtfpuBAsbhkpnDeTCDbe2NbmZwSfAgo7JLrwBR7KYmJ",
+      "3EPu5VU6Hc4yMYiifMEwsSpy6bEbdk5F5pNzjJiL6Kqf",
+      "3Kb55XPNkGFaZfaGZvdofMnMRwSWimiFGBrcFdjTykeh",
+      "3fZ5tR1BHM8i1DhWf62PhXjLWXonAB1TmpdJ4B85wx9E",
+      "48VFvPuDQMcTNYwY6gPHBKnghUuEemUezr1mvEWR7QPv",
+      "5H3RYkxAFTyii35fEfy77c98FaN7aqFVLoCA4CEr2auL",
+      "5Mjhi6Vy2NY3V24DHwZpMkvVbHKXRR4bwd282sjm4X4g",
+      "5Y31vJrNtr2p9BKUriu7HUT1MRFADCegAowZKTSawAE3",
+      "5jJL7JZpjRajLRei5Sf8eM1akwCVhC8hNyzGdQkix4Qb",
+      "5yTTJVKMBJZgkuzEpGu1x8m1bfRKtAQvS1rn4zeDqo34",
+      "5yX8HPXSwQgsuQb6s2uvQzUYzAuad4i7ThRFCwh26Epf",
+      "6M1jDZhvVwt5LSaSMm5U8bN9sR58HqubtwNYYVKRAEug",
+      "6cY2rQkrL2MKgjGZ9PvzobDeiLxXpMavgKE4gpXLjxYi",
+      "74uCyv9oGLFn2gnkWGrdfnrNrfjBbErXgTjC9VnCPuQi",
+      "7YhddPhV56rvRgnHh2WsKMQCcPbALfSS5GodeJjyqPb1",
+      "8Caj3onSzTo7wTTAj3GWcpDL9tzyvEg1g2axWn4eNi9t",
+      "8Xx1hJ9Tr5qPz4qM5bJny75MtDbqbjqvyPrPXZXDmYWf",
+      "9V9fEJf9TYZFhWv2q7FtRvgKEhGWaubYoA7ccMcHteXK",
+      "9xLpgJgRKJjpdXNjDuFewznK57aLvJJFb6377DZnmqmo",
+      "AFT4HNDUaNfRzttQaXMW1eUBUZZi4PURT9VWu2UCN3c7",
+      "AGjYpU6XwVJr9uTCf6vFq9z588JEFFxDYDe1W74F6gKf",
+      "AUPPRT2oDbydVyqLsuGrCW1vJt26n19LZVc1fPshvywW",
+      "AdjnBDyf8mctoxNpbsR5oNZDstUUHUgFbqatfGHyGvAV",
+      "AnnEHLBKDTe4N25REG2BJCtVWpgNxLnEP3rdDA8Xyomr",
+      "AsEpwthj9mZb1UY7GidQuHzhBYfnr7fT3jFw1umCWbum",
+      "AuS7SHMtbcCGpdgSidiqyXAFzCfJFWaPnFvMyXHAV7LQ",
+      "BHcm9cozwiyUCkxKA997FDPWP9ekc6iduqLd1zU5g1M4",
+      "CBEvRRcdwjq4i3jFU5c7nPzAK4NrQn6q9WYCtYEz4kfe",
+      "CL1qpwfLUWJ1fgRGHR8LZd5h3YGmejJMbsWpRWYfyfXz",
+      "CP8hKmPAayDbq8PaMjgMzy9k5uh9eVQyL25JVTwAL3xG",
+      "CX5y7UQ7Bt3CGcERKVFsdX4VYPJTdcgE3fZwcg3geeKz",
+      "CXdcCqaxcXAU72kZBrf51UQXLbanMgTERWBtMnMUmgev",
+      "CwWLhiLXBPzBcYhZRSBGjzL61gd54U3YmvvYqKD3KwQF",
+      "D67GzQ1GNgzjSm3ZN5ooDgssPzcZrmgKF2cMtVjuTnRR",
+      "DN9F8gtYHCYTxZB7DuFk3AFbAvxGHmepMq3QJpNLKPbV",
+      "Dq9zjJxmekyzJtNiTSXJ8DMBdpeoqcW3tYi9fn2e2RnM",
+      "DzTJrgpq5KdK2RpwAJPuwmX3zpEEhV3XGyFGoBJSKfWx",
+      "E46GZnsRVY5zMSMhCPWkLrCKNn7nR5PRyatTw1Uj4Xyf",
+      "FeAEVQ7EzVnCPuX2ygDjbxGdWZdGqs2cSgQoUteXsQ3j",
+      "FniezGJSr6XzZ9YZAytcFTrJrtrXEfNnV97rWdbHG1Po",
+      "FtwNebjnmtRt7osTtVsuFgDGZmMsaza6kKX2m8412Hnv",
+      "G8HwjxZzeinvdnwwsfq4AYVfcmh9Z9jypSG6YLjF3NUd",
+      "GVLi5BrVMzXjDWPBUBKkNRmWEduRkqBs11sD56ofgEhP",
+      "GzbEPVqGGvUQU6KaPsgnXux8zw7i41gzXFZ7EuWe8hn7",
+      "H7wHch3DmqvSLC9k3cviNpY1ieWkM7m9kcXiWuV8ezoF"
+     ],
+     "authorizedPubkey": "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1"
+    },
+    "then": []
+   },
+   "limits": "Needs the holder key; a key already compromised cannot be trusted to do this."
+  },
+  {
+   "id": "self_invalidate:FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "severity": "INFO",
+   "kind": "self_invalidate",
+   "target": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "explanation_ko": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.",
+   "explanation_en": "If FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.",
+   "call": {
+    "fn": "SystemProgram.nonceAdvance",
+    "params": {
+     "noncePubkey": [
+      "51YBgFfeUJ9pjrRcGsjnwLyqu4a7NhyZ3xya4a1Qoje",
+      "8NBsR6XiMCZ6CBkZ9wMTxPCddKwmNAfFqiKje6tgq4m",
+      "PHbvur5qpWWt8xkG8dGtaDoPj8QS85iDQaXBKAjDnjN",
+      "Q2FLKdL4Y3jLh6jcnaP8H7mErftv2LL6sFoW86CVwBY",
+      "fvcQF7yT6GS9DECDvdtvUzP3BfPcEwdnoGVMj3N1Ru1",
+      "2C7xeinuKG7czEJ2grLXrXTLTCupdxqvuF7nEpEioryW",
+      "2LgA9VBHoov6nr7dyiombbLBX8ehjZ25RHqKx4Bz8ASb",
+      "2Ra5GPuDovBSJ1PUtLjpPDizh5GTTdRyajTNEYmfgncU",
+      "2nAVtPAiQVgkr23XYRYzGCsRfCjnH2bKr83UQydeh9Cm",
+      "2uYMxx2AD2Ki6rqvF4V41z7WWonL92PSrLY1Kt3RD183",
+      "2ybNU1JQNG6kjwn5ZLatzipvKEYqbPgn5UZapPdYcrqm",
+      "3axMzpce8jJwsrsD1z6zKPoNSvpuMHCSnjnqiRmRvaed",
+      "4Di8UaWd8uRNgmeXnamZkhWP7hNrPdQ9Rdp7HSgfNvCr",
+      "4N3bcx4AYGZjqWJWyA22eQdfF8YexwxJeweskUjfuhJv",
+      "51dtbK5xwvHZWe4hbxeRiH3qeGNNzMyqxFRrUay3YoF5",
+      "55pJGK5seDuRVwLuZfvDdtxqLsTvzvHZTDRuhUmmJqNh",
+      "6RJVWETQsqpqhYPCvBjFDwWbZGUjCsKTZvkqKapWNyRn",
+      "6x4RubTZrMokrtpmV8jfyVUSEdoPtTFuJdpAsW8Fn8dP",
+      "7iN7f7YqjAQGXA5iLdMzmC466q8Qw1vwKu74zBYVDiXc",
+      "7of4QvnHEvtjHvdyVC8xDUaWztrBTMr3NepngHz1QnNv",
+      "8K3VMjEQTTYvE2PFP6UrprwSu78kgHA2VhmUCUdKRN4L",
+      "8zwRhZGhJqHJYPad9RcxbTMRoyWFrJGvGvBKpbAXettS",
+      "9LiBvEYMevM1n46Zsd4f4ouah2mQEvS8HS6rJuDtH6VF",
+      "9oZ5hDzMiYwGNzf6PF9T3vCDYL6j6bimBVVogaDHsAz5",
+      "AVhKjiFcs71YVuLi6yB4PbZfmaVcMe2kXQ3KMFCtaRuC",
+      "AwdQfALPyiVpUtKC3LsSGSZWMfVLZxDhG6QkR7yTCLwe",
+      "B7d7SvrD9g58sMEDzQZUaMHnqA8qWP1SYy9PmRsLmW1o",
+      "BiWTL5NwTzF6zPX5ifRXFCcp9z2S1VXjXXXSFaAeZVtc",
+      "BmVy8TDnhxiFJsbbhUmRoywKH2tBVjd9vw6kn3XXMtRt",
+      "CPmJNCaumYH5F1a5j4Gf8h2ubzoP8E8fQEMo8ywYHD27",
+      "CTPu4Kwzzioe8uzbgjYmhQJr97r23tFMSLx16RqM8KrZ",
+      "CWqtm1ZE3kEfmTxXz7EwXCqLDfx4PqPxX9GoAFPZ1oFr",
+      "CYNpXm1q81NVABrkotxP6L3cdKpXXLdEnnZY3BRXENX8",
+      "Cqke2tkzaL3YsL7BtqhLkZK7snqhqo9vqTKr221cFR4m",
+      "DKuCyjPTeLuFKM5cRBc7xTZnjzqtgdKwKJU9LXAsbDB2",
+      "DMFmjH2u4bwbMftmoJwWoqEKxPnZYt7hUDF5LFButMfg",
+      "Dgqz25fQ2W1hLK9Bwhe1vHgHBjVYbEZgCZeVSSUyvK8V",
+      "E5Y79q7tWUtSMJPzVhr57TSR1jr83wFWZz4VezR9z37r",
+      "Fi3by4ELYi8AP1BHuawZkceU1EJtpNBv3AtfGucbp37B",
+      "FjLzrMARKo6xPAM7SJJvUZGDMF5mi8mEvLqKaVtDeZVi",
+      "G6FXRZ5BPp9RujQ2yecpyHTbe8GW1JAfg8vdkLoy1r7A",
+      "G7BhaPQUc2JJbBH5TcTzSWRDMjgCREL2sir9UF2DEthU",
+      "GAuR4CuYyfjPKzbajcAq5UN8Xo7gcnXHP1pSxhLmWyVw",
+      "Gd7MnepJdK67gs61bNYhsY2QwBif9cXZR5gQwGh6YvGP",
+      "GyGYG9q77S8X5cYSB8VhVyEWAx9MeFExTxBM9EWP21HH",
+      "HZNULRQXkhD8sGTxiBRVWhVRCwqeAnAiFdv8sU8WjbKv",
+      "HoCsT1aD5u2LLdchr5L8fDDTvWRWiB5yjPsR77iYtBYW"
+     ],
+     "authorizedPubkey": "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+    },
+    "then": []
+   },
+   "limits": "Needs the holder key; a key already compromised cannot be trusted to do this."
+  },
+  {
+   "id": "cancel_proposal:1",
+   "severity": "CRITICAL",
+   "kind": "cancel_approved_proposal",
+   "target": "FQqxLbEq5rmjTxDPqFyMyKHJDGPkdxsVxRSchfBYkPus",
+   "effective_window": true,
+   "seconds_left": 0,
+   "explanation_ko": "제안 1는 Approved이고 시간잠금이 이미 지났습니다. 아직 실행되지 않았다면 취소 투표가 가능하지만 공격자가 먼저 실행할 수 있으니 즉시 투표하세요.",
+   "explanation_en": "Proposal 1 is Approved and its time lock has passed. If it has not been executed it can still be cancelled, but the attacker can execute first; vote now.",
+   "approved_by": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "call": {
+    "fn": "multisig.instructions.proposalCancel",
+    "params": {
+     "multisigPda": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+     "transactionIndex": 1,
+     "member": "<EACH_VOTING_MEMBER_NOT_EXPOSED>"
+    },
+    "then": [
+     "repeat for 2 distinct members (cancel threshold = multisig threshold)"
+    ]
+   },
+   "limits": "Needs Vote permission and `threshold` distinct members. Not tested on batches."
+  },
+  {
+   "id": "cancel_proposal:3",
+   "severity": "CRITICAL",
+   "kind": "cancel_approved_proposal",
+   "target": "2dR3w4FJhiXfyUWMkkMHQ9yFRZxFyGeF83eYhWEhmwc4",
+   "effective_window": true,
+   "seconds_left": 0,
+   "explanation_ko": "제안 3는 Approved이고 시간잠금이 이미 지났습니다. 아직 실행되지 않았다면 취소 투표가 가능하지만 공격자가 먼저 실행할 수 있으니 즉시 투표하세요.",
+   "explanation_en": "Proposal 3 is Approved and its time lock has passed. If it has not been executed it can still be cancelled, but the attacker can execute first; vote now.",
+   "approved_by": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "call": {
+    "fn": "multisig.instructions.proposalCancel",
+    "params": {
+     "multisigPda": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+     "transactionIndex": 3,
+     "member": "<EACH_VOTING_MEMBER_NOT_EXPOSED>"
+    },
+    "then": [
+     "repeat for 2 distinct members (cancel threshold = multisig threshold)"
+    ]
+   },
+   "limits": "Needs Vote permission and `threshold` distinct members. Not tested on batches."
+  },
+  {
+   "id": "cancel_proposal:4",
+   "severity": "CRITICAL",
+   "kind": "cancel_approved_proposal",
+   "target": "qX3EUYZzwwSiG7R8zwRCNku2x6583WwMZPzEP35m6jH",
+   "effective_window": true,
+   "seconds_left": 0,
+   "explanation_ko": "제안 4는 Approved이고 시간잠금이 이미 지났습니다. 아직 실행되지 않았다면 취소 투표가 가능하지만 공격자가 먼저 실행할 수 있으니 즉시 투표하세요.",
+   "explanation_en": "Proposal 4 is Approved and its time lock has passed. If it has not been executed it can still be cancelled, but the attacker can execute first; vote now.",
+   "approved_by": [
+    "5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+    "FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs"
+   ],
+   "call": {
+    "fn": "multisig.instructions.proposalCancel",
+    "params": {
+     "multisigPda": "A2QaHfRij98LhEijtmpcWzZgmo59wC3jkrP4y7FwP3KG",
+     "transactionIndex": 4,
+     "member": "<EACH_VOTING_MEMBER_NOT_EXPOSED>"
+    },
+    "then": [
+     "repeat for 2 distinct members (cancel threshold = multisig threshold)"
+    ]
+   },
+   "limits": "Needs Vote permission and `threshold` distinct members. Not tested on batches."
+  },
+  {
+   "id": "active_proposal:5",
+   "severity": "INFO",
+   "kind": "active_proposal",
+   "target": "4CowRxhzhXzA5CtpCD7EWjjPHzvpuPWMKqYLynjzfbnE",
+   "explanation_ko": "제안 5는 Active(승인 진행 중)입니다. 이 상태에서는 proposalCancel을 쓸 수 없습니다(시험: InvalidProposalStatus). 정족수가 승인하기 전까지 지켜보세요.",
+   "explanation_en": "Proposal 5 is Active. proposalCancel does not work in this state (tested: InvalidProposalStatus); watch it until it is approved.",
+   "approved_by": [],
+   "call": null
+  }
+ ],
+ "meta": {
+  "rpc": "http://127.0.0.1:8899",
+  "history_per_member": 5,
+  "days": 30,
+  "gpa_ok": true,
+  "rpc_calls": 227
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "setup_P1": [
+  "OK",
+  "OK",
+  "Approved"
+ ],
+ "setup_P2": [
+  "OK",
+  "OK",
+  "Approved"
+ ],
+ "setup_P3": [
+  "OK",
+  "OK",
+  "Approved"
+ ],
+ "setup_P4": [
+  "OK",
+  "OK",
+  "Approved"
+ ],
+ "a_execute_P1_in_window_by_m1": {
+  "result": "TimeLockNotReleased (6021)",
+  "elapsed_s": 7,
+  "time_lock_now": 60,
+  "proposal_before": "Approved",
+  "proposal_after": "Approved"
+ },
+ "b_cancel_votes": [
+  "OK",
+  "OK",
+  "Cancelled"
+ ],
+ "b_execute_P2_after_cancel_in_window_by_m1": {
+  "result": "InvalidProposalStatus (6008)",
+  "elapsed_s": 1,
+  "time_lock_now": 60,
+  "proposal_before": "Cancelled",
+  "proposal_after": "Cancelled"
+ },
+ "active_cancel_attempt": "InvalidProposalStatus (6008)",
+ "scan": {
+  "exit": 3,
+  "level": "CRITICAL",
+  "quorum": {
+   "k": 2,
+   "r": 0
+  },
+  "remediation": [
+   "replace_member:5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "replace_member:FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "self_invalidate:5kJ6XrG2s3pRKcxRw4jQsESE8RdSTwtB1BgmEqaQjbX1",
+   "self_invalidate:FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs",
+   "cancel_proposal:1",
+   "cancel_proposal:3",
+   "cancel_proposal:4",
+   "active_proposal:5"
+  ]
+ },
+ "config_exec_replace": "OK",
+ "state_after_replacement": {
+  "members": [
+   "2DgAVg",
+   "4A96Up",
+   "4eETEk",
+   "CbD85c"
+  ],
+  "timeLock": 60,
+  "stale": 6
+ },
+ "c_replaced_execute_P3_by_removed_m1": {
+  "result": "NotAMember (6005)",
+  "elapsed_s": 223,
+  "time_lock_now": 60,
+  "proposal_before": "Approved",
+  "proposal_after": "Approved"
+ },
+ "c_replaced_execute_P3_by_honest_m2": {
+  "result": "OK",
+  "elapsed_s": 223,
+  "time_lock_now": 60,
+  "proposal_before": "Approved",
+  "proposal_after": "Executed"
+ },
+ "control_execute_P1_after_window_by_m2": {
+  "result": "OK",
+  "elapsed_s": 229,
+  "time_lock_now": 60,
+  "proposal_before": "Approved",
+  "proposal_after": "Executed"
+ },
+ "control_execute_P2_cancelled_after_window_by_m2": {
+  "result": "InvalidProposalStatus (6008)",
+  "elapsed_s": 220,
+  "time_lock_now": 60,
+  "proposal_before": "Cancelled",
+  "proposal_after": "Cancelled"
+ },
+ "config_exec_raise": "OK",
+ "d_raise_execute_Plate_after_60s_but_before_raise_by_m2": {
+  "result": "TimeLockNotReleased (6021)",
+  "elapsed_s": 65,
+  "time_lock_now": 130,
+  "proposal_before": "Approved",
+  "proposal_after": "Approved"
+ },
+ "d_raise_execute_Plate_after_raise_by_m2": {
+  "result": "OK",
+  "elapsed_s": 132,
+  "time_lock_now": 130,
+  "proposal_before": "Approved",
+  "proposal_after": "Executed"
+ },
+ "meta": {
+  "type": "plain",
+  "multisig": "6SN4p6dCyQxLkFZoroqYByMjYgMxwN2Ao9GpmjQAEZJA",
+  "time_lock": 60,
+  "raise": 130
+ }
+}

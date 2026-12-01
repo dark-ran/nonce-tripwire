@@ -1,0 +1,28 @@
+{
+  "address": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
+  "program": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+  "threshold": 2,
+  "time_lock": 0,
+  "members": [
+    {
+      "pubkey": "13GXtbGV8mNfNLDNbVKPrTcHTpfZ4CYrXviRCZmyxQvj",
+      "permissions": 7
+    },
+    {
+      "pubkey": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+      "permissions": 7
+    },
+    {
+      "pubkey": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+      "permissions": 7
+    },
+    {
+      "pubkey": "7TxYEAKSHRuCs1QpxssoeuaewqdQzHf93EKQP7bNYYxh",
+      "permissions": 7
+    },
+    {
+      "pubkey": "HgjySRE1j9T2NwFrGbK2hXk4Przoz31xdciedmt6CHF6",
+      "permissions": 7
+    }
+  ]
+}
