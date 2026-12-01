@@ -1,1 +1,1 @@
-{"client_calls": 3459, "upstream_attempts": 4446, "upstream_429_or_5xx": 991, "cache_hits": 3, "gave_up": 0}
+{"client_calls": 1356, "upstream_attempts": 1436, "upstream_429_or_5xx": 126, "cache_hits": 46, "gave_up": 0}

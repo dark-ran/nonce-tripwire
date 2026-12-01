@@ -2,7 +2,7 @@
 
 - **무엇**: Squads v4 멀티시그에서 멤버 키가 권한자인 durable nonce와 약해진 안전장치(시간잠금 0 등)를 정족수(k, r)로 묶어, 사전서명 탈취(Drift 2026-04-01형)를 공격 전에 경보하는 방어용 감시 도구(공격 재현 코드 없음).
 - **검증**: Drift 재생에서 공격 tx보다 첫 HIGH 6일 23시간·첫 CRITICAL 1일 13시간 앞서 경보, 로컬 검증기 합성 시나리오 14개 기대=실제 일치(`eval/scenarios.md`), 웹훅 감지 지연 21.8초·24.8초, pytest 44개.
-- **한계**: 사전서명은 온체인에 없어 "존재 가능 조건"만 경보하고, 비교는 표본 30개(nonce-guard 실행을 중간에 멈춤)·공격 사례 1건뿐이다(`eval/compare_sample.md`).
+- **한계**: 사전서명은 온체인에 없어 "존재 가능 조건"만 경보하고, 비교는 멀티시그 91개(세 도구 모두 실행)·공격 사례 1건뿐이다(`eval/compare_sample.md`).
 
 ![비교 화면](dashboard/shots/compare.png)
 
@@ -103,16 +103,16 @@ devnet/repeat.sh                                               # extra + timeloc
 
 nonce-guard는 공개 RPC 429로 tx 조회 일부가 실패했을 수 있어 Drift 실행 출력에 없는 것만 "아니오"로 적었다(소스 근거는 괄호에 표기).
 
-## 정량 비교 (같은 멀티시그, 2026-12-02, `eval/compare_sample.md`·`.json`)
-계획은 활동 표본 90개 + Drift 1개였으나 solana-nonce-guard가 멀티시그당 약 2.5분(공개 RPC 429, 초당 1.8요청 상한 프록시 `eval/rl_proxy.py`)이라 **끝난 30개(Drift + 활동 표본 앞 29개, 독립 표본 0개)에서 멈췄다.** 세 도구를 그 30개에 같은 방식으로 돌렸다(Overwatch는 하네스, 이전 스냅숏 있는 유리한 조건). 실패 0건.
+## 정량 비교 (같은 멀티시그 91개, 2026-12-02, `eval/compare_sample.md`·`.json`)
+Drift 1개 + 활동 표본 40개 + 독립 표본 50개 = 91개 실제 메인넷 멀티시그에 세 도구를 모두 실행했다(실패 0). Overwatch는 하네스(이전 스냅숏이 있는 유리한 조건). nonce-guard는 공개 RPC 2곳에 각 초당 1.8요청 이하로 보냈다(`eval/rl_proxy.py`).
 
 | 멀티시그 | Tripwire | nonce-guard | Overwatch |
 |---|---|---|---|
 | Drift `2LW6PSE…` | CRITICAL (경보 2, critical 1; 전체 스캔은 4, 3) | CRITICAL (5, 3) | CRITICAL (2, 2) |
-| `6mEY2i82…` (정상 운영 추정) | WARN (2, 0; S1) | HIGH (2, 0) | HIGH (2, 0) |
-| 나머지 28개 | OK, 경보 0 | 경보 0 (등급은 임계값·시간잠금 권고 때문에 medium 25·info 3) | 경보 0 |
+| `6mEY2i82…`, `AZTvQJTW…` (같은 멤버 키의 자기 생성 nonce, 정상 운영 추정) | WARN (각 2, 0; S1) | HIGH (각 2, 0) | HIGH (각 2, 0) |
+| 나머지 88개 | OK, 경보 0 | 경보 0 (등급은 임계값·시간잠금 권고 때문에 medium 77·info 11) | 경보 0 |
 
-경보 수 합: Tripwire 4, nonce-guard 7, Overwatch 4. 여기에는 `AZTvQJTW…`(두 번째 오탐 후보)가 포함되지 않았다. 해석 주의: 끝난 표본 안의 오탐 후보는 1건뿐이고, S1 규칙은 이 후보를 본 뒤 만든 것(표본 안 개선)이다. nonce-guard는 거래 이력 100건을 읽고 Tripwire 표본 스캔은 읽지 않아 조건이 같지 않다.
+경보 수 합: Tripwire 6, nonce-guard 9, Overwatch 6. 세 도구 모두 Drift를 CRITICAL로 잡고 나머지 88개는 경보 0이다. 차이는 정상 운영 1건(멤버 키 1개, 멀티시그 2개)을 Tripwire만 WARN으로 낮춘 것인데, S1 규칙은 이 사례를 본 뒤 만든 것(표본 안 개선)이다. nonce-guard는 거래 이력 100건을 읽고 Tripwire 표본 스캔은 읽지 않아 조건이 같지 않다.
 
 ## 합성 시나리오 (`eval/scenarios.md`)
 로컬 검증기에서 14개 시나리오(자기 생성 1개, 외부 지불자 1명 1개, 외부 지불자가 멤버 2명, 권한 비멤버 이전, 시간잠금 있음·없음, S1 보유자 2명 2/5·3/5, S1+외부 혼합)를 만들어 실제 scan 결과를 기대 등급과 대조: 14/14 일치. 첫 실행에서 A2(S08)가 빠져 `rules.py`를 고쳤다.
