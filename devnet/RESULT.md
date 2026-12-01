@@ -4,15 +4,15 @@
 - 데브넷 airdrop 실패: `solana airdrop`은 "rate limit" 오류, `requestAirdrop` RPC는 `410 The RPC faucet is closed on this cluster`. 공식 웹 faucet(faucet.solana.com)은 GitHub 로그인이 필수라 시도하지 않았다(로그인/가입 금지 지침). 따라서 **데브넷에서는 실행하지 못했다.**
 - 대신 `solana-test-validator`(로컬)에 **메인넷의 실제 Squads v4 프로그램 바이너리와 ProgramConfig를 clone**(`start_validator.sh`)해 실행했다. 프로그램 로직은 실제 Squads v4(SQDS4ep…)다. 네트워크 환경(슬롯 시간, 수수료 시장)은 다르다. 같은 스크립트는 `RPC=<데브넷 URL>` + 자금이 있는 `keys/payer.json`이면 데브넷에서도 돈다(미실행).
 - 우리 자신의 테스트 멀티시그만 사용(키는 `keys/`, 2/3, 시간잠금 5초로 시작, 자율형). 사전서명 트랜잭션은 1 lamport짜리 무해한 vault 제안(create+propose+approve)이다.
-- 감시기: `tripwire watch <멀티시그> --rpc http://127.0.0.1:8899 --interval 3` (폴링 1회가 약 10 RPC 호출 = 5~10초이므로 실제 감지 지연은 아래 표).
+- 감시기: `tripwire watch <멀티시그> --rpc http://127.0.0.1:8899 --interval 3` (감지 지연의 확정 측정은 맨 아래 「경보 실제 전송 시연」의 21.8초·24.8초 한 쌍이다).
 
 ## 경보 순서 (devnet/alerts.jsonl, watch.log)
 | 단계 | 우리가 한 일 | tripwire 경보 | 감지 지연 |
 |---|---|---|---|
-| 1 | 외부 payer가 멤버 m1이 권한자인 nonce 2개 생성 | HIGH (N1; k=1, threshold 2 → r=1) | 23초 |
-| 2 | config 제안으로 time_lock 5→0 | WARN (C1 time_lock 감소) | 5초 |
-| 3 | 같은 payer가 멤버 m2 nonce 생성 | CRITICAL (F1 동일 펀더 + N1; k=2, r=0) | 28초 |
-| 4 | m1 제거 + newm 추가 config 실행 | HIGH (C3 멤버 변경; k=1, r=1) | 7초 |
+| 1 | 외부 payer가 멤버 m1이 권한자인 nonce 2개 생성 | HIGH (N1; k=1, threshold 2 → r=1) | (이 표의 첫 실행 값은 폐기. 같은 단계를 새 검증기에서 다시 측정한 21.8초가 확정값, `alert_latency.json`) |
+| 2 | config 제안으로 time_lock 5→0 | WARN (C1 time_lock 감소) | 5초(첫 실행 1회 기록, 재측정 안 함) |
+| 3 | 같은 payer가 멤버 m2 nonce 생성 | CRITICAL (F1 동일 펀더 + N1; k=2, r=0) | (첫 실행 값은 폐기. 확정값 24.8초, 같은 파일) |
+| 4 | m1 제거 + newm 추가 config 실행 | HIGH (C3 멤버 변경; k=1, r=1) | 7초(첫 실행 1회 기록, 재측정 안 함) |
 
 설계 v2에서는 2/3 멀티시그에 멤버 nonce 1개만 있어도 r=1이라 HIGH다(WARN 단독 단계는 threshold가 더 큰 멀티시그에서만 나온다).
 단계 4 이후 CRITICAL 두 건(F1, U1)은 우리 대조군(아래 Z)이 만든 m3 nonce(같은 payer가 생성)와 그 nonce의 사용(AdvanceNonce+Squads 제안)을 감시기가 그대로 잡은 것이다. 교체 자체의 효과가 아니다.
@@ -127,3 +127,8 @@
 - 첫 시도에서 8787 포트가 이미 다른 프로그램(우리 것이 아님)에 쓰이고 있어 403이 났고, 수신기를 18787로 바꿔 다시 했다. 두 번째 시도는 이전 시도의 nonce가 같은 멤버 키로 남아 결과가 섞여서 검증기를 `--reset`으로 다시 띄운 뒤의 세 번째 실행 값만 위 표에 쓴다. 검증기·감시기·수신기는 PID로 종료했고 8899·18787 포트 닫힘을 확인했다.
 - **텔레그램: 토큰 없음(`TRIPWIRE_TG_TOKEN` 등 환경변수 미설정)으로 미시연.**
 - 대시보드: 위 시험과 별개로 scan JSON의 새 필드를 `dashboard/index.html`이 보여 주는지 확인했다(S1 self_created 표시, Proposals 표, Drift 스캔 index 8·9의 취소 초안 "no window"). 수정한 점: 두 필드가 화면에 없어 추가했다.
+
+## 텔레그램 실전송 시연 (2026-12-02, 로컬 검증기)
+- 스크립트 `devnet/tg_demo/run_tg_demo.sh`: 새 검증기 → `alert_demo.ts setup`(2/3, time_lock 5, 멀티시그 5koR9T3vyjw223sCSGZuprAKB2UV1qKcBhZpaz5kQX8B) → `tripwire watch`(봇 토큰은 env 파일에서, 출력 안 함) → `alert_demo.ts attack`(외부 지불자가 멤버 2명의 nonce 생성, 사전서명 없음).
+- 실제 텔레그램 봇 대화방에 경보 2건 수신: HIGH(16:53:10 UTC 생성 → 16:53:33 감지), CRITICAL(16:53:33 생성 → 16:53:51 감지, F1 같은 지불자). 화면 `dashboard/shots/telegram_alert.png`(봇 대화방만 잘라냄). 감시기 출력 `devnet/tg_demo/watch.log`, `alerts.jsonl`.
+- 이 실행의 생성 시각은 블록 시각 기준이라 앞의 웹훅 지연(21.8초·24.8초, tx 확정 시각 기준)과 측정 기준이 다르다.

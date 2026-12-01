@@ -3,7 +3,7 @@ through eval/rl_proxy.py (<=1.8 req/s). Failures are recorded as failures. Outpu
 usage: python3 eval/run_nonceguard_sample.py PROXY_URL"""
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-BIN = os.path.join(ROOT, "..", "..", "검증_Tripwire", "repos", "solana-nonce-guard", "target", "release", "solana-nonce-guard")
+BIN = os.path.join(ROOT, "..", "검증_Tripwire", "repos", "solana-nonce-guard", "target", "release", "solana-nonce-guard")
 OUT = os.path.join(HERE, "compare_nonceguard_raw.jsonl")
 DRIFT = "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88"
 

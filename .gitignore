@@ -1,10 +1,18 @@
+# secrets / throw-away local test keys (never publish)
 keys/
+*-keypair.json
+.env*
+# caches and build output
 .cache/
-devnet/node_modules/
-eval/fp_runs.jsonl
 __pycache__/
 .pytest_cache/
-*.log
+node_modules/
+*.pyc
+# local validator state (1.4 GB ledger incl. validator keypairs), logs, pid files
 tmp/
-keys/
-val.pid
+*.log
+*.pid
+devnet/*.out
+devnet/*.out2
+# regenerable raw sample data
+eval/fp_runs.jsonl

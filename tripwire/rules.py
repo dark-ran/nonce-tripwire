@@ -41,8 +41,9 @@ class Engine:
             n = self._n(ev['nonce']); n.update(authority=ev['authority'], init_authority=ev['authority'], created_ts=ev['ts'], created_sig=ev['sig'], payer=ev['payer'], signers=ev['signers'])
         elif t == 'nonce_authorize':
             n = self._n(ev['nonce'])
-            if n['authority'] in self.members and ev['new_authority'] not in self.members:
-                n['a2'] = {'ts': ev['ts'], 'sig': ev['sig'], 'to': ev['new_authority'], 'from': n['authority']}
+            cur = n['authority'] or ev.get('old_authority')  # creation not in the member's history (outside-created nonce): the signing authority of this very instruction is the holder
+            if cur in self.members and ev['new_authority'] not in self.members:
+                n['a2'] = {'ts': ev['ts'], 'sig': ev['sig'], 'to': ev['new_authority'], 'from': cur}
             n.update(authority=ev['new_authority'])
         elif t == 'nonce_withdraw':
             if ev['closed'] and ev['nonce'] in self.nonces: self.nonces[ev['nonce']]['alive'] = False

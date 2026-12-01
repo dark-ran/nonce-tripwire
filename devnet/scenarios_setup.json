@@ -1,0 +1,142 @@
+[
+ {
+  "id": "S00",
+  "desc": "nonce 없음 (대조군)",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "OK",
+  "rule": "-",
+  "multisig": "2TYMxLYAiBGLy2QsBxTjDo5jufgJHYxgTseTMKHDB3TD"
+ },
+ {
+  "id": "S01",
+  "desc": "자기 생성 nonce 1개 (멤버가 지불·서명), time_lock 0",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 0,
+  "expect": "WARN",
+  "rule": "S1 (WARN 상한, time_lock 0으로 승격 안 함)",
+  "multisig": "8HavRuBK9pwt6Di8DGAEeM9M3xMYnvQvDKF1XETyNszs"
+ },
+ {
+  "id": "S02",
+  "desc": "외부 지불자가 멤버 1명의 nonce 1개, time_lock 0 (r=1)",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "N1 + 정족수 r=1",
+  "multisig": "AkEedK8hRvwvmxds98KwyyqC2G7EbkWvMgd4TZjf5M7"
+ },
+ {
+  "id": "S03",
+  "desc": "외부 지불자 1명 1개, 3/5 (r=2), time_lock 60 = 시간잠금 있음",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "WARN",
+  "rule": "N1 단독 WARN",
+  "multisig": "5c7frmkmN6dpVzeUMgherqjNgL5ooAxBGapKm7w6nDP8"
+ },
+ {
+  "id": "S04",
+  "desc": "외부 지불자 1명 1개, 3/5 (r=2), time_lock 0 = 시간잠금 없음",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "N1 WARN + time_lock 0 상태 승격",
+  "multisig": "Egi1ANaWLXB78VrktrME9QSkkQj48XW88zP35dNFVimh"
+ },
+ {
+  "id": "S05",
+  "desc": "외부 지불자가 멤버 2명의 nonce, 3/5 (r=1), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "F1 (한 펀더가 서로 다른 멤버 2명)",
+  "multisig": "Gyn1jP4E5Zg2MU4UcbEV6JGL8RhMoJSrGvQBfdVTY8T5"
+ },
+ {
+  "id": "S06",
+  "desc": "외부 지불자가 멤버 2명의 nonce, 2/3 (r=0), time_lock 60",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "F1 + r≤0",
+  "multisig": "6eg6Vh3J24WTfVtxjyrPursi3w7owDS7qjAJxw6VLfGP"
+ },
+ {
+  "id": "S07",
+  "desc": "멤버 m0가 지불해 다른 멤버 m1 권한 nonce 생성, 3/5, time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "N2 (멤버가 생성 tx 지불·서명)",
+  "multisig": "CbsX7ob2i8o7Mp3gGAEhd5Sre4c32hUUWwjCzchXkfr6"
+ },
+ {
+  "id": "S08",
+  "desc": "외부 생성 nonce의 권한을 멤버가 비멤버로 이전(AuthorizeNonce), 3/5, time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "A2 (멤버 nonce 권한이 비멤버로 이전)",
+  "multisig": "6ehwAADjZfobKceYbFH4t4pP6cFkBDKuDCDyRjdbZJMp"
+ },
+ {
+  "id": "S09",
+  "desc": "S1 보유자 2명, 2/5 (r=0), time_lock 0: 멤버 키 2개 탈취 후 자기 생성처럼 보이게 한 경우",
+  "threshold": 2,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "S1 보유자만으로 r≤0 → HIGH",
+  "multisig": "4VWX4q5hxDYKcJwg5rN7XK49qRsd9UMo1N12Wb8Xs1tb"
+ },
+ {
+  "id": "S10",
+  "desc": "S1 보유자 2명, 3/5 (r=1), time_lock 0: 정족수 미달이라 실행 불가",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "WARN",
+  "rule": "S1만 있으면 WARN 상한 (r=1이어도 HIGH 아님)",
+  "multisig": "E4iauH9Kh7YiEtx2cR6324t1GMXLV59P9R9BGYbMFPp2"
+ },
+ {
+  "id": "S11",
+  "desc": "S1 보유자 3명, 3/5 (r=0), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "S1 보유자만으로 r≤0 → HIGH",
+  "multisig": "A1D9fcFwLZ94QuZoJ2wBL1CayZnQWfr4P2cn2GQ1dqJW"
+ },
+ {
+  "id": "S12",
+  "desc": "S1 1명 + 외부 생성 1명, 3/5 (k=2, r=1), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "외부 nonce가 섞이면 원래 규칙(r=1 HIGH)",
+  "multisig": "ERZXjeNRN6EP2CSGDq9vSdgKdvewztiZMWtc8uM8CupU"
+ },
+ {
+  "id": "S13",
+  "desc": "S1 1명 + 외부 생성 1명, 2/3 (k=2, r=0), time_lock 60",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "외부 nonce가 섞이면 원래 규칙(r≤0 CRITICAL)",
+  "multisig": "DFp1VyPqkq4KsN2f1bZ82uw95KSRcH5gPrSvoPGYjxnX"
+ }
+]

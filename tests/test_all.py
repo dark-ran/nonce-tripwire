@@ -108,6 +108,12 @@ def test_time_lock_zero_is_state_and_lifts_warn_to_high():
     e = eng(time_lock=0); assert e.level == 'OK'  # state alone, no member nonce: nothing
 
 
+def test_a2_without_creation_event_uses_signing_authority():
+    e = eng(); e.feed(ev('nonce_authorize', 2, 's2', nonce='n1', new_authority=X, old_authority=M1))  # nonce created by an outside payer: not in the member's history
+    assert e.level == 'HIGH' and 'A2' in e.alerts[-1]['codes']
+    e = eng(); e.feed(ev('nonce_authorize', 2, 's2', nonce='n1', new_authority=X, old_authority=X)); assert e.level == 'OK'  # non-member handing it on: no A2
+
+
 def test_a2_authority_handed_to_non_member():
     e = eng(); e.feed(ev('nonce_init', nonce='n1', authority=M1, payer='P1', signers=['P1'])); e.feed(ev('nonce_authorize', 2, 's2', nonce='n1', new_authority=X, old_authority=M1))
     assert e.level == 'HIGH' and 'A2' in e.alerts[-1]['codes']

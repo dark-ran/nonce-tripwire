@@ -1,17 +1,30 @@
 # Nonce Tripwire
 
+- **무엇**: Squads v4 멀티시그에서 멤버 키가 권한자인 durable nonce와 약해진 안전장치(시간잠금 0 등)를 정족수(k, r)로 묶어, 사전서명 탈취(Drift 2026-04-01형)를 공격 전에 경보하는 방어용 감시 도구(공격 재현 코드 없음).
+- **검증**: Drift 재생에서 공격 tx보다 첫 HIGH 6일 23시간·첫 CRITICAL 1일 13시간 앞서 경보, 로컬 검증기 합성 시나리오 14개 기대=실제 일치(`eval/scenarios.md`), 웹훅 감지 지연 21.8초·24.8초, pytest 44개.
+- **한계**: 사전서명은 온체인에 없어 "존재 가능 조건"만 경보하고, 비교는 표본 30개(nonce-guard 실행을 중간에 멈춤)·공격 사례 1건뿐이다(`eval/compare_sample.md`).
+
+![비교 화면](dashboard/shots/compare.png)
+
+```bash
+cd NonceTripwire && python3 -m pytest -q          # Python >= 3.10, 외부 의존성 없음
+python3 -m tripwire scan <멀티시그주소> [--rpc URL]
+python3 -m tripwire watch <멀티시그주소> --webhook <URL> --webhook-format slack   # slack|discord|json
+```
+
 Squads v4 멀티시그의 **멤버 키가 권한자인 durable nonce 계정**과 **안전장치 약화(시간잠금 0 등)**를 묶어, 사전서명 탈취 공격(Drift 2026-04-01형)의 전조를 공격 전에 경보하는 **방어용** 감시 도구. 공격 재현 코드는 없다. 데브넷(로컬) 시연은 우리 자신의 테스트 멀티시그에서만 한다. 외부 의존성 없음(Python 표준 라이브러리, 시험은 pytest).
 
 ## 설치·실행
 ```bash
 cd NonceTripwire                        # Python >= 3.10
-python3 -m pytest -q                    # 자동 시험 42개
+python3 -m pytest -q                    # 자동 시험 44개
 python3 -m tripwire backtest drift --json dashboard/backtest_drift.json --dashboard-data dashboard/backtest_drift.js   # 네트워크 불필요
 python3 -m tripwire scan  <멀티시그주소> [--rpc URL] [--history 100] [--whitelist nonce1,nonce2] [--json out.json]
-python3 -m tripwire watch <멀티시그주소> [--rpc URL] [--interval 10] [--webhook URL] [--jsonl alerts.jsonl]
+python3 -m tripwire watch <멀티시그주소> [--rpc URL] [--interval 10] [--webhook URL] [--webhook-format json|slack|discord] [--jsonl alerts.jsonl]
 ```
 - RPC: `--rpc` 또는 환경변수 `TRIPWIRE_RPC`(Helius 등 키 포함 URL 가능). 기본은 공개 mainnet-beta, 호출은 초당 2회 이하로 제한, 429/5xx는 지수 백오프 재시도, `getTransaction`은 `.cache/`에 캐시.
-- 텔레그램은 `TRIPWIRE_TG_TOKEN`+`TRIPWIRE_TG_CHAT`(또는 `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID`)가 둘 다 있을 때만 전송한다. 이 컴퓨터에는 설정돼 있지 않아 **토큰 없음으로 미시연**(단위 시험은 전송 호출만 확인). 웹훅은 로컬 검증기 + 로컬 수신기로 실제 POST 수신을 기록했다(`devnet/webhook_received.jsonl`, 감지 지연 22~25초, `devnet/RESULT.md`의 「경보 실제 전송 시연」).
+- 텔레그램은 `TRIPWIRE_TG_TOKEN`+`TRIPWIRE_TG_CHAT`(또는 `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID`)가 둘 다 있을 때만 전송한다. 이 컴퓨터에는 설정돼 있지 않아 **토큰 없음으로 미시연**(단위 시험은 전송 호출만 확인). 웹훅은 로컬 검증기 + 로컬 수신기로 실제 POST 수신을 기록했다(`devnet/webhook_received.jsonl`, 감지 지연 21.8초·24.8초(생성 tx 확정 → 웹훅 수신, 폴링 3초, `devnet/alert_latency.json`), `devnet/RESULT.md`의 「경보 실제 전송 시연」).
+- 웹훅 형식: `json`(기본, 경보 dict), `slack`(`{"text": 한 줄}`), `discord`(`{"content": 한 줄, 2000자 제한}`). 로컬 수신기로 세 형식의 실제 POST 본문을 확인했다(`devnet/webhook_formats_received.jsonl`, 시험 `test_webhook_formats_slack_discord_json_posted_to_local_receiver`). 실제 Slack·Discord 서버로는 보내지 않았다.
 - `scan` 종료 코드: OK/INFO 0, WARN 1, HIGH 2, CRITICAL 3.
 - 비교 화면: `dashboard/compare.html`(같은 Drift 멀티시그에 대한 nonce-guard·Overwatch·custos-nox·Tripwire 실제 출력 발췌와 항목별 표). 데이터는 `compare.json`(= `compare.js`), `python3 dashboard/build_compare.py`가 `../검증_Tripwire/out/`의 줄을 그대로 복사해 만든다(스크린샷 `dashboard/shots/compare.png`, 폰 폭 `compare_mobile.png`). Drift 멀티시그를 현재 코드로 다시 스캔한 `tripwire_scan_v2.json`(proposals 포함)을 쓴다.
 - 대시보드: `dashboard/index.html`을 브라우저로 연다(번들러·외부 라이브러리 없음). 같은 폴더의 `backtest_drift.js`를 읽고, 다른 보고서 JSON(`scan --json`)은 파일 선택으로 불러온다. 헤드리스 크롬 스크린샷으로 백테스트 화면 렌더를 확인했다. scan JSON 화면은 JSON을 `window.TRIPWIRE_DATA`로 주입해 DOM으로 확인했다: nonce 표에 S1(self_created) 표시, 「Proposals」 표(Drift 스캔 index 8·9 Approved, 취소 초안 "no window")가 나온다(`dashboard/shots/scan_proposals_s1.png`). 파일 선택 UI 자체는 자동 조작하지 않았다.
@@ -79,16 +92,30 @@ devnet/repeat.sh                                               # extra + timeloc
 - GPA는 finalized 상태를 읽으므로 nonce 생성 직후 몇 초는 scan에 안 보일 수 있다(첫 실행에서 k=0으로 나온 원인).
 
 ## 기존 도구와 비교
-근거: `eval/compare_drift.md`, `../검증_Tripwire/검증결과.md`(2026-12-01 2차 검증), 화면 `dashboard/compare.html`. 실행 방식이 서로 다르다: nonce-guard 정식 실행, custos-nox 정식 실행(--validate, 데몬 75초)+하네스, **Overwatch는 하네스**(정식 파이프라인은 pnpm·Postgres가 없어 실행 못 함). Overwatch는 이전 스냅숏이 있어야 경보하고, custos-nox는 지정한 nonce만 감시한다. 같은 오탐 표본에 도구들을 돌려 비교하지는 않았다. 아래 표의 칸 중 "소스"라고 적은 것은 1차 검증 때 소스 읽기 기록이고, 실행 결과는 compare_drift.md 재검증 절과 compare.html이 우선한다.
+근거: `eval/compare_drift.md`(재검증 절), `../검증_Tripwire/검증결과.md`(2026-12-01 2차 검증), 화면 `dashboard/compare.html`. 표기: **(실행)** 도구를 정식으로 실행한 출력, **(하네스)** 정식 파이프라인 없이 그 도구의 함수를 직접 호출한 출력, **(소스)** 소스만 읽음(실행 근거 없음), **(확인 못 함)**. 실행 방식: nonce-guard 정식 실행, custos-nox 정식 실행(--validate, 데몬 75초)+하네스, Overwatch는 하네스만(정식 파이프라인은 pnpm·Postgres가 없어 실행 못 함). Overwatch는 이전 스냅숏이 있어야 경보하고(prev 없으면 0건), custos-nox는 지정한 nonce만 감시한다. 표본 90개에 nonce-guard·Overwatch를 같은 방식으로 돌린 비교는 아래 「정량 비교」.
 
 | | solana-nonce-guard | Overwatch | custos-nox | Tripwire |
 |---|---|---|---|---|
-| 멤버 키가 권한자인 nonce 탐지 | 예(실행: Drift 멀티시그의 멤버 nonce 2개를 찾음) | 예(소스: 새로 생긴 멤버 nonce, 이전 스냅숏이 있을 때만) | 확인 못 함(소스에서 멤버 키로 nonce를 찾는 탐지를 못 찾음. 지정한 nonce 계정의 변경만 감시) | 예(System GPA) |
-| 같은 지불자 묶음 | 아니오(개별 nonce마다 "UNKNOWN wallet" 문구, 합산 신호 없음) | 아니오(소스) | 확인 못 함 | 예(F1) |
-| 정족수 판정 | 아니오(정족수 계산 없음, 생성자가 멤버냐로 등급) | 예(소스: 서로 다른 보유 멤버 수 ≥ 최소 threshold면 CRITICAL). 투표 권한(mask) 구분·r=1 단계 없음 | 확인 못 함(threshold 연동을 소스에서 못 찾음) | 예(투표 권한 멤버 중 보유자 k, r = threshold − k) |
-| 대응 경로 검증·초안 | 권고 문구만 | 확인 못 함 | 확인 못 함 | 멤버 교체 초안(자율형은 config 제안, controlled는 직접 명령으로 분기). 교체 뒤 사전서명 거부는 로컬 검증기로 시험(`devnet/RESULT.md`). 초안은 전송하지 않음 |
+| 멤버 키가 권한자인 nonce 탐지 | 예 (실행: Drift 멤버 nonce 2개) | 예 (하네스: 2개, 이전 스냅숏이 있을 때만) | 아니오 (실행: 지정한 nonce만 감시, 데몬 75초 경보 0건. 멤버 키로 찾는 탐지는 하네스에서도 안 나옴) | 예 (실행: System GPA) |
+| 같은 지불자 묶음 | 아니오 (실행: nonce마다 "UNKNOWN wallet" 문구, 합산 신호 없음) | 아니오 (하네스: 출력에 없음) | 아니오 (하네스: 출력에 없음) | 예 (실행: F1) |
+| 정족수 판정 | 아니오 (실행: 출력에 정족수 없음. 등급은 생성자가 멤버냐로 결정 = 소스) | 예 (하네스: "2 signer(s) now have one; 2 are needed" → CRITICAL. 투표 권한(mask) 구분·r=1 단계 없음 = 소스) | 아니오 (하네스: 멀티시그 계정 경보 0건. threshold 연동은 소스에서도 못 찾음) | 예 (실행: 투표 권한 멤버 중 보유자 k, r = threshold − k) |
+| 대응 경로 검증·초안 | 권고 문구만 (실행) | 초안 없음 (하네스: 출력에 없음) | 초안 없음 (하네스) | 멤버 교체 초안: 자율형은 config 제안, controlled는 직접 명령으로 분기 (실행: scan·`devnet/RESULT.md`). 교체 뒤 사전서명 거부는 로컬 검증기로 시험. 초안은 전송하지 않음 |
 
-참고: nonce-guard는 공개 RPC 429로 tx 조회 일부가 실패했을 수 있어 "못 잡음" 판단은 소스 근거가 있는 칸만 적었다. 오탐 영향은 확인하지 못했다.
+nonce-guard는 공개 RPC 429로 tx 조회 일부가 실패했을 수 있어 Drift 실행 출력에 없는 것만 "아니오"로 적었다(소스 근거는 괄호에 표기).
+
+## 정량 비교 (같은 멀티시그, 2026-12-02, `eval/compare_sample.md`·`.json`)
+계획은 활동 표본 90개 + Drift 1개였으나 solana-nonce-guard가 멀티시그당 약 2.5분(공개 RPC 429, 초당 1.8요청 상한 프록시 `eval/rl_proxy.py`)이라 **끝난 30개(Drift + 활동 표본 앞 29개, 독립 표본 0개)에서 멈췄다.** 세 도구를 그 30개에 같은 방식으로 돌렸다(Overwatch는 하네스, 이전 스냅숏 있는 유리한 조건). 실패 0건.
+
+| 멀티시그 | Tripwire | nonce-guard | Overwatch |
+|---|---|---|---|
+| Drift `2LW6PSE…` | CRITICAL (경보 2, critical 1; 전체 스캔은 4, 3) | CRITICAL (5, 3) | CRITICAL (2, 2) |
+| `6mEY2i82…` (정상 운영 추정) | WARN (2, 0; S1) | HIGH (2, 0) | HIGH (2, 0) |
+| 나머지 28개 | OK, 경보 0 | 경보 0 (등급은 임계값·시간잠금 권고 때문에 medium 25·info 3) | 경보 0 |
+
+경보 수 합: Tripwire 4, nonce-guard 7, Overwatch 4. 여기에는 `AZTvQJTW…`(두 번째 오탐 후보)가 포함되지 않았다. 해석 주의: 끝난 표본 안의 오탐 후보는 1건뿐이고, S1 규칙은 이 후보를 본 뒤 만든 것(표본 안 개선)이다. nonce-guard는 거래 이력 100건을 읽고 Tripwire 표본 스캔은 읽지 않아 조건이 같지 않다.
+
+## 합성 시나리오 (`eval/scenarios.md`)
+로컬 검증기에서 14개 시나리오(자기 생성 1개, 외부 지불자 1명 1개, 외부 지불자가 멤버 2명, 권한 비멤버 이전, 시간잠금 있음·없음, S1 보유자 2명 2/5·3/5, S1+외부 혼합)를 만들어 실제 scan 결과를 기대 등급과 대조: 14/14 일치. 첫 실행에서 A2(S08)가 빠져 `rules.py`를 고쳤다.
 
 ## 오탐 실측 (S1 규칙 전후)
 `eval/fp_result.md`(`python3 eval/fp_sample.py`, `--active`), 2026-12-01 공개 mainnet-beta, 초당 2요청 이하. 멤버 이력·멀티시그 이력은 읽지 않아(history=0) A2·U1·C 이벤트는 이 표에 나타나지 않는다.
@@ -102,7 +129,7 @@ devnet/repeat.sh                                               # extra + timeloc
 ## 한계
 - 사전서명은 온체인에 없다. "존재할 수 있는 조건"을 경보할 뿐 확정하지 못한다.
 - 권한자도 수수료 지불자도 비멤버인 nonce, 생성 후 권한이 비멤버로 넘어간 nonce(멤버 이력 범위를 벗어난 것)는 못 잡는다. 기존 멀티시그 시간잠금 제거(3/27 마이그레이션)는 주소를 못 찾아 확인하지 못했다.
-- 경보는 사람이 대응해야 막는다. 정족수 멤버가 깨어 있어야 교체·복구가 실행되고, 감시 지연은 폴링 주기·RPC 속도 제한에 따라 5~30초였다(로컬 시험).
+- 경보는 사람이 대응해야 막는다. 정족수 멤버가 깨어 있어야 교체·복구가 실행되고, 감시 지연은 21.8초·24.8초였다(로컬 검증기, 폴링 3초, 2건, `devnet/alert_latency.json`). 두 값은 System GPA가 finalized 상태를 읽는 대기를 포함한다.
 - 멤버가 직접 AdvanceNonce로 무효화할 수 있으나 권한자가 공격자면 불가능하다.
 - 대응 초안은 파라미터 초안일 뿐 시험 전송하지 않았다(새 멤버 키 등 자리표시자 포함). 같은 동작을 사람이 직접 만든 호출(`run.ts`)로는 로컬 검증기에서 실행해 성공을 확인했다.
 - 멤버 교체는 교체 전에 이미 Approved가 된 제안 자체를 무효로 만들지 못했다(로컬 시험 C). 다만 노출된 멤버를 모두 제거했다면 제거된 키로는 execute가 `NotAMember`라 공격자가 실행하지 못하고, 정상 멤버가 실행할 수는 있다. 제안을 없애려면 시간잠금 안에 `proposalCancel`(threshold명)이 필요하고, time_lock 0이면 그 시간이 없다.
