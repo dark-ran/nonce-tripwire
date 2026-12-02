@@ -8,7 +8,7 @@ Signals
   A2  authority of a member-held nonce was handed to a non-member (AuthorizeNonce) -> HIGH (also for whitelisted nonces)
   C1  time_lock lowered, C2 threshold lowered, C3 member added/removed, C4 config_authority changed -> WARN (events)
   C5  spending limit added (HIGH when time_lock == 0), C6 spending limit removed, C7 rent_collector changed -> WARN (events; also inside the --days window of a scan: they have no before-value to compare)
-  C5  (state) a spending-limit account exists now (read by getProgramAccounts) -> WARN, HIGH when time_lock == 0
+  C5  (state) a spending-limit account that already exists (read by getProgramAccounts) -> INFO only (a normal Squads feature); only a limit ADDED inside the --days window (event above) alerts
   S1  self-created nonce: creation tx paid by the authority member, no other signer (besides the nonce key), authority never transferred -> WARN
       (replaces N1+N2 for that nonce; S1 alone never lifts posture above WARN, except r <= 0 -> HIGH; any F1/A2/U1/N2 or an outside-created member nonce -> normal rules)
   U1  member nonce advanced in the same tx as Squads proposal/approve/execute        -> CRITICAL (post-hoc)
@@ -71,6 +71,7 @@ class Engine:
         return self._evaluate(ev)
 
     def _c(self, code, ev, text):
+        if code == 'C3' and ev.get('sig') and any(c['code'] == 'C3' and c['sig'] == ev['sig'] and c['text'] == text for c in self.c_events): return  # member history and multisig history both read the same tx
         self.c_events.append({'code': code, 'ts': ev['ts'], 'sig': ev.get('sig'), 'text': text, 'proposed': ev.get('proposed', False), 'past': bool(ev.get('observe_only'))})
 
     def _action(self, a, ev):
@@ -153,7 +154,7 @@ class Engine:
         for i, c in enumerate(self.c_events):  # past events: reference only; AddSpendingLimit with time_lock 0 = spend path with no delay at all
             s[(c['code'], c['sig'], i)] = ('INFO' if c['past'] else 'HIGH' if c['code'] == 'C5' and self.time_lock == 0 else 'WARN', c['code'], c['text'])
         for l in self.spending_limits:  # state: a limit that exists now is a spend path without proposal/quorum, whenever it was created
-            s[('L5', l['address'])] = ('HIGH' if self.time_lock == 0 else 'WARN', 'C5', f"spending limit {l['address']} exists (mint {l.get('mint')}, amount {l.get('amount')}, {l.get('period')}, {len(l.get('members') or [])} member(s), {len(l.get('destinations') or [])} destination(s))")
+            s[('L5', l['address'])] = ('INFO', 'C5', f"spending limit {l['address']} exists (mint {l.get('mint')}, amount {l.get('amount')}, {l.get('period')}, {len(l.get('members') or [])} member(s), {len(l.get('destinations') or [])} destination(s))")
         for u in self.u1: s[('U1', u['sig'], u['nonce'])] = ('CRITICAL', 'U1', f"member nonce {u['nonce']} advanced with Squads ops {u['ops']} (post-hoc: attack in progress)")
         k, r, _ = self.quorum()
         if self.threshold and k:

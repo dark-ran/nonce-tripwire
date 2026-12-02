@@ -1,4 +1,3 @@
-{"set": "drift", "multisig": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88", "history": 0, "ok": true, "level": "CRITICAL", "alerts": 2, "critical": 1, "k": 2, "threshold": 2, "codes": ["F1", "N1", "P"]}
 {"set": "first40", "multisig": "Eth5FJMLkdbG6fpbCstoJ44vapa1BBdcyGsJ5ovsjDNU", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 3, "codes": []}
 {"set": "first40", "multisig": "425FKeAWkZCPd4X2BHGYqh9XeMDKFsCPFcUpBY1P7LsF", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 3, "codes": []}
 {"set": "first40", "multisig": "AqUbCwRgB8PppX1tiSQ5hi27g8uJNMRuThSmv9Ax4BDK", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
@@ -26,9 +25,7 @@
 {"set": "first40", "multisig": "3YR5J59uoxqwbf5s6E2AZXfr6SeZFNuZqNjbZPFf9fHn", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
 {"set": "first40", "multisig": "81zXyF2sdLAGwS3tHSkBDhogRR4Pf8Q3dVUamp7pZmga", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
 {"set": "first40", "multisig": "6Y5zQgsVgvak1Cg7poRvUFgidtJCqRdW7f51tKcqAyJ6", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
-{"set": "first40", "multisig": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw", "history": 0, "ok": true, "level": "WARN", "alerts": 2, "critical": 0, "k": 1, "threshold": 2, "codes": ["S1"]}
 {"set": "first40", "multisig": "7wFBtNXauGeDdknnM9LUuGHiTJXTf6iUMzDivnVRZyVB", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
-{"set": "first40", "multisig": "AZTvQJTWmH9Yn88hR8CQFfeF8xYkr1xa71rHnP4DMdC6", "history": 0, "ok": true, "level": "WARN", "alerts": 2, "critical": 0, "k": 1, "threshold": 2, "codes": ["S1"]}
 {"set": "first40", "multisig": "Guq5svXeSGNZuacAekJYv6eJn57fYLzn4iYSmjKmYmbF", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 1, "codes": []}
 {"set": "first40", "multisig": "FELDZnHwKGs97QusDXfTRQw3PnifgGGuhd7M3U9i4qqs", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
 {"set": "first40", "multisig": "F58t2BVWyLUcBRAKQ9aZP4p8ru5j5ZedmuD4KwVojHLU", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 4, "codes": []}
@@ -90,3 +87,6 @@
 {"set": "indep50", "multisig": "2dStAJQYnsZu56W4wMLrhqFLDHpK85H4MkzJZLDqUJb8", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 2, "codes": []}
 {"set": "indep50", "multisig": "AxkJ8oH5aDu4ZRWfsujPtxdb6Vhq4gDehpoReBgrUUSm", "history": 0, "ok": true, "level": "OK", "alerts": 0, "critical": 0, "k": 0, "threshold": 4, "codes": []}
 {"set": "drift", "multisig": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88", "history": 100, "ok": true, "level": "CRITICAL", "alerts": 4, "critical": 3, "k": 2, "threshold": 2, "codes": ["F1", "N1", "P", "U1"]}
+{"set": "drift", "multisig": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88", "history": 0, "ok": true, "level": "CRITICAL", "alerts": 2, "critical": 1, "k": 2, "threshold": 2, "codes": ["F1", "N1", "P"], "sig": {"nonce_n": 4, "nonce_lvl": "CRITICAL", "cfg_n": 0, "cfg_info": 0, "cfg_lvl": "OK", "by_code": {"F1": 1, "N1": 2, "P": 1}}}
+{"set": "first40", "multisig": "6mEY2i82Axh16G3T8WzcbXiAjpipp5WT5QqWdHs6SHiw", "history": 0, "ok": true, "level": "WARN", "alerts": 3, "critical": 0, "k": 1, "threshold": 2, "codes": ["C5", "S1"], "sig": {"nonce_n": 2, "nonce_lvl": "WARN", "cfg_n": 0, "cfg_info": 3, "cfg_lvl": "INFO", "by_code": {"C5": 0, "S1": 2}}}
+{"set": "first40", "multisig": "AZTvQJTWmH9Yn88hR8CQFfeF8xYkr1xa71rHnP4DMdC6", "history": 0, "ok": true, "level": "WARN", "alerts": 2, "critical": 0, "k": 1, "threshold": 2, "codes": ["S1"], "sig": {"nonce_n": 2, "nonce_lvl": "WARN", "cfg_n": 0, "cfg_info": 0, "cfg_lvl": "OK", "by_code": {"S1": 2}}}

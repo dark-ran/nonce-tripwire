@@ -60,7 +60,7 @@ class GpaRPC:
 def test_existing_spending_limit_is_state_event_and_listed(monkeypatch):
     from tripwire.util import b58e
     ms = b58e(bytes([7]) * 32)
-    for tl, want in ((3600, 'WARN'), (0, 'HIGH')):
+    for tl, want in ((3600, 'INFO'), (0, 'INFO')):  # an existing limit is a normal Squads feature: INFO whatever time_lock is
         e = eng(tl); r = GpaRPC([limit_account(ms)]); info = {}
         assert scan.refresh_spending_limits(r, e, ms, info) is True
         assert r.seen[1]['filters'][1]['memcmp'] == {'offset': 8, 'bytes': ms}

@@ -18,3 +18,7 @@ nonce-guard는 공개 RPC 429로 tx 조회 일부가 실패했을 수 있어 Dri
 Drift 1개 + 활동 표본 40개 + 독립 표본 50개 = 91개 실제 메인넷 멀티시그에 Tripwire·solana-nonce-guard·Overwatch를 모두 실행했다(custos-nox는 감시할 주소를 미리 지정해야 해 제외). Overwatch는 하네스(이전 스냅숏이 있는 유리한 조건). nonce-guard는 공개 RPC 2곳에 각 초당 1.8요청 이하로 보냈다(`eval/rl_proxy.py`). 결과표와 열 설명은 `eval/compare_sample.md`, 화면은 `dashboard/compare.html`.
 
 nonce-guard는 거래 이력 100건을 읽고 Tripwire 표본 스캔(history=0)은 읽지 않아 조건이 같지 않다. S1 규칙은 활동 표본 안의 정상 운영으로 추정되는 사례를 본 뒤 만든 것이라 그 사례에 대한 Tripwire의 WARN은 표본 안 개선이다. 공격 사례는 Drift 1건뿐이라 탐지율은 말하지 못한다.
+
+## history=100으로 다시 돌린 같은 91개 (2026-12-02, `eval/compare_sample_h100.md`, 공식 RPC 기준)
+Tripwire를 history=100(`--days 30`, 멀티시그 이력 50건)으로 같은 91개에 돌리고 nonce 신호(N1·N2·F1·A2·U1·S1·P)와 설정 신호(C*)를 나눠 센 결과다. 등급은 CRITICAL 1(Drift), HIGH 3, WARN 4, INFO 44, OK 39다. nonce 신호는 10건·멀티시그 3개(Drift, `6mEY2i82…`, `AZTvQJTW…`)이고 HIGH 이상은 Drift 1개다(h0: 8건·3개·1개). 설정 신호 중 WARN 이상은 6건·멀티시그 5개이며 HIGH 3개는 모두 `--days` 구간 안에 새로 추가된 지출 한도(time_lock 0)다. 이미 있는 지출 한도와 과거 멤버 변경은 INFO 92건으로 보고서에만 나온다. nonce-guard(이력 100건)는 모든 발견이 nonce 계열이며 9건·3개다. 같은 규칙을 쓰기 전(옛 규칙)에는 이미 있는 지출 한도 때문에 40개 멀티시그가 HIGH였으나 새 규칙에서 INFO가 되었다. Overwatch는 원자료에 신호군 구분이 없어 분리 표에서 뺐다.
+nonce가 닫혀서 결과가 달라진 멀티시그는 없다. 공식+publicnode 프록시 실행과 공식 RPC 재스캔이 달랐던 3곳(Drift의 F1, `6mEY2i82…`·`AZTvQJTW…`의 N1·P)은 publicnode가 nonce 계정의 서명 이력을 0건으로 답해 생성 거래를 못 찾은 탓이었다(`eval/compare_h100_explain.md` 4절). 이 표는 이력 조회를 공식 RPC로만 한 값이다.

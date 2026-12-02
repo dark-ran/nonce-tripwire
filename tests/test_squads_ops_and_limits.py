@@ -65,3 +65,11 @@ def test_decode_failed_only_for_watched_multisig(monkeypatch):
     for ms, want in (('OTHER', []), ('MS', ['decode_failed'])):
         fake_decode(monkeypatch, 'configTransactionCreate', {'_decode_error': 'truncated'}, ms=ms)
         assert [x['type'] for x in nonce.tx_events(advance_with_squads_tx(), 'MS') if x['type'] == 'decode_failed'] == want
+
+
+def test_duplicate_c3_same_sig_recorded_once():
+    from tripwire.rules import Engine
+    e = Engine('MS', members=['A'], threshold=1, time_lock=3600)
+    ev = {'type': 'ms_config', 'ts': 1, 'sig': 'S1', 'observe_only': True, 'actions': [{'variant': 'RemoveMember', 'oldMember': 'X'}]}
+    e.feed(ev); e.feed(dict(ev)); e.feed({**ev, 'sig': 'S2'})
+    assert [c['sig'] for c in e.c_events] == ['S1', 'S2']

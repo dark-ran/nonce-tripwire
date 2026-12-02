@@ -1,0 +1,62 @@
+{
+ "3iEjjF8My2gckHxzZ5RCfWVfm8zWhsG9ENu1wTPzXo9o": {
+  "official": {
+   "account_exists": true,
+   "n_sigs": 1,
+   "oldest_sig": "4wa1zupzJy2i6WevU6JgbAe8QE7YLXc1XxHEJZs3Vit1xVhe9sm2fC6AxaD6TvTT9Bwdmt6pXTw4dkQpYCNAaNcD",
+   "oldest_time": 1794426672,
+   "oldest_tx": "ok"
+  },
+  "publicnode": {
+   "account_exists": true,
+   "n_sigs": 0,
+   "oldest_sig": null,
+   "oldest_time": null
+  }
+ },
+ "FWGGpYPdh8EiBnCWbLGhNuYKYjtADs4P16BuPqHwLcRz": {
+  "official": {
+   "account_exists": true,
+   "n_sigs": 1,
+   "oldest_sig": "4wa1zupzJy2i6WevU6JgbAe8QE7YLXc1XxHEJZs3Vit1xVhe9sm2fC6AxaD6TvTT9Bwdmt6pXTw4dkQpYCNAaNcD",
+   "oldest_time": 1794426672,
+   "oldest_tx": "ok"
+  },
+  "publicnode": {
+   "account_exists": true,
+   "n_sigs": 0,
+   "oldest_sig": null,
+   "oldest_time": null
+  }
+ },
+ "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC": {
+  "official": {
+   "account_exists": true,
+   "n_sigs": 2,
+   "oldest_sig": "LJuBqSWpfW6GSgWi2v64B6czZfd618ZXxPLBTQt2tSgF4hHCUgfYvUuAMxeSmfL4FnS8Wt9cKNaSK9YNke7kTz1",
+   "oldest_time": 1774315326,
+   "oldest_tx": "ok"
+  },
+  "publicnode": {
+   "account_exists": true,
+   "n_sigs": 0,
+   "oldest_sig": null,
+   "oldest_time": null
+  }
+ },
+ "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc": {
+  "official": {
+   "account_exists": true,
+   "n_sigs": 2,
+   "oldest_sig": "59yWWZjnLeu3WP6Dqj4NW21NWHhdNwkToCbypdNrAHKmhk5C37ZDUygbuDVPSN2XqYzME88k6Ss3sBKGdrmrWrX3",
+   "oldest_time": 1774924549,
+   "oldest_tx": "ok"
+  },
+  "publicnode": {
+   "account_exists": true,
+   "n_sigs": 0,
+   "oldest_sig": null,
+   "oldest_time": null
+  }
+ }
+}

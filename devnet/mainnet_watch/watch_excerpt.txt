@@ -1,0 +1,10 @@
+[HIGH] 2026-03-24 01:22:06 UTC (seen 2026-12-02 03:40:02 UTC) 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 N1,P: nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority | posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)
+[telegram] Bot API ok=True
+[CRITICAL] 2026-03-31 02:35:49 UTC (seen 2026-12-02 03:40:02 UTC) 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 F1,N1,P: nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc has member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 as authority | one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members | posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)
+[telegram] Bot API ok=True
+[CRITICAL] 2026-04-01 16:05:18 UTC (seen 2026-12-02 03:40:02 UTC) 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 U1: member nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)
+[telegram] Bot API ok=True
+[CRITICAL] 2026-04-01 16:05:19 UTC (seen 2026-12-02 03:40:02 UTC) 2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88 U1: member nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc advanced with Squads ops ['proposalApprove', 'vaultTransactionExecute'] (post-hoc: attack in progress)
+[telegram] Bot API ok=True
+[watch] start posture=CRITICAL members=5 gpa_ok=True interval=10.0s
+exit=0

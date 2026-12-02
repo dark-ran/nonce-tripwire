@@ -5,12 +5,14 @@ English: a defensive monitor that flags durable-nonce accounts held by Squads v4
 
 **문제.** 솔라나 멀티시그의 멤버 키로 "미리 서명해 둔 거래"를 무기한 쓸 수 있게 하는 계정(durable nonce)이 있으면, 공격자가 서명을 모아 두었다가 한꺼번에 실행할 수 있습니다. Drift는 2026-04-01에 이 방식으로 약 $285M을 잃었습니다.
 
+**쓰는 곳.** 메인넷에는 Squads v4 멀티시그 계정이 161,161개 있습니다(2026-12-01 조회, 무작위 257개 중 최근 30일 활동은 8개라 대부분 휴면, `eval/fp_result.md`). 프로토콜 관리자 권한이나 금고를 멀티시그로 쥔 팀이 GitHub Action(매시간 점검)이나 서버의 `watch`로 돌리고, 이미 쓰는 Slack·Discord·텔레그램 채널로 경보를 받습니다.
+
 **하는 일.** 멀티시그 멤버가 권한자인 nonce 계정을 공격 전에 찾아 경보합니다(`scan` 1회 점검, `watch` 계속 감시). 방어용이며 온체인에 아무것도 보내지 않고 Python 표준 라이브러리만 씁니다.
 
 **결과(Drift 재생, `docs/reproduce.md`).**
-- 새 멀티시그를 만든 때부터 감시했다면 공격 거래보다 HIGH는 6일 23시간, CRITICAL은 1일 13시간 앞섰고, 옛 Drift admin 멀티시그를 감시했다면 CRITICAL이 8일 14시간 앞섰습니다.
+- **CRITICAL이 공격 1일 13시간 전**에 울립니다. 공격자가 정족수만큼의 멤버 nonce를 갖춘 그 순간(03-31 02:35 UTC)이라, 그 전에 감시를 시작했다면 언제 시작했든 같은 값입니다. HIGH는 감시 시작 시점에 따라 최대 6일 23시간 전(새 멀티시그 생성 시점부터 감시한 경우), 당시 관리자였던 옛 멀티시그를 감시했다면 CRITICAL이 8일 14시간 전입니다.
 - 로컬 검증기의 합성 시나리오 14/14 일치(기대 등급과 실제 등급)했고(`eval/scenarios.md`), 같은 멀티시그 91개 비교는 `docs/comparison.md`, 오탐 표본은 `docs/false_positives.md`에 있습니다.
-- 등급(전체 규칙은 `docs/rules.md`): **CRITICAL** 투표 권한 멤버의 nonce가 정족수만큼 모임(멤버 자신이 만든 nonce만이면 HIGH), 한 지불자가 멤버 2명 이상의 nonce를 만듦, nonce가 Squads 명령과 같은 거래에서 쓰임 · **HIGH** 정족수까지 1명, 멤버 nonce 권한이 외부로 넘어감, 시간잠금 0인데 투표 권한 멤버의 nonce가 있음 · **WARN** 그 밖에 멤버 키가 권한자인 nonce가 있음, 지출 한도 변경
+- 등급(전체 규칙은 `docs/rules.md`): **CRITICAL** 투표 권한 멤버의 nonce가 정족수만큼 모임(멤버 자신이 만든 nonce만이면 HIGH), 한 지불자가 멤버 2명 이상의 nonce를 만듦, nonce가 Squads 명령과 같은 거래에서 쓰임 · **HIGH** 정족수까지 1명, 멤버 nonce 권한이 외부로 넘어감, 시간잠금 0인데 투표 권한 멤버의 nonce가 있음 · **WARN** 그 밖에 멤버 키가 권한자인 nonce가 있음, 구간 안에 새로 추가된 지출 한도(time_lock 0이면 HIGH; 이미 있는 한도는 INFO), 지출 한도 제거·멤버 변경
 
 **용어.**
 - 멀티시그: 여러 키 중 정해진 수(threshold) 이상이 서명해야 실행되는 공동 지갑.

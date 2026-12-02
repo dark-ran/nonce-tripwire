@@ -62,3 +62,8 @@ def test_workflow_cache_full_history_strict_and_rate_only_with_secret_rpc():
     wf = open(os.path.join(ROOT, '.github', 'workflows', 'tripwire-scan.yml'), encoding='utf-8').read()
     assert 'actions/cache/restore' in wf and 'actions/cache/save' in wf and '.tripwire-cache' in wf and 'vars.MULTISIG' in wf.split('key:')[1]
     assert '--full-history --strict' in wf and '--rate' in wf and 'if [ -n "$TRIPWIRE_RPC" ]' in wf
+
+
+def test_cache_path_ignores_rpc_url(tmp_path):
+    a, b = RPC('http://a', cache_dir=str(tmp_path)), RPC('http://b:1', cache_dir=str(tmp_path))
+    assert a._cpath('getTransaction', ['SIG']) == b._cpath('getTransaction', ['SIG'])

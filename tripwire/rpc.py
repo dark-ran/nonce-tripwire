@@ -49,8 +49,8 @@ class RPC:
         try: socket.create_connection((u.hostname, u.port or (443 if u.scheme == 'https' else 80)), timeout=timeout).close()
         except OSError as e: raise RPCConnectError(f'RPC 연결 실패 (RPC connection failed): {u.hostname} ({type(e).__name__})')
 
-    def _cpath(self, method, params):
-        h = hashlib.sha256(json.dumps([self.url, method, params], sort_keys=True).encode()).hexdigest()
+    def _cpath(self, method, params):  # no URL in the key: finalized transactions are the same on every RPC
+        h = hashlib.sha256(json.dumps([method, params], sort_keys=True).encode()).hexdigest()
         return os.path.join(self.cache_dir, h + ".json")
 
     def call(self, method, params):

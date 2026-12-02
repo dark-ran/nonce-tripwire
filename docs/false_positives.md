@@ -10,3 +10,6 @@
 
 ## Drift 외 사고 조사
 Drift 외에 durable nonce 사전서명으로 Squads 멀티시그를 공격한 사례는 이번에 1차 출처로 확인하지 못했다(어떤 검색을 몇 번 했는지는 기록하지 않았으므로 "없다"는 뜻이 아니다). 그래서 백테스트 표본은 Drift 1건이다. Drift 공식 사후 보고서 전문은 읽지 못했고, 공식 스레드와 2차 해설(BlockSec·Range·QuillAudits)만 근거로 썼다(`fixtures/drift/timeline_reference.md`).
+
+## history=100 재측정 (2026-12-02, `eval/compare_sample_h100.md`)
+같은 91개를 멤버 이력·멀티시그 이력을 읽는 history=100으로 공식 RPC에서 다시 돌렸다. 이미 있는 지출 한도는 Squads의 정상 기능이라 INFO(보고서 목록)로만 두고, `--days` 구간 안에 새로 추가된 한도만 WARN(time_lock 0이면 HIGH)으로 한다. 이 규칙에서 설정 신호 WARN 이상은 5개 멀티시그(6건)이고 그중 HIGH는 새로 추가된 한도 3개 멀티시그다. 이 규칙을 정하기 전(옛 규칙)의 40개 HIGH는 이미 있는 한도가 원인이었다. 이 규칙은 그 결과를 본 뒤 바꾼 것이라 표본 안 개선이다. nonce 신호는 h0과 같은 3개 멀티시그(Drift, `6mEY2i82…`, `AZTvQJTW…`)뿐이고 두 S1은 WARN으로 유지됐다. 같은 서명의 같은 멤버 변경(C3) 사건은 이제 한 번만 기록한다.

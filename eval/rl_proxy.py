@@ -12,9 +12,12 @@ os.makedirs(CACHE, exist_ok=True)
 STATS = {"client_calls": 0, "upstream_attempts": 0, "upstream_429_or_5xx": 0, "cache_hits": 0, "gave_up": 0}
 
 
-def upstream(body):
+HISTORY = {'getSignaturesForAddress', 'getTransaction'}  # publicnode returns partial/empty history for these: official only; current-state calls use both upstreams
+
+
+def upstream(body, method=None):
     for i in range(8):
-        pool = SLOTS if i == 0 or not SLOTS[1:] else SLOTS[:1]  # after any failure fall back to the first (archive) upstream
+        pool = SLOTS if (i == 0 and method not in HISTORY) or not SLOTS[1:] else SLOTS[:1]  # after any failure fall back to the first (archive) upstream
         with PICK: s = min(pool, key=lambda x: x["last"]); s["last"] = max(s["last"], time.time() - GAP) + GAP  # reserve the earliest free upstream
         with s["lock"]:  # per-upstream lock keeps each endpoint under its own limit
             time.sleep(max(0, s["last"] - time.time()))
@@ -40,7 +43,7 @@ class H(http.server.BaseHTTPRequestHandler):
         cp = os.path.join(CACHE, hashlib.sha256(body).hexdigest() + ".json") if m == "getTransaction" else None
         if cp and os.path.exists(cp): out = open(cp, "rb").read(); STATS["cache_hits"] += 1
         else:
-            out = upstream(body)
+            out = upstream(body, m)
             if cp and b'"result":null' not in out and b'"error"' not in out: open(cp, "wb").write(out)
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
         if STATS["client_calls"] % 200 == 0: print(json.dumps(STATS), file=sys.stderr, flush=True)
