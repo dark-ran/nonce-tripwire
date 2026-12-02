@@ -14,5 +14,5 @@ tmp/
 *.pid
 devnet/*.out
 devnet/*.out2
-# regenerable raw sample data
-eval/fp_runs.jsonl
+.tripwire-cache/
+*.egg-info/

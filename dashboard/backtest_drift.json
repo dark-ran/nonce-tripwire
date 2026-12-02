@@ -1,7 +1,7 @@
 {
  "tool": "nonce-tripwire",
  "multisig": "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88",
- "generated_at": "2026-12-01T13:26:53+00:00",
+ "generated_at": "2026-12-02T01:45:00+00:00",
  "level": "CRITICAL",
  "quorum": {
   "k": 2,
@@ -40,7 +40,10 @@
    "messages": [
     "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
     "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
-   ]
+   ],
+   "k": 1,
+   "r": 1,
+   "threshold": 2
   },
   {
    "ts": 1774924549,
@@ -56,7 +59,10 @@
     "nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc has member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 as authority",
     "one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members",
     "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)"
-   ]
+   ],
+   "k": 2,
+   "r": 0,
+   "threshold": 2
   },
   {
    "ts": 1775059518,
@@ -68,7 +74,10 @@
    "sig": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
    "messages": [
     "member nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
-   ]
+   ],
+   "k": 2,
+   "r": 0,
+   "threshold": 2
   },
   {
    "ts": 1775059519,
@@ -80,10 +89,32 @@
    "sig": "4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1",
    "messages": [
     "member nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc advanced with Squads ops ['proposalApprove', 'vaultTransactionExecute'] (post-hoc: attack in progress)"
-   ]
+   ],
+   "k": 2,
+   "r": 0,
+   "threshold": 2
   }
  ],
  "nonces": [
+  {
+   "nonce": "41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH",
+   "authority": "45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw",
+   "created_ts": 1774315019,
+   "created_sig": "43GonZECYsSAFVXUJvTuY564MX4YG8CK2Bx8v8zAkQnPs15XmiJ9t9xrucHscefRyhASHvZpWZ25zCPXYhQiesk7",
+   "payer": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "signers": [
+    "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+    "41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw",
+   "creation_unknown": false,
+   "auth_confirmed": false,
+   "self_created": false,
+   "member_held": false,
+   "whitelisted": false
+  },
   {
    "nonce": "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC",
    "authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
@@ -97,8 +128,48 @@
    "alive": true,
    "a2": null,
    "init_authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+   "creation_unknown": false,
+   "auth_confirmed": false,
    "self_created": false,
    "member_held": true,
+   "whitelisted": false
+  },
+  {
+   "nonce": "5yLrZEm1gqGnqGmdYgwFZfecoFe9pgt37vz258NQjgkg",
+   "authority": "CZRBcHAvXU6TzzjGuG4rT98UuTR7PBUeSGPZRDW5mfYW",
+   "created_ts": 1774326089,
+   "created_sig": "2S2WqzzbbQaPnHHuG6zVSSLp7jSn8wUDYLkKvqA8XLUT3UfUVCiUWN4ukwNz1zCDTnBqYNv3ERaNDPMQZ35ZCxjJ",
+   "payer": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "signers": [
+    "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+    "5yLrZEm1gqGnqGmdYgwFZfecoFe9pgt37vz258NQjgkg"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "CZRBcHAvXU6TzzjGuG4rT98UuTR7PBUeSGPZRDW5mfYW",
+   "creation_unknown": false,
+   "auth_confirmed": false,
+   "self_created": false,
+   "member_held": false,
+   "whitelisted": false
+  },
+  {
+   "nonce": "9n2ckqxtnB9JYcUErz9E2bbcxnGVoNjjCYZ6tr6m3RA8",
+   "authority": "48cV6Mw5Y5afT8ofukvtFaMtrsCohHhsv8MfbdW8agh3",
+   "created_ts": 1774326119,
+   "created_sig": "2emng4wK82hAhaBHUCGFckEyvUcXVf7yWv8dTotvEgYqVcRiDStEUooTXzrpZyS1du5PfPKcZyTjfpdac5pyXGHw",
+   "payer": "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "signers": [
+    "FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+    "9n2ckqxtnB9JYcUErz9E2bbcxnGVoNjjCYZ6tr6m3RA8"
+   ],
+   "alive": true,
+   "a2": null,
+   "init_authority": "48cV6Mw5Y5afT8ofukvtFaMtrsCohHhsv8MfbdW8agh3",
+   "creation_unknown": false,
+   "auth_confirmed": false,
+   "self_created": false,
+   "member_held": false,
    "whitelisted": false
   },
   {
@@ -114,6 +185,8 @@
    "alive": true,
    "a2": null,
    "init_authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+   "creation_unknown": false,
+   "auth_confirmed": false,
    "self_created": false,
    "member_held": true,
    "whitelisted": false
@@ -122,10 +195,31 @@
  "proposals": [],
  "timeline": [
   {
+   "ts": 1774315019,
+   "sig": "43GonZECYsSAFVXUJvTuY564MX4YG8CK2Bx8v8zAkQnPs15XmiJ9t9xrucHscefRyhASHvZpWZ25zCPXYhQiesk7",
+   "kind": "nonce_init",
+   "label": "InitializeNonce 41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH authority=45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "post_hoc": true
+  },
+  {
    "ts": 1774315326,
    "sig": "LJuBqSWpfW6GSgWi2v64B6czZfd618ZXxPLBTQt2tSgF4hHCUgfYvUuAMxeSmfL4FnS8Wt9cKNaSK9YNke7kTz1",
    "kind": "nonce_init",
    "label": "InitializeNonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC authority=39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "post_hoc": true
+  },
+  {
+   "ts": 1774326089,
+   "sig": "2S2WqzzbbQaPnHHuG6zVSSLp7jSn8wUDYLkKvqA8XLUT3UfUVCiUWN4ukwNz1zCDTnBqYNv3ERaNDPMQZ35ZCxjJ",
+   "kind": "nonce_init",
+   "label": "InitializeNonce 5yLrZEm1gqGnqGmdYgwFZfecoFe9pgt37vz258NQjgkg authority=CZRBcHAvXU6TzzjGuG4rT98UuTR7PBUeSGPZRDW5mfYW payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
+   "post_hoc": true
+  },
+  {
+   "ts": 1774326119,
+   "sig": "2emng4wK82hAhaBHUCGFckEyvUcXVf7yWv8dTotvEgYqVcRiDStEUooTXzrpZyS1du5PfPKcZyTjfpdac5pyXGHw",
+   "kind": "nonce_init",
+   "label": "InitializeNonce 9n2ckqxtnB9JYcUErz9E2bbcxnGVoNjjCYZ6tr6m3RA8 authority=48cV6Mw5Y5afT8ofukvtFaMtrsCohHhsv8MfbdW8agh3 payer=FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF",
    "post_hoc": true
   },
   {
@@ -446,7 +540,10 @@
    "messages": [
     "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
     "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
-   ]
+   ],
+   "k": 1,
+   "r": 1,
+   "threshold": 2
   },
   "first_high": {
    "ts": 1774457911,
@@ -460,7 +557,10 @@
    "messages": [
     "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
     "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
-   ]
+   ],
+   "k": 1,
+   "r": 1,
+   "threshold": 2
   },
   "first_critical": {
    "ts": 1774924549,
@@ -476,7 +576,10 @@
     "nonce EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc has member 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 as authority",
     "one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members",
     "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)"
-   ]
+   ],
+   "k": 2,
+   "r": 0,
+   "threshold": 2
   },
   "first_u1": {
    "ts": 1775059518,
@@ -488,7 +591,10 @@
    "sig": "2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H",
    "messages": [
     "member nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC advanced with Squads ops ['vaultTransactionCreate', 'proposalCreate', 'proposalApprove'] (post-hoc: attack in progress)"
-   ]
+   ],
+   "k": 2,
+   "r": 0,
+   "threshold": 2
   },
   "index_check": {
    "inferred_last_index": 9,
@@ -509,6 +615,100 @@
   },
   "first_alert_lead_seconds": 601607,
   "first_high_lead_seconds": 601607,
-  "first_critical_lead_seconds": 134969
+  "first_critical_lead_seconds": 134969,
+  "old_multisig": {
+   "multisig": "61ApQqLoWVfTuzua9c22SWMj78RGv77x6Z2kzcJVGNjP",
+   "threshold": 2,
+   "time_lock": 0,
+   "members": [
+    "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+    "45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw",
+    "6WU7WGYywMENMQRabQVbmTKMFNuXGYQ3WNVmLnVHnEVy",
+    "BW9BDDXug3btfGHydLi6R78VJJB2xNrd3Qvve1vj3sjx",
+    "MK6bTjdEsvrBGjbm4s2UmeBKL6yRp1UeiUoXKyAzgf2"
+   ],
+   "nonce_inits": [
+    {
+     "ts": 1774315019,
+     "nonce": "41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH",
+     "authority": "45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw",
+     "member": true
+    },
+    {
+     "ts": 1774315326,
+     "nonce": "7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC",
+     "authority": "39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8",
+     "member": true
+    },
+    {
+     "ts": 1774326089,
+     "nonce": "5yLrZEm1gqGnqGmdYgwFZfecoFe9pgt37vz258NQjgkg",
+     "authority": "CZRBcHAvXU6TzzjGuG4rT98UuTR7PBUeSGPZRDW5mfYW",
+     "member": false
+    },
+    {
+     "ts": 1774326119,
+     "nonce": "9n2ckqxtnB9JYcUErz9E2bbcxnGVoNjjCYZ6tr6m3RA8",
+     "authority": "48cV6Mw5Y5afT8ofukvtFaMtrsCohHhsv8MfbdW8agh3",
+     "member": false
+    },
+    {
+     "ts": 1774924549,
+     "nonce": "EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc",
+     "authority": "6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924",
+     "member": false
+    }
+   ],
+   "first_high": {
+    "ts": 1774315019,
+    "level": "HIGH",
+    "posture": "HIGH",
+    "codes": [
+     "N1",
+     "P"
+    ],
+    "sig": "43GonZECYsSAFVXUJvTuY564MX4YG8CK2Bx8v8zAkQnPs15XmiJ9t9xrucHscefRyhASHvZpWZ25zCPXYhQiesk7",
+    "messages": [
+     "nonce 41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH has member 45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw as authority",
+     "posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1, time_lock=0 (no delay window)"
+    ],
+    "k": 1,
+    "r": 1,
+    "threshold": 2
+   },
+   "first_critical": {
+    "ts": 1774315326,
+    "level": "CRITICAL",
+    "posture": "CRITICAL",
+    "codes": [
+     "F1",
+     "N1",
+     "P"
+    ],
+    "sig": "LJuBqSWpfW6GSgWi2v64B6czZfd618ZXxPLBTQt2tSgF4hHCUgfYvUuAMxeSmfL4FnS8Wt9cKNaSK9YNke7kTz1",
+    "messages": [
+     "nonce 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC has member 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 as authority",
+     "one funder FMJnBkVpHj5JzN7w4XFysCwY931CYSYk1DsXzqNi7YPF created nonces for 2 different members",
+     "posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0, time_lock=0 (no delay window)"
+    ],
+    "k": 2,
+    "r": 0,
+    "threshold": 2
+   },
+   "level": "CRITICAL",
+   "first_high_lead_seconds": 744499,
+   "first_critical_lead_seconds": 744192
+  },
+  "handover": {
+   "ts": 1774489595,
+   "sig": "9zJGhyotEes1",
+   "first_high_lead_seconds": 569923,
+   "first_critical_lead_seconds": 134969
+  },
+  "press_migration": {
+   "ts": 1774569600,
+   "first_high_lead_seconds_upper": 489918,
+   "first_high_lead_seconds_lower": 403518
+  }
  }
 }

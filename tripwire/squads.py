@@ -13,27 +13,34 @@ DEFAULT_KEY = '1' * 32  # Pubkey::default => autonomous multisig
 _INT = {'u8': 'B', 'u16': 'H', 'u32': 'I', 'u64': 'Q', 'i64': 'q', 'i8': 'b', 'i16': 'h', 'i32': 'i'}
 
 
+def _need(b, p, n):
+    if p + n > len(b): raise ValueError(f'truncated data: need {n} bytes at offset {p}, have {len(b)}')
+
+
 def _read(t, b, p):
     if isinstance(t, str):
         if t in _INT:
-            f = '<' + _INT[t]; n = struct.calcsize(f)
+            f = '<' + _INT[t]; n = struct.calcsize(f); _need(b, p, n)
             return struct.unpack_from(f, b, p)[0], p + n
-        if t == 'bool': return bool(b[p]), p + 1
-        if t == 'publicKey': return b58e(b[p:p + 32]), p + 32
+        if t == 'bool': _need(b, p, 1); return bool(b[p]), p + 1
+        if t == 'publicKey': _need(b, p, 32); return b58e(b[p:p + 32]), p + 32
         if t in ('string', 'bytes'):
-            n = struct.unpack_from('<I', b, p)[0]; raw = b[p + 4:p + 4 + n]
+            _need(b, p, 4); n = struct.unpack_from('<I', b, p)[0]; _need(b, p + 4, n); raw = b[p + 4:p + 4 + n]
             return (raw.decode('utf8', 'replace') if t == 'string' else raw.hex()), p + 4 + n
         raise ValueError(t)
     if 'option' in t:
+        _need(b, p, 1)
         if b[p] == 0: return None, p + 1
         return _read(t['option'], b, p + 1)
     if 'vec' in t:
-        n = struct.unpack_from('<I', b, p)[0]; p += 4; out = []
+        _need(b, p, 4); n = struct.unpack_from('<I', b, p)[0]; p += 4; out = []
+        if n > len(b) - p: raise ValueError(f'truncated data: vec of {n} elements, {len(b) - p} bytes left')  # every element is >= 1 byte
         for _ in range(n):
             v, p = _read(t['vec'], b, p); out.append(v)
         return out, p
     if 'array' in t:
         out = []
+        if t['array'][1] > len(b) - p: raise ValueError(f"truncated data: array of {t['array'][1]} elements, {len(b) - p} bytes left")
         for _ in range(t['array'][1]):
             v, p = _read(t['array'][0], b, p); out.append(v)
         return out, p
@@ -44,7 +51,9 @@ def _read(t, b, p):
             for f in d['fields']:
                 o[f['name']], p = _read(f['type'], b, p)
             return o, p
-        v = b[p]; p += 1; var = d['variants'][v]; o = {'variant': var['name']}
+        _need(b, p, 1); v = b[p]; p += 1
+        if v >= len(d['variants']): raise ValueError(f'unknown enum variant {v} of {t["defined"]}')
+        var = d['variants'][v]; o = {'variant': var['name']}
         for i, f in enumerate(var.get('fields', [])):
             ft = f['type'] if isinstance(f, dict) and 'type' in f else f
             val, p = _read(ft, b, p)
@@ -109,9 +118,11 @@ def diff_state(old, new):
     """Config actions implied by two Multisig snapshots (what a config execute changed)."""
     acts = []
     om, nm = {m['key'] for m in old['members']}, {m['key'] for m in new['members']}
-    for k in sorted(nm - om): acts.append({'variant': 'AddMember', 'newMember': {'key': k, 'permissions': {'mask': 7}}})
+    nmask = {m['key']: m.get('mask', 7) for m in new['members']}  # real permissions of the added member (not an assumed 7)
+    for k in sorted(nm - om): acts.append({'variant': 'AddMember', 'newMember': {'key': k, 'permissions': {'mask': nmask[k]}}})
     for k in sorted(om - nm): acts.append({'variant': 'RemoveMember', 'oldMember': k})
     if new['threshold'] != old['threshold']: acts.append({'variant': 'ChangeThreshold', 'newThreshold': new['threshold']})
     if new['timeLock'] != old['timeLock']: acts.append({'variant': 'SetTimeLock', 'newTimeLock': new['timeLock']})
     if new['configAuthority'] != old['configAuthority']: acts.append({'variant': 'SetConfigAuthority', 'newConfigAuthority': new['configAuthority']})
+    if 'rentCollector' in old and 'rentCollector' in new and new['rentCollector'] != old['rentCollector']: acts.append({'variant': 'SetRentCollector', 'newRentCollector': new['rentCollector']})
     return acts

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <title>Nonce Tripwire</title>
 <style>
 :root{--bg:#f7f7f5;--fg:#1b1b1b;--mut:#666;--card:#fff;--line:#d9d9d4;--warn:#b7791f;--high:#c2410c;--crit:#b91c1c;--info:#2563eb;--ok:#15803d}
@@ -15,11 +15,12 @@ code{font:12px ui-monospace,monospace;word-break:break-all}pre{margin:6px 0 0;wh
 button,input{font:inherit}details{margin:6px 0}summary{cursor:pointer}svg text{fill:var(--fg);font-size:11px}
 </style></head><body><main>
 <h1>Nonce Tripwire <span class="mut" id="mode"></span></h1>
-<div class="mut">Defensive monitor: durable-nonce accounts held by Squads multisig members + weakened safeguards. Backtest = replay of frozen data, not a live run.</div>
-<p><a href="compare.html"><b>Compare with existing tools (Drift multisig) &rarr;</b></a></p>
-<p><label>Load another report JSON (scan / backtest): <input type="file" id="f" accept=".json"></label></p>
+<div class="mut">방어용 감시 도구(Defensive monitor): Squads 멀티시그 멤버가 쥔 durable nonce 계정과 약해진 안전장치를 찾아 경보합니다. 백테스트는 고정 데이터의 재생(replay)이며 실시간 실행이 아닙니다.</div>
+<p><a href="compare.html"><b>기존 도구와 비교 (Drift 멀티시그) &rarr;</b></a></p>
+<p><label>다른 보고서 JSON 불러오기 (scan / backtest): <input type="file" id="f" accept=".json"></label></p>
 <div id="app"></div>
 <script src="backtest_drift.js"></script>
+<script src="sample_scan_drift_live.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short=a=>a&&a.length>12?a.slice(0,5)+'…'+a.slice(-4):a;
@@ -28,34 +29,35 @@ const dur=s=>{s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3
 const col={WARN:'var(--warn)',HIGH:'var(--high)',CRITICAL:'var(--crit)',INFO:'var(--info)'};
 function render(d){
  const m=d.meta||{},q=d.quorum||{},st=d.state||{};
- document.getElementById('mode').textContent=m.mode?'· '+m.mode:'· scan';
- let h=`<div class="row"><div class="card"><div class="mut">Posture</div><div class="big"><span class="b ${d.level}">${d.level}</span></div><div class="mut">multisig <code>${esc(d.multisig)}</code></div></div>
- <div class="card"><div class="mut">Quorum</div><div class="big">k=${q.k} / threshold ${st.threshold}</div><div class="mut">r=${q.r} · min members to replace: ${d.min_removals} · time_lock ${st.time_lock}s</div></div>`;
- if(m.first_high_lead_seconds)h+=`<div class="card"><div class="mut">Lead time before attack tx</div><div class="big">${dur(m.first_high_lead_seconds)}</div><div class="mut">HIGH at ${utc(m.first_high.ts)}; CRITICAL at ${m.first_critical?utc(m.first_critical.ts)+' ('+dur(m.first_critical_lead_seconds)+' before)':'-'}</div></div>`;
+ document.getElementById('mode').textContent=m.mode?'· '+(m.mode==='replay'?'재생(replay)':m.mode):'· scan';
+ let h=`<div class="row"><div class="card"><div class="mut">현재 상태 (Posture)</div><div class="big"><span class="b ${d.level}">${d.level}</span></div><div class="mut">멀티시그 <code>${esc(d.multisig)}</code></div></div>
+ <div class="card"><div class="mut">정족수 (Quorum)</div><div class="big">k=${q.k} / threshold ${st.threshold}</div><div class="mut">r=${q.r} · 교체할 최소 멤버 수: ${d.min_removals} · time_lock ${st.time_lock}초</div></div>`;
+ if(m.first_high_lead_seconds)h+=`<div class="card"><div class="mut">공격 거래보다 앞선 시간 (멀티시그 생성 기준)</div><div class="big">${dur(m.first_high_lead_seconds)}</div><div class="mut">HIGH ${utc(m.first_high.ts)}; CRITICAL ${m.first_critical?utc(m.first_critical.ts)+' ('+dur(m.first_critical_lead_seconds)+' 전)':'-'}</div></div>`;
+ if(m.handover)h+=`<div class="card"><div class="mut">다른 기준의 선행 시간 (첫 HIGH)</div><div class="mut">온체인 admin 이전 ${utc(m.handover.ts)}: ${dur(m.handover.first_high_lead_seconds)}<br>보도된 이주일 03-27: ${dur(m.press_migration.first_high_lead_seconds_lower)} ~ ${dur(m.press_migration.first_high_lead_seconds_upper)}</div>${m.old_multisig?`<div class="mut">옛 멀티시그(03-26 이전 admin): HIGH ${dur(m.old_multisig.first_high_lead_seconds)}, CRITICAL ${dur(m.old_multisig.first_critical_lead_seconds)} 전</div>`:''}</div>`;
  h+=`</div>`;
  // timeline: posture band (colour = level) + alert flags with time-to-attack + attack marker
  const tl=(d.timeline||[]).filter(r=>r.kind!=='squads_op'),al=(d.alerts||[]).slice().sort((p,q)=>p.ts-q.ts),T=m.first_u1&&m.first_u1.ts;
  if(tl.length||al.length){const ts=[...tl.map(r=>r.ts),...al.map(a=>a.ts)],t0=Math.min(...ts)-3600,t1=Math.max(...ts)+3600,W=1000,pad=20,span=Math.max(1,t1-t0),x=t=>pad+(t-t0)/span*(W-2*pad);
   const lead=t=>T&&t<T?'T−'+dur(T-t).replace(/ \d+m$/,''):'';
-  let s=`<svg viewBox="0 0 ${W} 235" width="100%" role="img" aria-label="timeline"><text x="${pad}" y="14" style="fill:var(--mut)">posture over time (colour = level; grey = no alert / not yet watched)</text>`;
+  let s=`<svg viewBox="0 0 ${W} 235" width="100%" role="img" aria-label="타임라인"><text x="${pad}" y="14" style="fill:var(--mut)">시간에 따른 상태 (색 = 등급, 회색 = 경보 없음·아직 감시 전)</text>`;
   const seg=[{t:t0,l:null},...al.filter((a,i)=>i===0||a.level!==al[i-1].level||a.ts<(T||1e12)).map(a=>({t:a.ts,l:a.level}))];
   const pc={HIGH:'var(--high)',CRITICAL:'var(--crit)',WARN:'var(--warn)',INFO:'var(--info)'};
-  seg.forEach((g,i)=>{const e=i+1<seg.length?seg[i+1].t:t1;s+=`<rect x="${x(g.t)}" y="105" width="${Math.max(1,x(e)-x(g.t))}" height="26" fill="${g.l?pc[g.l]:'var(--line)'}"><title>${g.l||'no alert'}</title></rect>`});
+  seg.forEach((g,i)=>{const e=i+1<seg.length?seg[i+1].t:t1;s+=`<rect x="${x(g.t)}" y="105" width="${Math.max(1,x(e)-x(g.t))}" height="26" fill="${g.l?pc[g.l]:'var(--line)'}"><title>${g.l||'경보 없음'}</title></rect>`});
   al.filter(a=>!(T&&a.ts>=T)).forEach((a,i)=>{const X=x(a.ts),y=a.level==='CRITICAL'?40:68,right=X>W-330,tx=right?X-8:X+8;
    s+=`<line x1="${X}" x2="${X}" y1="${y}" y2="131" stroke="${col[a.level]}" stroke-width="2"/><rect x="${X-5}" y="${y-5}" width="10" height="10" fill="${col[a.level]}"/><text x="${tx}" y="${y+4}" text-anchor="${right?'end':'start'}" style="font-weight:700">${a.level} ${utc(a.ts).slice(5,16)} ${lead(a.ts)}</text>`});
-  if(T)s+=`<line x1="${x(T)}" x2="${x(T)}" y1="24" y2="150" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/><text x="${x(T)>W-200?x(T)-6:x(T)+6}" y="28" text-anchor="${x(T)>W-200?'end':'start'}" style="fill:var(--crit);font-weight:700">ATTACK ${utc(T).slice(5,16)}</text>`;
+  if(T)s+=`<line x1="${x(T)}" x2="${x(T)}" y1="24" y2="150" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/><text x="${x(T)>W-200?x(T)-6:x(T)+6}" y="28" text-anchor="${x(T)>W-200?'end':'start'}" style="fill:var(--crit);font-weight:700">공격 ${utc(T).slice(5,16)}</text>`;
   tl.forEach(r=>{const c=r.kind==='failed_tx'?'var(--mut)':r.kind.startsWith('nonce')?'var(--info)':'var(--fg)';s+=`<circle cx="${x(r.ts)}" cy="145" r="4" fill="${c}"><title>${esc(utc(r.ts)+' '+r.label)}</title></circle>`});
   for(let t=Math.ceil(t0/86400)*86400;t<t1;t+=86400)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="158" y2="164" stroke="var(--mut)"/><text x="${x(t)}" y="177" text-anchor="middle" style="fill:var(--mut)">${utc(t).slice(5,10)}</text>`;
-  s+=`<text x="${pad}" y="205" style="fill:var(--mut)">dots: blue = nonce events · grey = failed tx · black = multisig create / advance · ticks = UTC days</text></svg>`;
-  h+=`<h2>Timeline</h2><div class="card">${s}</div>`}
- h+=`<h2>Alerts</h2><div class="card"><table><tr><th>time</th><th>level</th><th>codes</th><th>why</th></tr>${al.map(a=>`<tr><td>${utc(a.ts)}</td><td><span class="b ${a.level}">${a.level}</span></td><td>${a.codes.join(', ')}</td><td>${a.messages.map(esc).join('<br>')}</td></tr>`).join('')||'<tr><td colspan=4>none</td></tr>'}</table></div>`;
- h+=`<h2>Nonce accounts by member</h2><div class="card"><table><tr><th>nonce</th><th>authority</th><th>member-held</th><th>creator (fee payer)</th><th>created</th><th>flags</th></tr>${(d.nonces||[]).map(n=>`<tr><td><code>${esc(short(n.nonce))}</code></td><td><code>${esc(short(n.authority))}</code></td><td>${n.member_held?'yes':'no'}</td><td><code>${esc(short(n.payer))}</code></td><td>${n.created_ts?utc(n.created_ts):'-'}</td><td>${[n.whitelisted?'whitelisted':'',n.self_created?'S1 self-created':'',n.a2?'A2':'',n.alive?'':'closed'].filter(Boolean).join(' ')}</td></tr>`).join('')||'<tr><td colspan=6>none</td></tr>'}</table></div>`;
- const pr=d.proposals||[];
- h+=`<h2>Proposals (Active / Approved)</h2><div class="card"><table><tr><th>index</th><th>status</th><th>since</th><th>approved by</th><th>cancel draft</th></tr>${pr.map(p=>{const c=(d.remediation||[]).find(r=>r.id==='cancel_proposal:'+p.transaction_index);return `<tr><td>${p.transaction_index}</td><td>${esc(p.status)}</td><td>${p.timestamp?utc(p.timestamp):'-'}</td><td>${(p.approved||[]).map(a=>`<code>${esc(short(a))}</code>`).join(' ')||'-'}</td><td>${c?(c.effective_window?'yes, window left '+c.seconds_left+'s':'listed, no window (time_lock 0 or elapsed)'):(p.status==='Active'?'none (Active cannot be cancelled)':'-')}</td></tr>`}).join('')||'<tr><td colspan=5>none (or report has no proposals field)</td></tr>'}</table></div>`;
- h+=`<h2>Response drafts <span class="mut">(never sent)</span></h2>`+((d.remediation||[]).map(r=>`<div class="card" style="margin-bottom:8px"><span class="b ${r.severity}">${r.severity}</span> <b>${esc(r.id)}</b><div>${esc(r.explanation_en)}</div><div class="mut">${esc(r.explanation_ko)}</div><details><summary>command parameters</summary><pre>${esc(JSON.stringify(r.call,null,1))}</pre></details><div class="mut">Limit: ${esc(r.limits)}</div></div>`).join('')||'<div class="card">none</div>');
- h+=`<h2>Event log</h2><div class="card"><table>${tl.map(r=>`<tr><td>${utc(r.ts)}</td><td>${esc(r.kind)}</td><td>${esc(r.label)}${r.post_hoc?' <b>[post-hoc mark, no watched multisig yet]</b>':''}</td></tr>`).join('')}</table></div>`;
+  s+=`<text x="${pad}" y="205" style="fill:var(--mut)">점: 파랑 = nonce 사건 · 회색 = 실패한 거래 · 검정 = 멀티시그 생성/advance · 눈금 = UTC 날짜</text></svg>`;
+  h+=`<h2>타임라인 (Timeline)</h2><div class="card">${s}</div>`}
+ h+=`<h2>경보 (Alerts)</h2><div class="card"><table><tr><th>시각</th><th>등급</th><th>코드</th><th>이유</th></tr>${al.map(a=>`<tr><td>${utc(a.ts)}</td><td><span class="b ${a.level}">${a.level}</span></td><td>${a.codes.join(', ')}</td><td>${a.messages.map(esc).join('<br>')}</td></tr>`).join('')||'<tr><td colspan=4>없음</td></tr>'}</table></div>`;
+ h+=`<h2>멤버별 nonce 계정 (Nonce accounts)</h2><div class="card"><table><tr><th>nonce</th><th>권한자</th><th>멤버 보유</th><th>생성자(수수료 지불자)</th><th>생성 시각</th><th>표시</th></tr>${(d.nonces||[]).map(n=>`<tr><td><code>${esc(short(n.nonce))}</code></td><td><code>${esc(short(n.authority))}</code></td><td>${n.member_held?'예':'아니오'}</td><td><code>${esc(short(n.payer))}</code></td><td>${n.created_ts?utc(n.created_ts):'-'}</td><td>${[n.whitelisted?'whitelist':'',n.self_created?'S1 자기 생성':'',n.a2?'A2':'',n.alive?'':'닫힘'].filter(Boolean).join(' ')}</td></tr>`).join('')||'<tr><td colspan=6>없음</td></tr>'}</table></div>`;
+ const own=(d.proposals||[]).length>0,live=window.TRIPWIRE_SCAN,src=own||!live?d:live,pr=src.proposals||[];  // a replay has no proposal list: show the latest live scan's list and say so
+ h+=`<h2>제안 (Proposals: Active / Approved)</h2>${own||!live?'':`<div class="mut">이 보고서는 재생(replay)이라 제안 목록이 없습니다. 같은 멀티시그의 최신 실제 스캔(${esc(live.generated_at)}, <code>sample_scan_drift_live.js</code>)을 보여 줍니다.</div>`}<div class="card"><table><tr><th>번호</th><th>상태</th><th>시작</th><th>승인자</th><th>취소 초안</th></tr>${pr.map(p=>{const c=(src.remediation||[]).find(r=>r.id==='cancel_proposal:'+p.transaction_index);return `<tr><td>${p.transaction_index}</td><td>${esc(p.status)}</td><td>${p.timestamp?utc(p.timestamp):'-'}</td><td>${(p.approved||[]).map(a=>`<code>${esc(short(a))}</code>`).join(' ')||'-'}</td><td>${c?(c.effective_window?'가능, 남은 시간 '+c.seconds_left+'초':'목록만, 취소할 시간 없음(time_lock 0 또는 경과)'):(p.status==='Active'?'없음(Active는 취소 불가)':'-')}</td></tr>`}).join('')||'<tr><td colspan=5>없음(이 보고서에 제안 필드가 없고 실제 스캔 표본도 불러오지 않음)</td></tr>'}</table></div>`;
+ h+=`<h2>대응 초안 (Response drafts) <span class="mut">(전송하지 않음)</span></h2>`+((d.remediation||[]).map(r=>`<div class="card" style="margin-bottom:8px"><span class="b ${r.severity}">${r.severity}</span> <b>${esc(r.id)}</b><div>${esc(r.explanation_ko)}</div><div class="mut">${esc(r.explanation_en)}</div><details><summary>명령 파라미터</summary><pre>${esc(JSON.stringify(r.call,null,1))}</pre></details><div class="mut">한계: ${esc(r.limits)}</div></div>`).join('')||'<div class="card">없음</div>');
+ h+=`<h2>사건 기록 (Event log)</h2><div class="card"><table>${tl.map(r=>`<tr><td>${utc(r.ts)}</td><td>${esc(r.kind)}</td><td>${esc(r.label)}${r.post_hoc?' <b>[사후 표시: 아직 감시 대상 멀티시그 없음]</b>':''}</td></tr>`).join('')}</table></div>`;
  document.getElementById('app').innerHTML=h;
 }
 document.getElementById('f').onchange=e=>{const r=new FileReader();r.onload=()=>render(JSON.parse(r.result));r.readAsText(e.target.files[0])};
-if(window.TRIPWIRE_DATA)render(window.TRIPWIRE_DATA);else fetch('backtest_drift.json').then(r=>r.json()).then(render).catch(()=>{document.getElementById('app').textContent='No data: load a report JSON above.'});
+if(window.TRIPWIRE_DATA)render(window.TRIPWIRE_DATA);else fetch('backtest_drift.json').then(r=>r.json()).then(render).catch(()=>{document.getElementById('app').textContent='데이터 없음: 위에서 보고서 JSON을 불러오세요.'});
 </script></main></body></html>

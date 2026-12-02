@@ -1,4 +1,4 @@
-import datetime
+import datetime, re
 A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
 SYS = '11111111111111111111111111111111'
 SQUADS = 'SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf'
@@ -27,3 +27,8 @@ def utc(ts):
 
 def utc_full(ts):
     return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+
+
+def mask_urls(s):
+    """Server/network messages may echo the RPC URL (API key): never print or store one."""
+    return re.sub(r'https?://\S+', '<url>', str(s))

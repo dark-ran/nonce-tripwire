@@ -1,0 +1,5 @@
+[watch] start posture=OK members=3 gpa_ok=True interval=3.0s
+[HIGH] 2026-12-02 00:51:46 UTC (seen 2026-12-02 00:52:08 UTC) HL9h4Z8VGF3c8goECP9Tqui2yi3GT4kC2zrnMrgTVHPb N1,P: nonce FHYgq3riqseYGECQbbsBLRQpa5EimScqWEMcxyqoiZVM has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority | posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1
+[telegram] Bot API ok=True
+[CRITICAL] 2026-12-02 00:52:08 UTC (seen 2026-12-02 00:52:35 UTC) HL9h4Z8VGF3c8goECP9Tqui2yi3GT4kC2zrnMrgTVHPb F1,N1,P: nonce C6CMWjvq6EQj5bhz6vsp9qGxkXssauzv2ZUApoECaB9d has member 4eETEku46mMxeVcBXTWNr2RJEdEuNnh2FiMFLJAZMzop as authority | one funder Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij created nonces for 2 different members | posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0
+[telegram] Bot API ok=True

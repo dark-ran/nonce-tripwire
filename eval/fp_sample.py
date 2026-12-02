@@ -42,7 +42,7 @@ def recent_active(rpc, want, budget_s):
 def prior_addresses():
     """Every multisig scanned in earlier runs (random, active, before/after S1): the independent sample must not contain any of them."""
     out = set()
-    for f in ('fp_runs.jsonl', 'fp_runs_active.jsonl', 'fp_runs_active_before_S1.jsonl'):
+    for f in ('fp_runs.jsonl', 'fp_runs_active.jsonl'):  # the pre-S1 run scanned the same addresses as fp_runs_active.jsonl
         p = os.path.join(HERE, f)
         if os.path.exists(p): out |= {r['multisig'] for r in map(json.loads, open(p)) if 'multisig' in r}
     return out
@@ -119,7 +119,7 @@ def main():
 
 def write_all():
     L = ['# False-positive measurement (mainnet Squads v4, measured values only)', '']
-    for path, title in ((os.path.join(HERE, 'fp_runs.jsonl'), 'random sample of ALL multisig accounts'), (os.path.join(HERE, 'fp_runs_active_before_S1.jsonl'), 'BEFORE (rules v2, no S1): multisigs seen in the newest Squads program transactions (activity-biased)'), (ARUNS, 'AFTER (rules v2.1 with S1): the same multisigs re-scanned'), (IRUNS, 'INDEPENDENT SAMPLE (rules v2.1 as is, none of these multisigs was scanned or used to tune a rule before)')):
+    for path, title in ((os.path.join(HERE, 'fp_runs.jsonl'), 'random sample of ALL multisig accounts'), (os.path.join(HERE, 'archive', 'fp_runs_active_before_S1.jsonl'), 'BEFORE (S1 도입 전; rules v2, no S1): multisigs seen in the newest Squads program transactions (activity-biased)'), (ARUNS, 'AFTER (rules v2.1 with S1): the same multisigs re-scanned'), (IRUNS, 'INDEPENDENT SAMPLE (rules v2.1 as is, none of these multisigs was scanned or used to tune a rule before)')):
         r = report(path, title)
         if r: L += r + ['']
     L += ['## Method and limits', '',
@@ -128,7 +128,7 @@ def write_all():
           '- First table is uniform random over all Multisig accounts (mostly dormant/test); second table is biased to multisigs active right now and to the busiest ones.',
           '- A WARN/HIGH here means a member key is the authority of a live nonce account; it was not investigated whether it is benign or spam.']
     ap = os.path.join(HERE, 'fp_analysis.md')
-    if os.path.exists(ap): L += ['', open(ap).read().rstrip()]
+    if os.path.exists(ap): L += ['', '## Analysis, S1 re-measurement, independent sample', '', 'See `eval/fp_analysis.md` (single copy; not repeated here). ' + 'The Tripwire / nonce-guard / Overwatch comparison on 91 multisigs is `eval/compare_sample.md`.']
     open(OUT, 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 

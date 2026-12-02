@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <title>Tripwire vs 기존 도구</title>
 <style>
 :root{--bg:#f7f7f5;--fg:#1b1b1b;--mut:#666;--card:#fff;--line:#d9d9d4;--yes:#15803d;--no:#b91c1c;--part:#b7791f;--unk:#6b7280}
@@ -8,26 +8,33 @@
 main{max-width:1200px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}.mut{color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
-td.item{font-weight:600;width:20%}.st{font-weight:700;display:block}.yes{color:var(--yes)}.no{color:var(--no)}.partial{color:var(--part)}.unknown{color:var(--unk)}
+td.item{font-weight:600;width:20%}th:first-child,td.item{position:sticky;left:0;background:var(--card);z-index:1}
+@media (max-width:600px){main{padding:10px}table{min-width:0}td.item{width:auto;min-width:84px;max-width:104px;font-size:12px}th,td{padding:5px 6px;font-size:12px}td:not(.item),th:not(:first-child){min-width:150px}.grid{grid-template-columns:1fr}}.st{font-weight:700;display:block}.yes{color:var(--yes)}.no{color:var(--no)}.partial{color:var(--part)}.unknown{color:var(--unk)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
 pre{margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;word-break:break-all;font:11.5px ui-monospace,monospace;max-height:220px;overflow:auto}
 .src{font-size:11px;color:var(--mut)}a{color:inherit}
 </style></head><body><main>
-<p><a href="index.html">&larr; Tripwire dashboard</a></p>
+<p><a href="index.html">&larr; 대시보드 (Tripwire dashboard)</a></p>
 <h1>같은 Drift 멀티시그, 네 도구의 실제 출력</h1>
 <div class="mut" id="sub"></div>
 <h2>도구별 내놓은 것 / 안 내놓은 것</h2><div class="card"><table id="t"></table></div>
 <h2>도구별 실행 방식과 조건, 출력 원문 발췌</h2><div class="grid" id="cards"></div>
-<p class="mut" id="note"></p>
+<h2>같은 멀티시그 91개에 세 도구 실행 (Drift 1 + 활동 표본 40 + 독립 표본 50)</h2><div class="card"><table id="s"></table></div>
+<p class="mut" id="snote"></p><p class="mut" id="note"></p>
 <script src="compare.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LAB={yes:'있음',no:'없음',partial:'일부',unknown:'확인 못 함'};
 function render(d){
+ d.tools=[...d.tools].sort((a,b)=>(b.id==='tripwire')-(a.id==='tripwire'));  // Tripwire column first so it stays visible on a phone
  document.getElementById('sub').innerHTML=`대상 <code>${esc(d.target)}</code> · ${esc(d.target_desc)} · 실행일 ${esc(d.run_date)}`;
  document.getElementById('note').textContent=d.note;
  document.getElementById('t').innerHTML='<tr><th>항목</th>'+d.tools.map(t=>`<th>${esc(t.name)}<div class="mut" style="font-weight:400">${esc(t.run)}</div></th>`).join('')+'</tr>'+
   d.rows.map(r=>'<tr><td class="item">'+esc(r.item)+'</td>'+d.tools.map(t=>{const c=r.cells[t.id];return `<td><span class="st ${c.status}">${LAB[c.status]}</span>${esc(c.note)}</td>`}).join('')+'</tr>').join('');
+ const S=d.sample,T=[['tripwire','Tripwire (history=0)'],['nonceguard','solana-nonce-guard (scan)'],['overwatch','Overwatch (하네스)']];
+ document.getElementById('s').innerHTML='<tr><th>도구</th><th>실패</th><th>경보 수 합 (91개)</th><th>critical 수 합 (91개)</th><th>경보가 있는 멀티시그 (91개)</th><th>Drift를 뺀 90개: 경보 수 합 / 그중 critical 수 / 경보가 난 멀티시그 수</th></tr>'+
+  T.map(([k,n])=>{const a=S.all[k],b=S.without_drift[k];return `<tr><td class="item">${n}</td><td>${a.failed}</td><td>${a.alerts}</td><td>${a.critical}</td><td>${a.multisigs_with_alerts}</td><td>${b.alerts} / ${b.critical} / ${b.multisigs_with_alerts}</td></tr>`}).join('');
+ document.getElementById('snote').textContent='마지막 열은 Drift 1개를 빼고 공격 사례로 확인되지 않은 90개만 센 값이라(공격 여부는 개별 확인하지 않았다), 오탐(실제 공격이 아닌데 난 경보)이 얼마나 되는지 보는 칸이다(세 숫자 모두 0이면 오탐 없음. 4/0/2는 한 멤버가 자기 nonce를 만든 정상 운영 추정 1건이 멀티시그 2개에 걸린 것, 소유자는 미확인). 출처 '+S.source+'. 등급 이름과 읽는 범위가 도구마다 달라 경보 수를 우열 점수로 읽으면 안 된다(Tripwire는 멤버·멀티시그 이력을 읽지 않는 history=0, nonce-guard는 거래 이력 100건 분석 포함). 공격 사례는 Drift 1건뿐이라 탐지율은 말하지 못한다.';
  document.getElementById('cards').innerHTML=d.tools.map(t=>`<div class="card"><b>${esc(t.name)}</b> <span class="mut">· ${esc(t.run)}</span><div class="mut">${esc(t.run_note)}</div><div><b>조건:</b> ${esc(t.condition)}</div>`+
   t.excerpts.map(e=>`<pre>${esc(e.text)}</pre><div class="src">${esc(e.source)} 줄 ${e.line}</div>`).join('')+'</div>').join('');
 }

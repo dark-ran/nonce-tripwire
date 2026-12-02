@@ -3,7 +3,9 @@ through eval/rl_proxy.py (<=1.8 req/s). Failures are recorded as failures. Outpu
 usage: python3 eval/run_nonceguard_sample.py PROXY_URL"""
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-BIN = os.path.join(ROOT, "..", "검증_Tripwire", "repos", "solana-nonce-guard", "target", "release", "solana-nonce-guard")
+# 공개 저장소: comparison/repos/ (comparison/RESULT.md의 URL@커밋으로 받아 빌드), 작업 폴더에서만: ../검증_Tripwire/repos/
+_REL = ("repos", "solana-nonce-guard", "target", "release", "solana-nonce-guard")
+BIN = next((p for p in (os.path.join(ROOT, "comparison", *_REL), os.path.join(ROOT, "..", "검증_Tripwire", *_REL)) if os.path.exists(p)), os.path.join(ROOT, "comparison", *_REL))
 OUT = os.path.join(HERE, "compare_nonceguard_raw.jsonl")
 DRIFT = "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88"
 

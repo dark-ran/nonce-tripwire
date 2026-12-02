@@ -6,6 +6,8 @@ requires-python = ">=3.10"
 license = {text = "MIT"}
 [project.scripts]
 tripwire = "tripwire.cli:main"
+[tool.setuptools]
+packages = ["tripwire"]
 [tool.setuptools.package-data]
 tripwire = ["data/*.json"]
 [tool.pytest.ini_options]

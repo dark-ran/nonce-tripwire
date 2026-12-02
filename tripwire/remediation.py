@@ -43,7 +43,7 @@ def drafts(state, nonces, whitelist=(), suggested_time_lock=DAY, multisig='<MULT
         out.append({'id': f'self_invalidate:{m}', 'severity': 'INFO', 'kind': 'self_invalidate', 'target': m,
                     'explanation_ko': f'{m}가 직접 정상 키라면 System.AdvanceNonce로 nonce를 갱신해 그 nonce로 만든 사전서명을 무효화할 수 있습니다. 권한자가 공격자면 불가능합니다.',
                     'explanation_en': f'If {m} is an honest holder it can call System.AdvanceNonce to invalidate transactions pre-signed on that nonce. Impossible if the authority is the attacker.',
-                    'call': {'fn': 'SystemProgram.nonceAdvance', 'params': {'noncePubkey': [n['nonce'] for n in nonces if n['authority'] == m], 'authorizedPubkey': m}, 'then': []},
+                    'call': {'fn': 'SystemProgram.nonceAdvance', 'params': {'noncePubkey': [n['nonce'] for n in nonces if n['authority'] == m and n['alive']], 'authorizedPubkey': m}, 'then': []},
                     'limits': 'Needs the holder key; a key already compromised cannot be trusted to do this.'})
     out += cancel_drafts(state, proposals, multisig, now)
     return out
@@ -63,8 +63,12 @@ def cancel_drafts(state, proposals, multisig, now=None):
                         'explanation_en': f'Proposal {i} is Active. proposalCancel does not work in this state (tested: InvalidProposalStatus); watch it until it is approved.',
                         'approved_by': p['approved'], 'call': None})
             continue
-        left = p['timestamp'] + tl - now
-        if tl == 0:
+        left = None if p.get('timestamp') is None else p['timestamp'] + tl - now
+        if left is None:
+            sev, eff = 'CRITICAL', True
+            ko = f'제안 {i}는 Approved이지만 승인 시각을 읽지 못해 시간잠금이 남았는지 알 수 없습니다. 아직 실행되지 않았다면 취소 투표가 가능하므로 즉시 확인하세요.'
+            en = f'Proposal {i} is Approved but its approval timestamp could not be read, so the remaining time lock is unknown. If it has not been executed it can still be cancelled; check now.'
+        elif tl == 0:
             sev, eff = 'CRITICAL', False
             ko = f'제안 {i}는 Approved이고 time_lock이 0이라 실행을 막을 시간이 없습니다(승인 즉시 실행 가능, 이미 실행됐을 수 있음). 취소 투표는 실행 전에 끝나야만 의미가 있습니다.'
             en = f'Proposal {i} is Approved and time_lock is 0: there is no window in which execution can be stopped (it can be executed immediately).'
@@ -76,7 +80,7 @@ def cancel_drafts(state, proposals, multisig, now=None):
             sev, eff = 'CRITICAL', True
             ko = f'제안 {i}는 Approved이고 시간잠금이 이미 지났습니다. 아직 실행되지 않았다면 취소 투표가 가능하지만 공격자가 먼저 실행할 수 있으니 즉시 투표하세요.'
             en = f'Proposal {i} is Approved and its time lock has passed. If it has not been executed it can still be cancelled, but the attacker can execute first; vote now.'
-        out.append({'id': f'cancel_proposal:{i}', 'severity': sev, 'kind': 'cancel_approved_proposal', 'target': p['proposal'], 'effective_window': eff, 'seconds_left': max(0, int(left)) if tl else 0,
+        out.append({'id': f'cancel_proposal:{i}', 'severity': sev, 'kind': 'cancel_approved_proposal', 'target': p['proposal'], 'effective_window': eff, 'seconds_left': None if left is None else (max(0, int(left)) if tl else 0),
                     'explanation_ko': ko, 'explanation_en': en, 'approved_by': p['approved'],
                     'call': {'fn': 'multisig.instructions.proposalCancel', 'params': {'multisigPda': multisig, 'transactionIndex': i, 'member': '<EACH_VOTING_MEMBER_NOT_EXPOSED>'},
                              'then': [f'repeat for {th} distinct members (cancel threshold = multisig threshold)']},

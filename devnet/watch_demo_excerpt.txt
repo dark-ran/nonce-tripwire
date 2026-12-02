@@ -1,0 +1,3 @@
+[watch] start posture=OK members=3 gpa_ok=True interval=3.0s
+[HIGH] 2026-12-01 14:52:26 UTC (seen 2026-12-01 14:52:49 UTC) EMVuBVrZJwoNxrKvRKyS72hnMmQbr3BinWWieeuHEsYx N1,P: nonce CzKhDsL4X4mWfKH5XKdUZXTnt8mo5HUpFa4wwgw9AJzU has member FppdEkajS4W56P4hm3x8E69cYwfdCxaXBrTtxkmybChs as authority | posture HIGH: k=1 vote-holders with nonces, threshold=2, r=1
+[CRITICAL] 2026-12-01 14:52:49 UTC (seen 2026-12-01 14:53:14 UTC) EMVuBVrZJwoNxrKvRKyS72hnMmQbr3BinWWieeuHEsYx F1,N1,P: nonce DYLwRMcVxTFkmqPRT2njR6SH9d4kahYgs21qQ5VF7FHt has member 4eETEku46mMxeVcBXTWNr2RJEdEuNnh2FiMFLJAZMzop as authority | one funder Apz3SCVraDnzZ49q2Tz7mrvH1FGX3uqvC47J5bM1Hxij created nonces for 2 different members | posture CRITICAL: k=2 vote-holders with nonces, threshold=2, r=0

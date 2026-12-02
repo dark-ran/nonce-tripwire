@@ -34,7 +34,7 @@ const mkcfg = (addr: string): any => ({ slug: "drift", name: "Drift", category: 
 
 import { readFileSync, appendFileSync, existsSync } from "node:fs";
 // 같은 표본(Drift + 활동 표본 40 + 독립 표본 50)에 Overwatch 규칙을 하네스로 적용. prev = nonce 스캔 없는 스냅숏, next = nonce 스캔 스냅숏(공정 조건: 이전 스냅숏 있음).
-const EV = "../../NonceTripwire/eval/";
+const EV = existsSync("../../eval/") ? "../../eval/" : "../../NonceTripwire/eval/"; // 공개 저장소: comparison/harness → ../../eval/, 작업 폴더에서만: ../../NonceTripwire/eval/
 const OUT = EV + "compare_overwatch_raw.jsonl";
 const rows: [string, string][] = [["drift", "2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88"]];
 for (const [tag, f] of [["first40", "fp_runs_active.jsonl"], ["indep50", "fp_runs_indep.jsonl"]]) for (const l of readFileSync(EV + f, "utf8").split("\n")) if (l.includes('"level"')) rows.push([tag!, JSON.parse(l).multisig]);

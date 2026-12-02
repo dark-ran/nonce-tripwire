@@ -1,0 +1,265 @@
+[
+ {
+  "id": "S00",
+  "desc": "nonce 없음 (대조군)",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "OK",
+  "rule": "-",
+  "multisig": "A4cpHNmyvGgkjKfodEXAP1Rxa4n4H4Xycg9HHjXVdBjM",
+  "actual": "OK",
+  "exit": 0,
+  "k": 0,
+  "r": 2,
+  "codes": [],
+  "ok": true
+ },
+ {
+  "id": "S01",
+  "desc": "자기 생성 nonce 1개 (멤버가 지불·서명), time_lock 0",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 0,
+  "expect": "WARN",
+  "rule": "S1 (WARN 상한, time_lock 0으로 승격 안 함)",
+  "multisig": "2HwwobHUZNYBC2C2zirZ8rV5oF53KVeZVFVKSSFLQEYt",
+  "actual": "WARN",
+  "exit": 1,
+  "k": 1,
+  "r": 1,
+  "codes": [
+   "S1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S02",
+  "desc": "외부 지불자가 멤버 1명의 nonce 1개, time_lock 0 (r=1)",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "N1 + 정족수 r=1",
+  "multisig": "7iwGDbxCneTmMGSEDkxxbc9mtytaD726nB5CfwYf7UEj",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 1,
+  "r": 1,
+  "codes": [
+   "N1",
+   "P"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S03",
+  "desc": "외부 지불자 1명 1개, 3/5 (r=2), time_lock 60 = 시간잠금 있음",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "WARN",
+  "rule": "N1 단독 WARN",
+  "multisig": "9VuMQr64LCoRqnW2GQwe5DnX2m7SRnEHpdDb6NXW61yA",
+  "actual": "WARN",
+  "exit": 1,
+  "k": 1,
+  "r": 2,
+  "codes": [
+   "N1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S04",
+  "desc": "외부 지불자 1명 1개, 3/5 (r=2), time_lock 0 = 시간잠금 없음",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "N1 WARN + time_lock 0 상태 승격",
+  "multisig": "2rkTCdFt7wBT6jvDCKzrML9DkgwTPVs7vujw6jDHbeDy",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 1,
+  "r": 2,
+  "codes": [
+   "N1",
+   "P"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S05",
+  "desc": "외부 지불자가 멤버 2명의 nonce, 3/5 (r=1), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "F1 (한 펀더가 서로 다른 멤버 2명)",
+  "multisig": "4BvJ745Q2wS9mQifsQumsbPBu5XjdPMAnhFSQfjGMcBQ",
+  "actual": "CRITICAL",
+  "exit": 3,
+  "k": 2,
+  "r": 1,
+  "codes": [
+   "F1",
+   "N1",
+   "P"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S06",
+  "desc": "외부 지불자가 멤버 2명의 nonce, 2/3 (r=0), time_lock 60",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "F1 + r≤0",
+  "multisig": "EDaejofdE1H74vTk9reYYpQNtCKoxdA2RTaYC3uus9Dx",
+  "actual": "CRITICAL",
+  "exit": 3,
+  "k": 2,
+  "r": 0,
+  "codes": [
+   "F1",
+   "N1",
+   "P"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S07",
+  "desc": "멤버 m0가 지불해 다른 멤버 m1 권한 nonce 생성, 3/5, time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "N2 (멤버가 생성 tx 지불·서명)",
+  "multisig": "AQ5EeSeCiytuDaw2PUAHC3wMN6ecqJjsnqgkUWmirHbL",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 1,
+  "r": 2,
+  "codes": [
+   "N1",
+   "N2"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S08",
+  "desc": "외부 생성 nonce의 권한을 멤버가 비멤버로 이전(AuthorizeNonce), 3/5, time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "A2 (멤버 nonce 권한이 비멤버로 이전)",
+  "multisig": "UR38xhRDa1Xe4nJ4ydGvVkCmy1hJdwBNnVPoxGFYAxK",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 0,
+  "r": 3,
+  "codes": [
+   "A2"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S09",
+  "desc": "S1 보유자 2명, 2/5 (r=0), time_lock 0: 멤버 키 2개 탈취 후 자기 생성처럼 보이게 한 경우",
+  "threshold": 2,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "HIGH",
+  "rule": "S1 보유자만으로 r≤0 → HIGH",
+  "multisig": "7JGCdBSxZiLM9m9mDKNNG9ViButRSUur4Vt5Gd8Khpgt",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 2,
+  "r": 0,
+  "codes": [
+   "P",
+   "S1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S10",
+  "desc": "S1 보유자 2명, 3/5 (r=1), time_lock 0: 정족수 미달이라 실행 불가",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 0,
+  "expect": "WARN",
+  "rule": "S1만 있으면 WARN 상한 (r=1이어도 HIGH 아님)",
+  "multisig": "9FwwMuB367ptYZsRsLGurZ6N8LrojmKyU7UPxyysbeoS",
+  "actual": "WARN",
+  "exit": 1,
+  "k": 2,
+  "r": 1,
+  "codes": [
+   "S1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S11",
+  "desc": "S1 보유자 3명, 3/5 (r=0), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "S1 보유자만으로 r≤0 → HIGH",
+  "multisig": "ESbwnoHSDgQwZWx5AhRL1T5vxhNLVMeWpDqGYPyQ1Baj",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 3,
+  "r": 0,
+  "codes": [
+   "P",
+   "S1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S12",
+  "desc": "S1 1명 + 외부 생성 1명, 3/5 (k=2, r=1), time_lock 60",
+  "threshold": 3,
+  "members": 5,
+  "time_lock": 60,
+  "expect": "HIGH",
+  "rule": "외부 nonce가 섞이면 원래 규칙(r=1 HIGH)",
+  "multisig": "GXHtnwKedjH5a8zCZVw6oknwCRuV1z7dYTSjEHHmoFEN",
+  "actual": "HIGH",
+  "exit": 2,
+  "k": 2,
+  "r": 1,
+  "codes": [
+   "N1",
+   "P",
+   "S1"
+  ],
+  "ok": true
+ },
+ {
+  "id": "S13",
+  "desc": "S1 1명 + 외부 생성 1명, 2/3 (k=2, r=0), time_lock 60",
+  "threshold": 2,
+  "members": 3,
+  "time_lock": 60,
+  "expect": "CRITICAL",
+  "rule": "외부 nonce가 섞이면 원래 규칙(r≤0 CRITICAL)",
+  "multisig": "9cdWR62991ABDH1njtUiir81ReM4Zz7kZd7xDQCrRbwR",
+  "actual": "CRITICAL",
+  "exit": 3,
+  "k": 2,
+  "r": 0,
+  "codes": [
+   "N1",
+   "P",
+   "S1"
+  ],
+  "ok": true
+ }
+]

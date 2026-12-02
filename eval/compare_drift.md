@@ -1,7 +1,7 @@
 # Drift 멀티시그 2LW6PSE…: solana-nonce-guard vs Tripwire (실행 출력 발췌)
 
-대상: `2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88` (Squads v4, 2/5, time_lock 0, controlled). 둘 다 2026-12-01 공개 mainnet-beta에 같은 날 실행(원문: `../검증_Tripwire/out/nonceguard_scan.json`, `tripwire_scan.json`). 아래는 발췌이고 값은 줄이거나 바꾸지 않았다.
-nonce-guard는 공개 RPC 429가 많아 tx 조회 일부가 실패했을 수 있다(검증결과.md). 따라서 이 비교에서 "못 잡음"으로 단정하는 항목은 소스 근거가 있는 것만 적는다.
+대상: `2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88` (Squads v4, 2/5, time_lock 0, controlled). 둘 다 2026-12-01 공개 mainnet-beta에 같은 날 실행(원문: `comparison/out/nonceguard_scan.json`, `tripwire_scan.json`). 아래는 발췌이고 값은 줄이거나 바꾸지 않았다.
+nonce-guard는 공개 RPC 429가 많아 tx 조회 일부가 실패했을 수 있다(comparison/RESULT.md). 따라서 이 비교에서 "못 잡음"으로 단정하는 항목은 소스 근거가 있는 것만 적는다.
 
 ## 출력 원문 발췌 (나란히)
 ### solana-nonce-guard
@@ -111,18 +111,18 @@ nonce-guard는 공개 RPC 429가 많아 tx 조회 일부가 실패했을 수 있
 | 대응 | 권고 문구(예: 의심 nonce 조사, 임계값 상향) | 멤버 교체 초안: controlled라 `multisigRemoveMember` 직접 명령으로 분기(전송 안 함) |
 | 상시 감시 | 이 실행에서는 일회성 scan | `watch` 폴링 |
 
-주의: nonce-guard의 "UNKNOWN wallet = critical"은 멤버가 아닌 계정이 만든 nonce를 전부 critical로 올리는 규칙이라(소스), 정상적인 운영 nonce에도 critical이 나올 수 있다고 추정한다(미실측). Tripwire는 단독 N1을 WARN으로 낮추고 정족수로 올린다. 이 차이가 오탐에 미치는 영향은 `eval/fp_result.md`의 표본에서 nonce 보유 멀티시그가 몇 개나 나왔는지에 달려 있으며, 두 도구를 같은 표본에 돌려 비교하지는 않았다.
+주의: nonce-guard의 "UNKNOWN wallet = critical"은 멤버가 아닌 계정이 만든 nonce를 전부 critical로 올리는 규칙이라(소스), 91개 실측에서 정상 운영 추정 1건(멀티시그 2개)은 nonce-guard가 HIGH로 냈다. Tripwire는 단독 N1을 WARN으로 낮추고 정족수로 올린다. 이 차이가 오탐에 미치는 영향은 멤버 nonce 보유 멀티시그가 표본에서 몇 개나 나왔는지에 달려 있다. 같은 91개 멀티시그에 세 도구를 모두 돌려 비교한 결과는 `eval/compare_sample.md`(요약: `docs/comparison.md`)에 있다.
 
-## Overwatch (이 절은 1차 소스 읽기 기록, 아래 "재검증" 절이 실행 결과로 대체. 소스 근거: `repos/Overwatch/packages/core/src/rules.ts:394-414, 526-548`)
+## Overwatch (이 절은 1차 소스 읽기 기록, 아래 "재검증" 절이 실행 결과로 대체. 소스 근거: Overwatch 저장소 https://github.com/0xzcr/Overwatch 커밋 e5dc2d89fb542af570b3a7d0d73d2a78b9431dbf 의 `packages/core/src/rules.ts` 394-414, 526-548행)
 - 신호 `SIGNER_NONCE_ACCOUNT_CREATED`: 멤버 키가 권한자인 nonce가 이전 스냅숏에 없다가 새로 생기면 HIGH. **정족수 개념이 있다**: 서로 다른 보유 멤버 수(`exposed.size`)가 감시 멀티시그 중 최소 threshold 이상이면 CRITICAL.
 - 복합 규칙: 14일 안에 안전장치 약화(임계값 인하 등)와 nonce 생성이 함께 있으면 CRITICAL("Drift pattern").
 - 우리와 다른 점(소스 읽기 기준): 투표 권한(mask) 구분 없음, 같은 펀더 F1 없음, r=1 단계 없음, 이전 스냅숏이 있을 때만(`if (prev)`) 신규 nonce를 경보(첫 스냅숏의 기존 nonce는 경보하지 않음), 실행에는 pnpm·Postgres가 필요해 돌리지 못했다. 감시 목록의 Drift 주소는 업그레이드 권한 주소(7qipzLR9…)로 2LW6PSE와 달라 같은 대상에 돌리지 못했다.
 
-## custos-nox (이 절은 1차 소스 읽기 기록, 아래 "재검증" 절이 실행 결과로 대체. 소스 근거: `repos/custos-nox/src/detectors/privileged-nonce.ts`, `signer-set-change.ts`)
+## custos-nox (이 절은 1차 소스 읽기 기록, 아래 "재검증" 절이 실행 결과로 대체. 소스 근거: custos-nox 저장소 https://github.com/cryptoyasenka/custos-nox 커밋 f4624c1fe9e39b06dea7f74053841b8687a88ad0 의 `src/detectors/privileged-nonce.ts`, `signer-set-change.ts`)
 - 지정한 감시 계정(`CUSTOS_WATCH`)의 변경 감시 데몬. PrivilegedNonceDetector는 감시 중인 nonce 계정이 초기화되거나 권한자가 바뀌면 경보(초기화 critical, 권한자 변경 high). 멤버 키로 nonce를 찾아내는 탐지, 정족수 계산, 멀티시그 threshold 연동은 소스에서 확인하지 못했다. signer-set-change는 멤버 집합 변경을 경보한다. 스냅숏 scan 명령이 없어 이번 대상에는 돌리지 않았다.
 
 ## 재검증 (2026-12-01 오후): Overwatch·custos-nox 실제 실행
-원문: `../검증_Tripwire/out/overwatch_harness_scan.txt`, `overwatch_harness_known.txt`, `custosnox_validate.txt`, `custosnox_daemon_75s.txt`, `custosnox_harness.txt`. 하네스 코드: `../검증_Tripwire/harness/*.ts`. 공개 RPC 초당 약 1.5요청, 전송 거래 없음.
+원문: `comparison/out/overwatch_harness_scan.txt`, `overwatch_harness_known.txt`, `custosnox_validate.txt`, `custosnox_daemon_75s.txt`, `custosnox_harness.txt`. 하네스 코드: `comparison/harness/*.ts`. 공개 RPC 초당 약 1.5요청, 전송 거래 없음.
 
 | 도구 | 실행 방법 | Drift 멀티시그 2LW6PSE… 판정 원문(요지) | 같은 지불자 묶음 | 정족수 | 대응 초안 |
 |---|---|---|---|---|---|
@@ -135,8 +135,8 @@ nonce-guard는 공개 RPC 429가 많아 tx 조회 일부가 실패했을 수 있
 - custos-nox는 "이미 존재하는" nonce는 침묵한다(75초 실행 0건). 새로 초기화되는 순간 또는 하네스처럼 첫 관측일 때만 경보하고, 이 nonce가 멤버 것인지·정족수인지는 판단하지 않는다.
 - Overwatch 하네스 한계: 정식 파이프라인(indexer·DB·알림)은 실행하지 않았다. 규칙 함수가 같은 입력에서 내는 판정이다.
 
-## 오탐 후보 DNJGLJq… 조사 결론
-- 추정(근거 아래): **Kash(kash.bot, Solana 예측시장 프로토콜) 팀의 운영 키**이며 nonce는 출시 단계의 사전 서명 용도다. 정상 운영이지만 구조는 위험 패턴과 같아 규칙만으로는 구분되지 않는다.
-- 근거(실측): ① nonce 2개 `3iEjjF8M…`(시드 `kash-launch-unpause-1`)·`FWGGpYPd…`(시드 `kash-launch-scorer-hash-1`)가 한 거래(4wa1zupz…, 2026-11-11 19:51 UTC)에서 DNJG가 서명자·수수료 지불자·권한자로 직접 만들었고, 각 nonce 거래 이력은 1건(생성뿐)이라 AdvanceNonce로 실제 쓴 적 없음(2026-12-01 기준). ② 6mEY…·AZTv… 두 멀티시그는 모두 Squads v4 2/N, 시간잠금 0, config authority 없음. AZTv 금고(vault0 `6Az6Kt…`)의 주소가 Kash 메인넷 프로그램 `Jr8Bd8ef…`(docs.kash.bot protocol-sdk 문서의 mainnet-beta 프로그램 ID)의 프로그램 계정 1858개 중 20개 이상 데이터에 들어 있다(전수 대조 일부 출력). 6mEY 금고(vault0 `4ALvpV…`)는 매시간 수준으로 Squads `SpendingLimitUse`(USDC)를 실행한다(최근 20건이 2일 안). 프로그램 업그레이드 권한은 이 두 금고가 아니라 `CrMb7wU8…`(미확인). ③ DNJG 최근 거래 25건: 프로그램은 Squads·System·SPL Token·ATA·Memo, AdvanceNonce 선두 거래 0건, 마지막 활동 2026-11-11.
-- 한계: DNJG 주소를 직접 인용하는 공개 문서·라벨은 웹 검색에서 찾지 못했다(검색 0건). Kash 소속이라는 결론은 nonce 시드 이름(kash-launch-*)과 AZTv 금고가 Kash 프로그램 계정에 등장한 것에 의한 추정이다. 이용 목적("unpause", "scorer hash" 사전 서명)도 시드 이름에서 읽은 추정이다.
-- 우리 도구에 주는 시사점: 같은 지불자 묶음 신호(F1)가 여기서는 구분점이 된다. Drift 사례는 제3자 FMJn…이 두 멤버의 nonce를 만들었고, DNJG는 본인(멤버)이 자기 nonce를 만들었다(지불자=권한자, 멤버 1명만). 그리고 단독 멤버 보유(k=1 < threshold 2)라 정족수 규칙은 HIGH에 머문다(Overwatch 규칙도 소스상 같은 입력이면 HIGH로 계산됨, 이 입력으로는 실행 안 함).
+## 오탐 후보 조사 결론
+- 추정: 정상 운영 nonce(근거: nonce 시드 이름·자기 지불, 소유자 미확인). 소유자는 확인하지 못했고 특정하지 않는다.
+- 근거(실측): 같은 멤버 키 1개가 nonce 2개를 한 거래에서 서명자·수수료 지불자·권한자로 직접 만들었고(2026-11-11), 각 nonce의 거래 이력은 1건(생성뿐)이라 AdvanceNonce로 실제 쓴 적이 없다(2026-12-01 기준). 이 키가 멤버인 두 멀티시그는 모두 Squads v4 2/N, 시간잠금 0, config authority 없음이다.
+- 한계: 위 판단은 nonce 시드 이름과 자기 지불이라는 구조에서 읽은 추정이다. 이용 목적은 알지 못한다.
+- 우리 도구에 주는 시사점: 같은 지불자 묶음 신호(F1)가 여기서는 구분점이 된다. Drift 사례는 제3자가 두 멤버의 nonce를 만들었고, 이 사례는 본인(멤버)이 자기 nonce를 만들었다(지불자=권한자, 멤버 1명만). 그리고 단독 멤버 보유(k=1 < threshold 2)라 정족수 규칙은 HIGH에 머문다(Overwatch 규칙도 소스상 같은 입력이면 HIGH로 계산됨, 이 입력으로는 실행 안 함).

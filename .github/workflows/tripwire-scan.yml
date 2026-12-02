@@ -1,0 +1,58 @@
+# 예시: 정해진 멀티시그를 주기적으로 scan하고 종료 코드로 실패를 표시한다(0 OK/INFO, 1 WARN, 2 HIGH, 3 CRITICAL, 4 예기치 못한 오류, 5 스캔 불완전). 0·1만 통과(1은 경고)하고 나머지는 실패다.
+# 멀티시그 주소는 저장소 변수 MULTISIG, RPC URL(키 포함 가능)은 선택 시크릿 TRIPWIRE_RPC(없으면 공개 RPC, 초당 2요청 이하로 제한됨).
+name: tripwire-scan
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tripwire-scan
+  cancel-in-progress: false  # a slow run is not cut off; the next one waits
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # 거래 조회 결과는 변하지 않으므로 캐시에 보존한다(키에 MULTISIG 포함). 첫 실행 뒤에는 이미 읽은 거래를 다시 받지 않는다(서명 목록·계정 조회는 매번 한다).
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: .tripwire-cache
+          key: tripwire-cache-${{ vars.MULTISIG }}-${{ github.run_id }}
+          restore-keys: tripwire-cache-${{ vars.MULTISIG }}-
+      - name: scan
+        env:
+          MULTISIG: ${{ vars.MULTISIG }}
+          TRIPWIRE_RPC: ${{ secrets.TRIPWIRE_RPC }}
+        run: |
+          set +e
+          if [ -z "$MULTISIG" ]; then echo "::error::저장소 변수 MULTISIG가 비어 있다"; exit 1; fi
+          # 속도: 공개 RPC는 초당 2요청 상한(--rate가 2를 넘어도 2로 고정)이라 --full-history 첫 실행은 오래 걸린다.
+          # 시크릿 RPC(전용·유료 엔드포인트)일 때만 --rate를 올린다. 요금제 한도에 맞게 값을 조정할 것.
+          RATE=""
+          if [ -n "$TRIPWIRE_RPC" ]; then RATE="--rate 10"; fi
+          # --strict: 이력 잘림·GPA 실패·해독 실패·제안 읽기 실패는 종료 코드 5(실패 표시)로 낸다.
+          python3 -m tripwire scan "$MULTISIG" --full-history --strict $RATE --cache .tripwire-cache --json scan.json
+          rc=$?
+          case "$rc" in
+            0) exit 0 ;;
+            1) echo "::warning::Tripwire WARN (exit 1)"; exit 0 ;;
+            *) echo "::error::Tripwire exit $rc (2 HIGH, 3 CRITICAL, 4 error, 5 incomplete scan)"; exit "$rc" ;;
+          esac
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .tripwire-cache
+          key: tripwire-cache-${{ vars.MULTISIG }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tripwire-scan
+          path: scan.json
+          if-no-files-found: ignore

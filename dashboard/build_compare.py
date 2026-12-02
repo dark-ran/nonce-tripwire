@@ -1,14 +1,28 @@
-"""Builds dashboard/compare.json (+ compare.js wrapper for file:// use). Excerpts are raw lines copied from ../../검증_Tripwire/out/*; nothing is edited.
-Judgements (yes/no/unknown per row) are written here by hand from those outputs and from 검증결과.md; each cites its source file."""
+"""Builds dashboard/compare.json (+ compare.js wrapper for file:// use). Excerpts are raw lines copied from comparison/out/* (작업 폴더에서만: ../../검증_Tripwire/out/*); nothing is edited.
+Judgements (yes/no/unknown per row) are written here by hand from those outputs and from RESULT.md; each cites its source file."""
 import json, os
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', '검증_Tripwire', 'out')
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 공개 저장소에서는 comparison/(= 검증_Tripwire 사본, repos/·node_modules 제외), 작업 폴더에서는 ../검증_Tripwire
+BASE = next(b for b in (os.path.join(HERE, '..', 'comparison'), os.path.join(HERE, '..', '..', '검증_Tripwire')) if os.path.isdir(os.path.join(b, 'out')))
+BASE_NAME = 'comparison'; OUT = os.path.join(BASE, 'out')
 TW = 'tripwire_scan_v2.json' if os.path.exists(os.path.join(OUT, 'tripwire_scan_v2.json')) else 'tripwire_scan.json'
 
 
 def grab(fn, marker, n=1):
     L = open(os.path.join(OUT, fn), encoding='utf-8').read().split('\n')
     i = next(i for i, l in enumerate(L) if marker in l)
-    return {'source': f'검증_Tripwire/out/{fn}', 'line': i + 1, 'text': '\n'.join(L[i:i + n])}
+    return {'source': f'{BASE_NAME}/out/{fn}', 'line': i + 1, 'text': '\n'.join(L[i:i + n])}
+
+
+def sample():
+    """eval/compare_sample.json(91개 실행)에서 도구별 합계를 계산한다."""
+    rows = json.load(open(os.path.join(HERE, '..', 'eval', 'compare_sample.json')))['rows']
+    def agg(rs):
+        o = {}
+        for t in ('tripwire', 'nonceguard', 'overwatch'):
+            o[t] = {'alerts': sum(r[t]['alerts'] for r in rs), 'critical': sum(r[t]['critical'] for r in rs), 'multisigs_with_alerts': sum(1 for r in rs if r[t]['alerts'] > 0), 'failed': sum(1 for r in rs if not r[t]['ok'])}
+        return o
+    return {'source': 'eval/compare_sample.json (91행)', 'all': {'n': len(rows), **agg(rows)}, 'without_drift': {'n': len(rows) - 1, **agg([r for r in rows if r['set'] != 'drift'])}}
 
 
 def build():
@@ -52,8 +66,8 @@ def build():
             'tripwire': [P, 'scan은 현재 상태 중심. 공격 실행(U1)은 이력 읽기·backtest 재생에서 CRITICAL(사후)']}},
     ]
     return {'target': '2LW6PSEjp81xSEttWwXDB6Etb1eKdhYPbFEojYbyhx88', 'target_desc': 'Drift 멀티시그 (Squads v4, 2/5, time_lock 0, controlled)', 'run_date': '2026-12-01',
-            'note': '출력 원문 발췌는 검증_Tripwire/out 파일의 줄을 그대로 복사했다(값 수정 없음). 판정 칸의 설명은 같은 출력과 검증결과.md에 근거한 요약이다. 같은 오탐 표본에 네 도구를 돌려 비교하지는 않았다.',
-            'tools': tools, 'rows': [{'item': r['item'], 'cells': {k: {'status': v[0], 'note': v[1]} for k, v in r['cells'].items()}} for r in rows]}
+            'note': '출력 원문 발췌는 comparison/out 파일의 줄을 그대로 복사했다(값 수정 없음). 판정 칸의 설명은 같은 출력과 comparison/RESULT.md에 근거한 요약이다. 네 도구를 같은 멀티시그에 돌린 것은 Drift 1개이고, 아래 91개 표는 Tripwire·nonce-guard·Overwatch(하네스) 세 도구를 같은 멀티시그 91개에 실행한 결과다(custos-nox는 감시 대상을 미리 지정해야 해서 제외, eval/compare_sample.md).',
+            'sample': sample(), 'tools': tools, 'rows': [{'item': r['item'], 'cells': {k: {'status': v[0], 'note': v[1]} for k, v in r['cells'].items()}} for r in rows]}
 
 
 if __name__ == '__main__':

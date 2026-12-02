@@ -32,10 +32,10 @@ def tx_instructions(tx):
 def tx_events(tx, multisig=None, include_failed=False):
     """Normalized events of one transaction (failed transactions yield nothing: they changed no state).
     types: nonce_init | nonce_authorize | nonce_advance | nonce_withdraw | ms_create | ms_config | ms_proposal | squads_op"""
-    if tx is None or (tx['meta'].get('err') and not include_failed): return []
+    if tx is None or not tx.get('meta') or (tx['meta'].get('err') and not include_failed): return []
     keys, ixs = tx_instructions(tx)
     nreq = tx['transaction']['message']['header']['numRequiredSignatures']
-    base = {'ts': tx['blockTime'], 'slot': tx['slot'], 'sig': tx['transaction']['signatures'][0], 'payer': keys[0], 'signers': keys[:nreq], 'failed': bool(tx['meta'].get('err'))}
+    base = {'ts': tx.get('blockTime') or 0, 'slot': tx['slot'], 'sig': tx['transaction']['signatures'][0], 'payer': keys[0], 'signers': keys[:nreq], 'failed': bool(tx['meta'].get('err'))}
     evs, ops = [], []
     for top, prog, d, acc in ixs:
         if prog == SYS and len(d) >= 4:
@@ -51,7 +51,9 @@ def tx_events(tx, multisig=None, include_failed=False):
             if not x: continue
             n, a, ac = x['name'], x['args'], x['accounts']
             ms = ac.get('multisig')
-            if multisig and ms != multisig: continue
+            if multisig and ms != multisig: continue  # other multisigs' instructions never warn (decode_failed included)
+            if '_decode_error' in a:  # known Squads instruction whose arguments cannot be read: warn, never guess fields
+                evs.append({**base, 'type': 'decode_failed', 'name': n, 'error': str(a['_decode_error'])[:120]}); ops.append(n); continue
             if n in ('multisigCreate', 'multisigCreateV2'):
                 evs.append({**base, 'type': 'ms_create', 'multisig': ms, 'threshold': a['threshold'], 'time_lock': a.get('timeLock', 0),
                             'members': [m['key'] for m in a['members']], 'masks': {m['key']: m['permissions']['mask'] for m in a['members']}, 'config_authority': a.get('configAuthority') or squads.DEFAULT_KEY})
@@ -62,8 +64,10 @@ def tx_events(tx, multisig=None, include_failed=False):
             elif n == 'multisigAddMember': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'AddMember', 'newMember': a['newMember']}]})
             elif n == 'multisigRemoveMember': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'RemoveMember', 'oldMember': a['oldMember']}]})
             elif n == 'multisigSetConfigAuthority': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'SetConfigAuthority', 'newConfigAuthority': a['configAuthority']}]})
-            elif n in ('vaultTransactionCreate', 'proposalCreate', 'proposalApprove', 'vaultTransactionExecute', 'configTransactionExecute', 'proposalActivate'):
-                ops.append(n)
+            elif n == 'multisigAddSpendingLimit': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'AddSpendingLimit', **{k: a[k] for k in ('createKey', 'vaultIndex', 'mint', 'amount', 'period', 'members', 'destinations') if k in a}}]})
+            elif n == 'multisigRemoveSpendingLimit': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'RemoveSpendingLimit', 'spendingLimit': ac.get('spendingLimit')}]})
+            elif n == 'multisigSetRentCollector': evs.append({**base, 'type': 'ms_config', 'multisig': ms, 'proposed': False, 'actions': [{'variant': 'SetRentCollector', 'newRentCollector': a.get('rentCollector')}]})
+            ops.append(n)  # U1: every known Squads instruction on this multisig counts (batch/spending-limit/buffer/cancel/reject ... not only create/approve/execute)
     if ops and not any(e['type'] == 'nonce_advance' for e in evs):
         evs.append({**base, 'type': 'squads_op', 'ops': ops})
     for e in evs:  # U1: a nonce advance sharing a transaction with Squads proposal/approve/execute

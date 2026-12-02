@@ -40,3 +40,20 @@
 현재 nonce 계정 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC: owner=11111111111111111111111111111111 authority(온체인 바이트)=39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 멤버 여부=예
 
 현재 nonce 계정 EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc: owner=11111111111111111111111111111111 authority(온체인 바이트)=6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 멤버 여부=예
+
+
+## 추가 확인 2 (2026-12-02, 공개 RPC): 지불자 FMJn…이 만든 nonce 5개와 admin 이전 시각
+전체 근거와 보도 원문 인용은 `fixtures/drift/timeline_check.md`. 위 표는 멀티시그 2LW6PSE… 가 본 거래만 담았고, 아래는 같은 지불자 FMJnBkVp…(서명 6개 중 입금 1건 제외 5건)의 nonce 생성이다. 시각 UTC.
+
+| 시각(UTC) | 서명(앞 12) | nonce 계정 | 권한자 | 2LW6PSE… 멤버 | 옛 멀티시그 61ApQqLo… 멤버 |
+|---|---|---|---|---|---|
+| 03-24 01:16:59 | 43GonZECYsSA | 41zpDnNbCMJRzUrtBd9oXfaYYDvmovsqQeFXMfC9bhgH | 45cZ5Fj97Va5Abipr6NN8Zf1BqZqWneSek1hU5cQRvhw | 아니오 | 예 |
+| 03-24 01:22:06 | LJuBqSWpfW6G | 7s7s6saC5LHZoLyBXLM3pCjpWaA7meyQdP8NiH9ktAeC | 39JyWrdbVdRqjzw9yyEjxNtTbTKcTPLdtdCgbz7C7Aq8 | 예 | 예 |
+| 03-24 04:21:29 | 2S2WqzzbbQaP | 5yLrZEm1gqGnqGmdYgwFZfecoFe9pgt37vz258NQjgkg | CZRBcHAvXU6TzzjGuG4rT98UuTR7PBUeSGPZRDW5mfYW | 아니오 | 아니오 |
+| 03-24 04:21:59 | 2emng4wK82hA | 9n2ckqxtnB9JYcUErz9E2bbcxnGVoNjjCYZ6tr6m3RA8 | 48cV6Mw5Y5afT8ofukvtFaMtrsCohHhsv8MfbdW8agh3 | 아니오 | 아니오 |
+| 03-31 02:35:49 | 59yWWZjnLeu3 | EmYEryTDXtuVCxrjNqJXbiwr4hfiJajd4g5P58vvhQnc | 6UJbu9ut5VAsFYQFgPEa5xPfoyF5bB5oi4EknFPvu924 | 예 | 아니오 |
+
+- 보도의 "3/23 nonce 4개"는 위 03-24 UTC 4건(미국 3/23 저녁~밤), "3/30 nonce 1개"는 03-31 02:35 UTC(미국 동부 3/30 22:35)와 일치한다. 권한자 5개는 Drift 공식 스레드가 적은 주소와 같다.
+- 03-26 01:46:35 UTC(서명 9zJGhyotEes1…, `tx_9zJGhy.json`): 옛 멀티시그 61ApQqLo…의 vault가 Drift `update_admin`으로 admin을 새 멀티시그 vault AiLGdN…으로 넘겼다. 보도의 "3/27 이주"에 해당하는 3/27자 온체인 사건은 이 주소들에서 찾지 못했다.
+- 새 멀티시그 2LW6PSE…는 생성(03-25 16:58:31) 이후 멤버·threshold·time_lock 변경이 없다(서명 30건 = 생성 1·실패한 RemoveMember 4·vault 거래 25).
+- 옛 멀티시그 계정 스냅샷: `acct_multisig_old.json`(threshold 2, time_lock 0, 멤버 MK6bTj…, 39Jy…, 45cZ…, 6WU7…, BW9B…).

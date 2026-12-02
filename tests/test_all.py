@@ -390,3 +390,27 @@ def test_independent_sample_excludes_prior_addresses():
     if os.path.exists(fp_sample.IRUNS):
         got = {r['multisig'] for r in map(json.loads, open(fp_sample.IRUNS)) if 'multisig' in r}
         assert got and not (got & prior)
+
+
+def test_telegram_text_is_readable_summary_with_details():
+    from tripwire import watch
+    a = {'level': 'HIGH', 'posture': 'HIGH', 'codes': ['N1', 'P'], 'messages': ['nonce X has member Y as authority'], 'k': 2, 'r': 1, 'threshold': 3}
+    t = watch.telegram_text(a, 'ABCD1234567890WXYZ')
+    first = t.splitlines()[0]
+    assert first.startswith('[HIGH] 멀티시그 ABCD…WXYZ') and 'ABCD1234567890WXYZ' not in t
+    assert 'k=2, r=1 (threshold 3)' in t and '- N1:' in t and '- P:' in t and '서명하지 말 것' in t and 'nonce X has member' in t
+
+
+def test_engine_alert_carries_k_r_for_telegram():
+    e = eng(threshold=2); e.feed(nstate('n1', M1, None))
+    a = e.alerts[-1]; assert a['k'] == 1 and a['r'] == 1 and a['threshold'] == 2
+
+
+def test_scenario_table_matches_results_and_readme():
+    import re
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rows = json.load(open(os.path.join(here, 'eval', 'scenarios.json')))
+    assert all(r['ok'] == (r['expect'] == r['actual']) for r in rows)
+    n = sum(r['ok'] for r in rows)
+    assert f'일치 {n} / {len(rows)}.' in open(os.path.join(here, 'eval', 'scenarios.md'), encoding='utf-8').read()
+    assert f'{n}/{len(rows)} 일치' in open(os.path.join(here, 'README.md'), encoding='utf-8').read()  # README must quote the real count
